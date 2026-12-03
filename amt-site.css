@@ -48,3 +48,6 @@ html[dir="rtl"] header nav .navlinks,html[dir="rtl"] header nav .links{direction
 html[dir="rtl"] .amt-doc .eyebrow,html[dir="rtl"] .amt-doc .lead{text-align:right}
 .amt-doc .eyebrow{display:inline-block;color:#16cce0;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}
 .amt-doc a{color:#16cce0}
+
+/* Room for the CODE CHECK nav link on mid-size screens */
+@media(max-width:1200px){header nav .navlinks,header nav .links{gap:14px!important}}

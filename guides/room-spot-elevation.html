@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Room Spot Elevation Guide | A-M-T Revit Toolkit</title>
+<meta name="description" content="Place a spot elevation on the floor of every room, right under the room tag and clear of other annotations, on several Revit plans at once with A-M-T Room Spot Elevation."/>
+<meta name="robots" content="index, follow"/><meta name="theme-color" content="#071824"/>
+<style>
+:root{--bg:#071824;--panel:#102838;--panel2:#0c2230;--cyan:#16cce0;--text:#f3f8fc;--muted:#a8bbc8;--line:#ffffff20}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,sans-serif}.container{width:min(1080px,92%);margin:auto}header{background:#071824ed;border-bottom:1px solid var(--line)}nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-size:22px;font-weight:bold;color:var(--text);text-decoration:none}.links{display:flex;gap:18px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-size:14px}.hero{padding:54px 0 28px;text-align:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(34px,5vw,48px);line-height:1.15;margin:10px 0}h2{font-size:28px;margin:0 0 8px}h3{font-size:20px}p{color:var(--muted)}.pill{display:inline-block;padding:6px 12px;border-radius:24px;border:1px solid #16cce055;background:#0b3445;color:#b9f5fb;font-size:13px;margin:4px}.section{padding:32px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:16px}.explain-row{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:center;margin:24px 0 34px}.explain-row.reverse{grid-template-columns:.92fr 1.08fr}.explain-row.reverse .visual{order:2}.visual img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}.large-figure{margin:0;width:100%}.large-figure figcaption,.caption{color:var(--muted);font-size:14px;margin-top:9px}.screenshot-explanation{min-height:190px;display:flex;flex-direction:column;justify-content:center}.screenshot-explanation h3{color:var(--cyan);margin:0 0 10px}.screenshot-explanation p{margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.step{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px}.step b{color:var(--cyan);display:block;margin-bottom:6px}.btn{display:inline-block;background:var(--cyan);color:#061923;font-weight:bold;padding:11px 18px;border-radius:8px;text-decoration:none;margin:5px}.btn.secondary{background:transparent;color:var(--text);border:1px solid #ffffff45}.notice{padding:16px;border:1px solid #16cce055;border-radius:10px;color:var(--muted);background:#0c3444}footer{border-top:1px solid var(--line);margin-top:38px;padding:25px 0;text-align:center;color:var(--muted)}.lightbox{display:none;position:fixed;inset:0;background:#020b12ed;z-index:20;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}.lightbox.open{display:flex}.lightbox img{max-width:95vw;max-height:90vh;object-fit:contain}.lightbox button{position:absolute;top:18px;right:20px;border-radius:50%;padding:8px 14px;font-size:24px}@media(max-width:760px){nav{padding:12px 0}.explain-row,.explain-row.reverse{grid-template-columns:1fr}.explain-row.reverse .visual{order:0}.steps{grid-template-columns:1fr}}
+</style>
+  <!-- Open Graph: link preview for LinkedIn and other social platforms -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
+  <meta property="og:title" content="Room Spot Elevation Guide | A-M-T Revit Toolkit">
+  <meta property="og:description" content="A spot elevation on the floor of every room, right under the room tag.">
+  <meta property="og:url" content="https://a-m-t-tools.pages.dev/guides/room-spot-elevation.html">
+  <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
+  <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
+  <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Room Spot Elevation Guide | A-M-T Revit Toolkit">
+  <meta name="twitter:description" content="A spot elevation on the floor of every room, right under the room tag.">
+  <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
+
+<style>
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.96)!important;backdrop-filter:blur(12px)}
+html{scroll-padding-top:90px}
+.language-switch{display:inline-flex;align-items:center;gap:7px;margin-inline-start:14px;white-space:nowrap}
+.language-switch button{background:transparent;border:1px solid #16cce055;color:#a8bbc8;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
+.language-switch button.active{background:#16cce0;color:#061923;border-color:#16cce0}
+html[dir="rtl"] body{text-align:right}
+html[dir="rtl"] .navlinks,html[dir="rtl"] .links{direction:ltr!important}
+html[dir="rtl"] .navlinks,html[dir="rtl"] .links{flex-direction:row!important}
+html[dir="rtl"] .hero,html[dir="rtl"] .section-title,html[dir="rtl"] footer{text-align:center}
+html[dir="rtl"] .notice{border-left:0;border-right:3px solid var(--cyan);border-radius:8px 0 0 8px}
+html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
+@media(max-width:760px){.language-switch{margin:4px 0 0}}
+
+/* Stable navigation: keep the header layout LTR in both site languages */
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.97)!important;backdrop-filter:blur(12px)}
+header nav{direction:ltr!important;flex-direction:row!important; text-align:left!important}
+header nav .brand{direction:ltr!important;order:0!important}
+header nav .navlinks,header nav .links{direction:ltr!important;flex-direction:row!important;order:1!important}
+header nav .language-switch{direction:ltr!important;unicode-bidi:isolate!important;margin-inline-start:14px!important}
+html{scroll-padding-top:90px}
+@media(max-width:760px){header nav{align-items:center!important;flex-direction:row!important;flex-wrap:wrap!important}header nav .navlinks,header nav .links{flex-direction:row!important;flex-wrap:wrap!important}}
+</style>
+<link rel="canonical" href="https://a-m-t-tools.pages.dev/guides/room-spot-elevation.html">
+<link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/room-spot-elevation.html">
+<link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/room-spot-elevation.html">
+<link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/guides/room-spot-elevation.html">
+<style>.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.field{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px}.field h3{color:var(--cyan);margin:0 0 6px}.field p{margin:0}@media(max-width:760px){.field-grid{grid-template-columns:1fr}}</style>
+<link rel="stylesheet" href="/amt-site.css">
+</head><body>
+<header><div class="container"><nav><a class="brand" href="/">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a><a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/room-spot-elevation.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/room-spot-elevation.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
+<main class="container"><section class="hero"><div class="eyebrow">A-M-T Command Guide · 20</div><h1>Room Spot Elevation</h1><p>A spot elevation on the floor of every room, placed right under the room tag and clear of tags, dimensions, texts and other spots. Run it on several plans at once.</p><span class="pill">Several plans at once</span><span class="pill">Under the room tag</span><span class="pill">Clear of other annotations</span></section>
+<section class="section"><div class="panel"><h2>How the command works</h2><p>Open Room Spot Elevation, choose the spot elevation type, tick the plans and click <b>Preview</b> or <b>Run</b>. The preview lists every room with the floor it is measured on and where its spot goes.</p><div class="steps"><div class="step"><b>01 · Choose the type</b>Any spot elevation type of the project. Your last choice is kept.</div><div class="step"><b>02 · Choose the plans</b>Search the list of floor plans, or press Current view to keep only the open plan.</div><div class="step"><b>03 · Preview &amp; run</b>Skipped rooms are marked with the reason. A message gives the spots placed, moved, replaced and skipped.</div></div></div></section>
+<section class="section"><h2>The Room Spot Elevation window</h2><div class="explain-row"><div class="visual"><figure class="large-figure"><img alt="Room Spot Elevation window with the spot type and the list of plans" data-zoom loading="lazy" src="/Assets/Screenshots/30-Room-Spot-Elevation.png"/><figcaption>Room Spot Elevation — spot type and plans</figcaption></figure></div><div class="panel screenshot-explanation"><h3>01 · Spot elevation type</h3><p>Choose the spot elevation type to place. The list shows every spot elevation type of the project.</p><h3>02 · Plans</h3><p>Tick the floor plans to work on. The open plan is ticked when the window opens. <b>Current view</b> keeps only the open plan; <b>Clear</b> removes every tick.</p><h3>03 · Where the spot goes</h3><p>The spot is placed on the floor shown in the view under the room, right under the room tag. If that place is taken, it moves to the nearest free place. A room with no tag gets its spot at the room point.</p></div></div></section>
+<section class="section"><h2>What it creates</h2><div class="field-grid">
+<div class="field"><h3>Your spots are kept</h3><p>Rooms that already have a spot elevation are skipped, so spots you placed yourself stay as they are.</p></div>
+<div class="field"><h3>Run it again</h3><p>Spots this command placed before are replaced, so you can run it again after the model changes.</p></div>
+<div class="field"><h3>Skipped rooms</h3><p>A room is skipped when no floor is shown under it in the view, or when there is no free place near its tag.</p></div>
+<div class="field"><h3>Result</h3><p>Spots placed (and how many moved to a free place), replaced and skipped, with the reason for every skipped room.</p></div>
+</div></section>
+<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Show the floors in the plans: the spot is measured on the floor element.</li><li>Tag the rooms first so the spots sit right under the tags.</li><li>Run on one plan first, check the result, then run on the rest.</li></ul><a class="btn secondary" href="/tools.html">Back to All Tools</a></div></section></main>
+<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 1.9.1</span></p><p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
+<div class="lightbox" id="lightbox"><button aria-label="Close" type="button">×</button><img alt="Expanded screenshot" src=""/></div><script>const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');document.querySelectorAll('[data-zoom]').forEach(img=>img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('open')}));lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});</script><script src="/amt-release.js" defer></script>
+</body></html>

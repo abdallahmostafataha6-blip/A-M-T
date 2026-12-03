@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>دليل Numbering With Line | أدوات A-M-T لبرنامج Revit</title>
+<meta name="description" content="رقّم باراميتر لعناصر Revit بترتيب مرور خط مرسوم عليها باستخدام Numbering With Line من A-M-T: بادئة وبداية وخطوة ولاحقة وعدد خانات، مع معاينة."/>
+<meta name="robots" content="index, follow"/><meta name="theme-color" content="#071824"/>
+<style>
+:root{--bg:#071824;--panel:#102838;--panel2:#0c2230;--cyan:#16cce0;--text:#f3f8fc;--muted:#a8bbc8;--line:#ffffff20}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,sans-serif}.container{width:min(1080px,92%);margin:auto}header{background:#071824ed;border-bottom:1px solid var(--line)}nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-size:22px;font-weight:bold;color:var(--text);text-decoration:none}.links{display:flex;gap:18px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-size:14px}.hero{padding:54px 0 28px;text-align:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(34px,5vw,48px);line-height:1.15;margin:10px 0}h2{font-size:28px;margin:0 0 8px}h3{font-size:20px}p{color:var(--muted)}.pill{display:inline-block;padding:6px 12px;border-radius:24px;border:1px solid #16cce055;background:#0b3445;color:#b9f5fb;font-size:13px;margin:4px}.section{padding:32px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:16px}.explain-row{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:center;margin:24px 0 34px}.explain-row.reverse{grid-template-columns:.92fr 1.08fr}.explain-row.reverse .visual{order:2}.visual img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}.large-figure{margin:0;width:100%}.large-figure figcaption,.caption{color:var(--muted);font-size:14px;margin-top:9px}.screenshot-explanation{min-height:190px;display:flex;flex-direction:column;justify-content:center}.screenshot-explanation h3{color:var(--cyan);margin:0 0 10px}.screenshot-explanation p{margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.step{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px}.step b{color:var(--cyan);display:block;margin-bottom:6px}.btn{display:inline-block;background:var(--cyan);color:#061923;font-weight:bold;padding:11px 18px;border-radius:8px;text-decoration:none;margin:5px}.btn.secondary{background:transparent;color:var(--text);border:1px solid #ffffff45}.notice{padding:16px;border:1px solid #16cce055;border-radius:10px;color:var(--muted);background:#0c3444}footer{border-top:1px solid var(--line);margin-top:38px;padding:25px 0;text-align:center;color:var(--muted)}.lightbox{display:none;position:fixed;inset:0;background:#020b12ed;z-index:20;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}.lightbox.open{display:flex}.lightbox img{max-width:95vw;max-height:90vh;object-fit:contain}.lightbox button{position:absolute;top:18px;right:20px;border-radius:50%;padding:8px 14px;font-size:24px}@media(max-width:760px){nav{padding:12px 0}.explain-row,.explain-row.reverse{grid-template-columns:1fr}.explain-row.reverse .visual{order:0}.steps{grid-template-columns:1fr}}
+</style>
+  <!-- Open Graph: link preview for LinkedIn and other social platforms -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
+  <meta property="og:title" content="دليل Numbering With Line | أدوات A-M-T لبرنامج Revit">
+  <meta property="og:description" content="رقّم عناصر Revit بترتيب مرور خط مرسوم عليها.">
+  <meta property="og:url" content="https://a-m-t-tools.pages.dev/ar/guides/numbering-with-line.html">
+  <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
+  <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
+  <meta property="og:image:alt" content="A-M-T — أدوات النمذجة المعمارية لبرنامج Autodesk Revit">
+  <meta property="og:locale" content="ar_EG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="دليل Numbering With Line | أدوات A-M-T لبرنامج Revit">
+  <meta name="twitter:description" content="رقّم عناصر Revit بترتيب مرور خط مرسوم عليها.">
+  <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
+
+<style>
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.96)!important;backdrop-filter:blur(12px)}
+html{scroll-padding-top:90px}
+.language-switch{display:inline-flex;align-items:center;gap:7px;margin-inline-start:14px;white-space:nowrap}
+.language-switch button{background:transparent;border:1px solid #16cce055;color:#a8bbc8;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
+.language-switch button.active{background:#16cce0;color:#061923;border-color:#16cce0}
+html[dir="rtl"] body{text-align:right}
+html[dir="rtl"] .navlinks,html[dir="rtl"] .links{direction:ltr!important}
+html[dir="rtl"] .navlinks,html[dir="rtl"] .links{flex-direction:row!important}
+html[dir="rtl"] .hero,html[dir="rtl"] .section-title,html[dir="rtl"] footer{text-align:center}
+html[dir="rtl"] .notice{border-left:0;border-right:3px solid var(--cyan);border-radius:8px 0 0 8px}
+html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
+@media(max-width:760px){.language-switch{margin:4px 0 0}}
+
+/* Stable navigation: keep the header layout LTR in both site languages */
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.97)!important;backdrop-filter:blur(12px)}
+header nav{direction:ltr!important;flex-direction:row!important; text-align:left!important}
+header nav .brand{direction:ltr!important;order:0!important}
+header nav .navlinks,header nav .links{direction:ltr!important;flex-direction:row!important;order:1!important}
+header nav .language-switch{direction:ltr!important;unicode-bidi:isolate!important;margin-inline-start:14px!important}
+html{scroll-padding-top:90px}
+@media(max-width:760px){header nav{align-items:center!important;flex-direction:row!important;flex-wrap:wrap!important}header nav .navlinks,header nav .links{flex-direction:row!important;flex-wrap:wrap!important}}
+</style>
+<link rel="canonical" href="https://a-m-t-tools.pages.dev/ar/guides/numbering-with-line.html">
+<link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/numbering-with-line.html">
+<link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/numbering-with-line.html">
+<link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/guides/numbering-with-line.html">
+<style>.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.field{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px}.field h3{color:var(--cyan);margin:0 0 6px}.field p{margin:0}@media(max-width:760px){.field-grid{grid-template-columns:1fr}}</style>
+<link rel="stylesheet" href="/amt-site.css">
+</head><body>
+<header><div class="container"><nav><a class="brand" href="/ar/">A-M-T</a><div class="links"><a href="/ar/">الرئيسية</a><a href="/ar/features.html">المميزات</a><a href="/ar/tools.html">الأدوات</a><a href="/ar/mcp.html">MCP</a><a href="/ar/code-check.html">CODE CHECK</a><a href="/ar/gallery.html">المعرض</a><a href="/ar/documentation.html">التوثيق</a><a href="/ar/download.html">تحميل</a><a href="/ar/contact.html">تواصل معنا</a></div><div class="language-switch" role="group" aria-label="اللغة"><a href="/guides/numbering-with-line.html" hreflang="en" lang="en">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/numbering-with-line.html" hreflang="ar" class="active" aria-current="true">عربي</a></div></nav></div></header>
+<main class="container"><section class="hero"><div class="eyebrow">دليل أوامر A-M-T · 19</div><h1>Numbering With Line</h1><p>ارسم خطًا يمر على العناصر ثم اختره، فيرقّم A-M-T باراميتر كل عنصر يمر عليه الخط، بنفس ترتيب مروره عليها.</p><span class="pill">Model Line أو Detail Line</span><span class="pill">أي Category</span><span class="pill">البادئة والبداية والخطوة</span></section>
+<section class="section"><div class="panel"><h2>طريقة عمل الأمر</h2><p>ارسم Model Line أو Detail Line يمر على العناصر بالترتيب الذي تريد ترقيمها به. افتح Numbering With Line، واضغط <b>Pick Line</b> واختر الخط، ثم اختر الـ Category والباراميتر الذي سيُكتب فيه، واضبط الترقيم، ثم اضغط <b>Preview</b> أو <b>Number</b>.</p><div class="steps"><div class="step"><b>01 · ارسم الخط واختره</b>ارسم الخط في اتجاه تسلسل الأرقام، ثم اضغط Pick Line واختره.</div><div class="step"><b>02 · اختر ما سيتم ترقيمه</b>اختر الـ Category والباراميتر النصي الذي سيُكتب فيه، ثم البادئة والبداية والخطوة واللاحقة وعدد الخانات.</div><div class="step"><b>03 · المعاينة والترقيم</b>راجع القيم الحالية والجديدة، ثم اضغط Apply في المعاينة أو Number في النافذة.</div></div></div></section>
+<section class="section"><h2>نافذة Numbering With Line</h2><div class="field-grid">
+<div class="field"><h3>زر Pick Line</h3><p>تختفي النافذة أثناء اختيار الخط، ثم تعرض الخط الذي تم اختياره. ويمكن اختيار Model Lines وDetail Lines فقط.</p></div>
+<div class="field"><h3>الـ Category والباراميتر</h3><p>كل فئات الموديل والـ Annotation في الملف. تعرض قائمة الباراميترات فقط الباراميترات النصية القابلة للتعديل، ويُختار Mark افتراضيًا.</p></div>
+<div class="field"><h3>البادئة والبداية والخطوة واللاحقة</h3><p>البداية يمكن أن تكون رقمًا مثل 001 أو نصًا برقم مثل TEST001، وفي هذه الحالة يصبح النص هو البادئة. تُضاف الخطوة لكل عنصر تالٍ، وتوضع اللاحقة في النهاية.</p></div>
+<div class="field"><h3>أقل عدد خانات</h3><p>تُكمَّل الأرقام بأصفار حتى هذا الطول: 3 تعطي 001 و002 و003. والأصفار التي تكتبها في البداية تُحسب أيضًا.</p></div>
+<div class="field"><h3>أي العناصر</h3><p>كل عنصر من الـ Category في المشروع يمر عليه الخط، مرتبًا حسب موضع التقائه بالخط، من بداية الخط إلى نهايته.</p></div>
+<div class="field"><h3>معاينة مع فحص</h3><p>تُميِّز المعاينة الأرقام المتكررة، والأرقام المستخدمة في عنصر آخر، والقيم الفارغة، قبل أي تغيير.</p></div>
+</div></section>
+<section class="section"><h2>ما الذي يغيّره</h2><div class="field-grid">
+<div class="field"><h3>النتيجة</h3><p>تظهر رسالة بعدد العناصر التي تم تحديثها وقائمة بالعناصر التي فشلت: باراميتر غير موجود أو للقراءة فقط أو غير نصي.</p></div>
+<div class="field"><h3>تراجع واحد</h3><p>تُكتب كل الأرقام في خطوة واحدة، لذا يكفي Undo واحد (Ctrl+Z) في Revit للتراجع عنها.</p></div>
+</div></section>
+<section class="section"><div class="panel"><h2>قبل التشغيل</h2><ul><li>ارسم الخط في الاتجاه الذي تريد أن تتسلسل فيه الأرقام.</li><li>تأكد أن الخط يمر على كل عنصر تريد ترقيمه.</li><li>اضغط Preview أولًا وراجع الترتيب.</li></ul><a class="btn secondary" href="/ar/tools.html">العودة إلى كل الأدوات</a></div></section></main>
+<footer><div class="container"><strong>A-M-T — نمذجة. توثيق. أتمتة.</strong><p>تطوير عبدالله مصطفى | <span data-amt="version-text">الإصدار 1.9.1</span></p><p class="footer-links"><a href="/ar/changelog.html">سجل الإصدارات</a> · <a href="/ar/faq.html">الأسئلة الشائعة</a> · <a href="/ar/privacy.html">الخصوصية</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">أبلغ عن مشكلة</a></p></div></footer>
+<div class="lightbox" id="lightbox"><button aria-label="إغلاق" type="button">×</button><img alt="صورة مكبّرة" src=""/></div><script>const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');document.querySelectorAll('[data-zoom]').forEach(img=>img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('open')}));lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});</script><script src="/amt-release.js" defer></script>
+</body></html>

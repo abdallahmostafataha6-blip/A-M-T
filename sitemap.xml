@@ -8,6 +8,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/changelog.html"/>
   </url>
+  <url><loc>https://a-m-t-tools.pages.dev/code-check.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/code-check.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/code-check.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/ar/code-check.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/code-check.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/code-check.html"/>
+  </url>
   <url><loc>https://a-m-t-tools.pages.dev/contact.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/contact.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/contact.html"/>
@@ -55,6 +63,14 @@
   <url><loc>https://a-m-t-tools.pages.dev/ar/gallery.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/gallery.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/gallery.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/guides/code-check.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/code-check.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/code-check.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/ar/guides/code-check.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/code-check.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/code-check.html"/>
   </url>
   <url><loc>https://a-m-t-tools.pages.dev/guides/column-dims.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/column-dims.html"/>
@@ -152,6 +168,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/mcp-host.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/mcp-host.html"/>
   </url>
+  <url><loc>https://a-m-t-tools.pages.dev/guides/numbering-with-line.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/numbering-with-line.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/numbering-with-line.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/ar/guides/numbering-with-line.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/numbering-with-line.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/numbering-with-line.html"/>
+  </url>
   <url><loc>https://a-m-t-tools.pages.dev/guides/print.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/print.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/print.html"/>
@@ -159,6 +183,14 @@
   <url><loc>https://a-m-t-tools.pages.dev/ar/guides/print.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/print.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/print.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/guides/rename.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/rename.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/rename.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/ar/guides/rename.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/rename.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/rename.html"/>
   </url>
   <url><loc>https://a-m-t-tools.pages.dev/guides/renumber.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/renumber.html"/>
@@ -176,6 +208,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/room-finish.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/room-finish.html"/>
   </url>
+  <url><loc>https://a-m-t-tools.pages.dev/guides/room-spot-elevation.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/room-spot-elevation.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/room-spot-elevation.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/ar/guides/room-spot-elevation.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/room-spot-elevation.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/room-spot-elevation.html"/>
+  </url>
   <url><loc>https://a-m-t-tools.pages.dev/guides/snap-walls-to-grid.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/snap-walls-to-grid.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/snap-walls-to-grid.html"/>
@@ -191,6 +231,30 @@
   <url><loc>https://a-m-t-tools.pages.dev/ar/guides/tap-coloring.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/tap-coloring.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/tap-coloring.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/guides/wall-finish-by-rooms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/wall-finish-by-rooms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/wall-finish-by-rooms.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/ar/guides/wall-finish-by-rooms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/wall-finish-by-rooms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/wall-finish-by-rooms.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/guides/walls-from-cad.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/walls-from-cad.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/walls-from-cad.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/ar/guides/walls-from-cad.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/walls-from-cad.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/walls-from-cad.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/guides/walls-structure.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/walls-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/walls-structure.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/ar/guides/walls-structure.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/walls-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/walls-structure.html"/>
   </url>
   <url><loc>https://a-m-t-tools.pages.dev/guides/wet-area-views.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/wet-area-views.html"/>
