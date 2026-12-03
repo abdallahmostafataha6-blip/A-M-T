@@ -4,13 +4,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A-M-T Tools | 17 Revit Productivity Tools</title>
-<meta name="description" content="Browse all 17 A-M-T Revit commands by workflow. Search the toolkit, filter ribbon panels, and open the guide for each command.">
+<title>A-M-T Tools | 24 Revit Tools and an MCP Server for AI</title>
+<meta name="description" content="Browse all 24 A-M-T Revit commands by ribbon panel: parameters, sheets, dimensions, walls, finishes, export, CODE CHECK and the MCP server for AI.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
 <meta name="theme-color" content="#071824">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","softwareVersion":"1.9.1","description":"A Revit add-in with 17 tools for architectural modeling, BIM automation, documentation, and AI integration.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025 or 2026","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","softwareVersion":"1.16.6","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server with 57 tools that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png"}
 </script>
 <style>
 :root{
@@ -323,16 +323,16 @@ body { animation: amt-page-enter .45s ease-out both; }
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="A-M-T Tools | 17 Revit Productivity Tools">
-  <meta property="og:description" content="Browse all 17 A-M-T Revit commands by workflow. Search the toolkit, filter ribbon panels, and open the guide for each command.">
+  <meta property="og:title" content="A-M-T Tools | 24 Revit Tools and an MCP Server for AI">
+  <meta property="og:description" content="Browse all 24 A-M-T Revit commands by ribbon panel: parameters, sheets, dimensions, walls, finishes, export, CODE CHECK and the MCP server for AI.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/tools.html">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
   <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="A-M-T Tools | 17 Revit Productivity Tools">
-  <meta name="twitter:description" content="Browse all 17 A-M-T Revit commands by workflow. Search the toolkit, filter ribbon panels, and open the guide for each command.">
+  <meta name="twitter:title" content="A-M-T Tools | 24 Revit Tools and an MCP Server for AI">
+  <meta name="twitter:description" content="Browse all 24 A-M-T Revit commands by ribbon panel: parameters, sheets, dimensions, walls, finishes, export, CODE CHECK and the MCP server for AI.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
 
 <style>
@@ -357,6 +357,7 @@ header nav .navlinks,header nav .links{direction:ltr!important;flex-direction:ro
 header nav .language-switch{direction:ltr!important;unicode-bidi:isolate!important;margin-inline-start:14px!important}
 html{scroll-padding-top:90px}
 @media(max-width:760px){header nav{align-items:center!important;flex-direction:row!important;flex-wrap:wrap!important}header nav .navlinks,header nav .links{flex-direction:row!important;flex-wrap:wrap!important}}
+.guide-soon{color:var(--muted);font-size:13px;font-style:italic}
 </style>
 <link rel="canonical" href="https://a-m-t-tools.pages.dev/tools.html">
 <link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/tools.html">
@@ -366,137 +367,180 @@ html{scroll-padding-top:90px}
 </head><body><header><div class="container"><nav>
 <a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png" alt="A-M-T Logo"><span>A-M-T</span></a>
 <div class="navlinks">
-<a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a>
+<a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a>
 <a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a>
-</div><div class="language-switch" role="group" aria-label="Language"><a href="/tools.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/tools.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header><main><div class="container page-heading"><h1>All 17 A-M-T Tools</h1></div><section class="section" id="tools">
+</div><div class="language-switch" role="group" aria-label="Language"><a href="/tools.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/tools.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header><main><div class="container page-heading"><h1>All 24 A-M-T Tools</h1></div><section class="section" id="tools">
     <div class="container">
       <div class="section-title">
         <h2>Find the right tool for the task</h2>
-        <p>Search all 17 commands or browse them by their A-M-T ribbon panel.</p>
+        <p>Search all 24 commands or browse them by their A-M-T ribbon panel.</p>
       </div>
 
       <div class="tool-finder" aria-label="Find and filter tools">
         <label class="tool-search-wrap"><span class="sr-only">Search tools</span><input id="toolSearch" type="search" placeholder="Search tools by name or task…" autocomplete="off"></label>
         <div class="tool-filters" role="group" aria-label="Filter tools by ribbon panel">
-          <button class="tool-filter active" type="button" data-filter="all" aria-pressed="true">All tools <span>17</span></button>
+          <button class="tool-filter active" type="button" data-filter="all" aria-pressed="true">All tools <span>24</span></button>
+          <button class="tool-filter" type="button" data-filter="params">Parameter Tools</button>
           <button class="tool-filter" type="button" data-filter="sheets">Sheets &amp; Views</button>
-          <button class="tool-filter" type="button" data-filter="export">Export</button>
+          <button class="tool-filter" type="button" data-filter="annotation">Annotation</button>
           <button class="tool-filter" type="button" data-filter="walls">Walls &amp; Structure</button>
           <button class="tool-filter" type="button" data-filter="finishes">Finishes</button>
-          <button class="tool-filter" type="button" data-filter="settings">Settings</button>
+          <button class="tool-filter" type="button" data-filter="export">Export</button>
+          <button class="tool-filter" type="button" data-filter="codecheck">Code Check</button>
           <button class="tool-filter" type="button" data-filter="mcp">MCP</button>
+          <button class="tool-filter" type="button" data-filter="settings">Settings</button>
         </div>
-        <p class="tool-results" id="toolResults" aria-live="polite">Showing 17 of 17 tools</p>
+        <p class="tool-results" id="toolResults" aria-live="polite">Showing 24 of 24 tools</p>
       </div>
 
       <div class="tools-grid" id="toolsGrid">
-        <article class="tool-card" data-category="sheets">
-          <span class="tool-category" data-category="sheets">Sheets & Views</span>
+        <article class="tool-card" data-category="params">
+          <span class="tool-category" data-category="params">Parameter Tools</span>
           <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Renumber.svg" alt="Renumber icon"></div>
           <div class="tool-info">
             <h3>Renumber</h3>
-            <p>Number elements and sheets in order, with a full preview before applying.</p>
+            <p>Number sheets, rooms, doors and other elements by a sorted parameter, with prefix, start and step, and a full preview first.</p>
             <a href="/guides/renumber.html">View Guide →</a>
           </div>
         </article>
 
+        <article class="tool-card" data-category="params">
+          <span class="tool-category" data-category="params">Parameter Tools</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Rename.svg" alt="Rename icon"></div>
+          <div class="tool-info">
+            <h3>Rename</h3>
+            <p>Find and replace text in a parameter for the filtered elements of one category, with a before / after preview.</p>
+            <span class="guide-soon">Guide coming soon</span>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="params">
+          <span class="tool-category" data-category="params">Parameter Tools</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Numbering-With-Line.svg" alt="Numbering With Line icon"></div>
+          <div class="tool-info">
+            <h3>Numbering With Line</h3>
+            <p>Draw a line through elements and number a parameter in the order the line crosses them.</p>
+            <span class="guide-soon">Guide coming soon</span>
+          </div>
+        </article>
+
         <article class="tool-card" data-category="sheets">
-          <span class="tool-category" data-category="sheets">Sheets & Views</span>
+          <span class="tool-category" data-category="sheets">Sheets &amp; Views</span>
           <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Create-Sheets.svg" alt="Create Sheets icon"></div>
           <div class="tool-info">
             <h3>Create Sheets</h3>
-            <p>Automate sheet creation and view placement.</p>
+            <p>Create sheets for the views of chosen view templates, copying layout, lines and legend from a reference sheet.</p>
             <a href="/guides/create-sheets.html">View Guide →</a>
           </div>
         </article>
 
         <article class="tool-card" data-category="sheets">
-          <span class="tool-category" data-category="sheets">Sheets & Views</span>
-          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Wet-Area-Views.svg" alt="Wet Area Views icon"></div>
+          <span class="tool-category" data-category="sheets">Sheets &amp; Views</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Wet-Area-Views.svg" alt="Room Interior Sheet icon"></div>
           <div class="tool-info">
-            <h3>Wet Area Views</h3>
-            <p>Automate wet area view preparation.</p>
+            <h3>Room Interior Sheet</h3>
+            <p>Callouts, 4 interior elevations and a sheet for every selected room, including rooms in linked models.</p>
             <a href="/guides/wet-area-views.html">View Guide →</a>
           </div>
         </article>
 
         <article class="tool-card" data-category="sheets">
-          <span class="tool-category" data-category="sheets">Sheets & Views</span>
+          <span class="tool-category" data-category="sheets">Sheets &amp; Views</span>
           <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Curtain-Wall.svg" alt="Curtain Wall icon"></div>
           <div class="tool-info">
             <h3>Curtain Wall</h3>
-            <p>Streamline curtain wall modeling and documentation.</p>
+            <p>Plan callout, elevation, section and schedule for every curtain wall type, annotated and placed on sheets.</p>
             <a href="/guides/curtain-wall.html">View Guide →</a>
           </div>
         </article>
 
         <article class="tool-card" data-category="sheets">
-          <span class="tool-category" data-category="sheets">Sheets & Views</span>
-          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Master-Parts.svg" alt="Master and Parts icon"></div>
+          <span class="tool-category" data-category="sheets">Sheets &amp; Views</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Master-Parts.svg" alt="Master &amp; Parts icon"></div>
           <div class="tool-info">
             <h3>Master &amp; Parts</h3>
-            <p>Improve model organization and parts workflows.</p>
+            <p>Create a master view and dependent part views with scope boxes.</p>
             <a href="/guides/master-and-parts.html">View Guide →</a>
           </div>
         </article>
 
+        <article class="tool-card" data-category="annotation">
+          <span class="tool-category" data-category="annotation">Annotation</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Plan-Tags-Dims.svg" alt="DIMS EX&amp;IN icon"></div>
+          <div class="tool-info">
+            <h3>DIMS EX&amp;IN</h3>
+            <p>Interior and exterior dimensions for plans, sections and elevations, on several views at once. Works with linked models.</p>
+            <a href="/guides/dims-ex-in.html">View Guide →</a>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="annotation">
+          <span class="tool-category" data-category="annotation">Annotation</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Column-Dims.svg" alt="Column Dims icon"></div>
+          <div class="tool-info">
+            <h3>Column Dims</h3>
+            <p>Dimension both column directions to the nearest suitable parallel grids in the current view.</p>
+            <a href="/guides/column-dims.html">View Guide →</a>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="annotation">
+          <span class="tool-category" data-category="annotation">Annotation</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Room-Spot-Elevation.svg" alt="Room Spot Elevation icon"></div>
+          <div class="tool-info">
+            <h3>Room Spot Elevation</h3>
+            <p>A spot elevation on the floor of every room, right under the room tag and clear of other annotations.</p>
+            <span class="guide-soon">Guide coming soon</span>
+          </div>
+        </article>
+
         <article class="tool-card" data-category="walls">
-          <span class="tool-category" data-category="walls">Walls & Structure</span>
+          <span class="tool-category" data-category="walls">Walls &amp; Structure</span>
           <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Snap-Walls-to-Grid.svg" alt="Snap Walls to Grid icon"></div>
           <div class="tool-info">
             <h3>Snap Walls to Grid</h3>
-            <p>Align walls with project grids efficiently.</p>
+            <p>Move walls so their exterior face sits at a multiple of a step from the nearest parallel grid.</p>
             <a href="/guides/snap-walls-to-grid.html">View Guide →</a>
           </div>
         </article>
 
         <article class="tool-card" data-category="walls">
-          <span class="tool-category" data-category="walls">Walls & Structure</span>
+          <span class="tool-category" data-category="walls">Walls &amp; Structure</span>
           <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/CW-Types.svg" alt="CW Types icon"></div>
           <div class="tool-info">
             <h3>CW Types</h3>
-            <p>Manage curtain wall types more efficiently.</p>
+            <p>Create a curtain wall type (CWnn) for each distinct length and height.</p>
             <a href="/guides/cw-types.html">View Guide →</a>
           </div>
         </article>
 
         <article class="tool-card" data-category="walls">
-          <span class="tool-category" data-category="walls">Walls & Structure</span>
+          <span class="tool-category" data-category="walls">Walls &amp; Structure</span>
           <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Join-in-Views.svg" alt="Join in Views icon"></div>
           <div class="tool-info">
             <h3>Join in Views</h3>
-            <p>Automate join operations in selected views.</p>
+            <p>Join intersecting elements in chosen views or the whole project, filtered by category.</p>
             <a href="/guides/join-in-views.html">View Guide →</a>
           </div>
         </article>
 
-        <article class="tool-card" data-category="sheets">
-          <span class="tool-category" data-category="sheets">Sheets & Views</span>
-          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Plan-Tags-Dims.svg" alt="DIMS EX&amp;IN icon"></div>
+        <article class="tool-card" data-category="walls">
+          <span class="tool-category" data-category="walls">Walls &amp; Structure</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Walls-From-CAD.svg" alt="Walls From CAD icon"></div>
           <div class="tool-info">
-            <h3>DIMS EX&amp;IN</h3>
-            <p>Interior and exterior dimensions for plans, sections and elevations, on several views at once.</p>
-            <a href="/guides/dims-ex-in.html">View Guide →</a>
-          </div>
-        </article>
-
-        <article class="tool-card" data-category="export">
-          <span class="tool-category" data-category="export">Export</span>
-          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Print.svg" alt="Print icon"></div>
-          <div class="tool-info">
-            <h3>Print</h3>
-            <p>Export sheets and views to PDF and DWG in one go, or combine them into one PDF.</p>
-            <a href="/guides/print.html">View Guide →</a>
+            <h3>Walls From CAD</h3>
+            <p>Walls from the parallel lines of a CAD layer: thickness from the line pairs, joined only across door and window openings.</p>
+            <span class="guide-soon">Guide coming soon</span>
           </div>
         </article>
 
         <article class="tool-card" data-category="walls">
-          <span class="tool-category" data-category="walls">Walls & Structure</span>
-          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Column-Dims.svg" alt="Column Dims icon"></div>
+          <span class="tool-category" data-category="walls">Walls &amp; Structure</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Walls-Structure.svg" alt="Walls ↔ Structure icon"></div>
           <div class="tool-info">
-            <h3>Column Dims</h3>
-            <p>Automate column dimensioning workflows.</p>
-            <a href="/guides/column-dims.html">View Guide →</a>
+            <h3>Walls ↔ Structure</h3>
+            <p>Architectural walls follow the structural model: they stop at columns, and their top and base follow slabs and beams.</p>
+            <span class="guide-soon">Guide coming soon</span>
           </div>
         </article>
 
@@ -505,7 +549,7 @@ html{scroll-padding-top:90px}
           <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Finishes-by-Room.svg" alt="Finishes by Room icon"></div>
           <div class="tool-info">
             <h3>Finishes by Room</h3>
-            <p>Organize room finish information efficiently.</p>
+            <p>Create floors and ceilings, flat or with cove light, for rooms chosen by name.</p>
             <a href="/guides/finishes-by-room.html">View Guide →</a>
           </div>
         </article>
@@ -515,8 +559,18 @@ html{scroll-padding-top:90px}
           <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Room-Finish.svg" alt="Room Finish icon"></div>
           <div class="tool-info">
             <h3>Room Finish</h3>
-            <p>Write floor, wall, ceiling and base finishes into rooms, with a preview first.</p>
+            <p>Write wall, floor, ceiling and base finish type marks into the rooms.</p>
             <a href="/guides/room-finish.html">View Guide →</a>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="finishes">
+          <span class="tool-category" data-category="finishes">Finishes</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Wall-Finish-by-Rooms.svg" alt="Wall Finish by Rooms icon"></div>
+          <div class="tool-info">
+            <h3>Wall Finish by Rooms</h3>
+            <p>A finish wall of one type and height against the walls and columns of the chosen rooms, joined with the wall behind.</p>
+            <span class="guide-soon">Guide coming soon</span>
           </div>
         </article>
 
@@ -525,8 +579,38 @@ html{scroll-padding-top:90px}
           <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Create-Threshold.svg" alt="Create Threshold icon"></div>
           <div class="tool-info">
             <h3>Create Threshold</h3>
-            <p>Simplify threshold creation workflows.</p>
+            <p>Create a threshold floor at every door that has no floor under it.</p>
             <a href="/guides/create-threshold.html">View Guide →</a>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="export">
+          <span class="tool-category" data-category="export">Export</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Print.svg" alt="PRINT icon"></div>
+          <div class="tool-info">
+            <h3>PRINT</h3>
+            <p>Export selected sheets and views to PDF or DWG in one batch.</p>
+            <a href="/guides/print.html">View Guide →</a>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="codecheck">
+          <span class="tool-category" data-category="codecheck">Code Check</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Code-Check.svg" alt="CODE CHECK icon"></div>
+          <div class="tool-info">
+            <h3>CODE CHECK</h3>
+            <p>Check parking, stairs, guards, rooms, light, corridors, doors, fire and accessibility against the Saudi, Egyptian or international code. Read only.</p>
+            <a href="/features.html#code-check">Learn more →</a>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="mcp">
+          <span class="tool-category" data-category="mcp">MCP</span>
+          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/MCP-Host.svg" alt="MCP Host icon"></div>
+          <div class="tool-info">
+            <h3>MCP Host</h3>
+            <p>A full local MCP server: let Claude, Cursor, Codex and other AI apps read, check and change your Revit model safely.</p>
+            <a href="/mcp.html">Learn more →</a>
           </div>
         </article>
 
@@ -535,7 +619,7 @@ html{scroll-padding-top:90px}
           <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/Language.svg" alt="Language icon"></div>
           <div class="tool-info">
             <h3>Language</h3>
-            <p>Access the language tools and settings.</p>
+            <p>Switch A-M-T between English and Arabic.</p>
             <a href="/guides/language.html">View Guide →</a>
           </div>
         </article>
@@ -545,18 +629,8 @@ html{scroll-padding-top:90px}
           <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/TAP-Coloring.svg" alt="TAP Coloring icon"></div>
           <div class="tool-info">
             <h3>TAP Coloring</h3>
-            <p>Improve visual organization with coloring tools.</p>
+            <p>Give each open Revit document tab its own color.</p>
             <a href="/guides/tap-coloring.html">View Guide →</a>
-          </div>
-        </article>
-
-        <article class="tool-card" data-category="mcp">
-          <span class="tool-category" data-category="mcp">MCP</span>
-          <div class="tool-icon-panel"><img src="/Assets/Tool-Icons/MCP-Host.svg" alt="MCP Host icon"></div>
-          <div class="tool-info">
-            <h3>MCP Host</h3>
-            <p>Let Claude, ChatGPT, Cursor and other AI apps read and edit your Revit model safely.</p>
-            <a href="/guides/mcp-host.html">View Guide →</a>
           </div>
         </article>
       </div>

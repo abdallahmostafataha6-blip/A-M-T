@@ -208,6 +208,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/"/>
   </url>
+  <url><loc>https://a-m-t-tools.pages.dev/mcp.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/mcp.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/mcp.html"/>
+  </url>
+  <url><loc>https://a-m-t-tools.pages.dev/ar/mcp.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/mcp.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/mcp.html"/>
+  </url>
   <url><loc>https://a-m-t-tools.pages.dev/privacy.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/privacy.html"/>
