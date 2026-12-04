@@ -220,7 +220,7 @@
         }
         if (!all.length) throw new Error('no release');
         all.sort(function (a, b) { return compareVersions(b.version, a.version) || String(b.date).localeCompare(String(a.date)); });
-        data = { latest: all[0], all: all, total: total, counts: true };
+        data = { latest: all[0], all: all, total: total, counts: false };   // download counts are not shown to visitors
         saveCache();
         apply();
       });
