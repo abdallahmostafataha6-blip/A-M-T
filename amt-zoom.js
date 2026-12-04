@@ -34,7 +34,7 @@
     big.alt = '';
     box.appendChild(close);
     box.appendChild(big);
-    document.body.appendChild(box);
+    document.documentElement.appendChild(box);   // outside <body>, so it always covers the screen
 
     var last = null;
     function hide() {

@@ -51,3 +51,6 @@ html[dir="rtl"] .amt-doc .eyebrow,html[dir="rtl"] .amt-doc .lead{text-align:righ
 
 /* Room for the CODE CHECK nav link on mid-size screens */
 @media(max-width:1200px){header nav .navlinks,header nav .links{gap:14px!important}}
+
+/* The page-enter animation must not keep a transform on <body>: it would pin image previews to the page instead of the screen */
+body{animation-fill-mode:backwards!important}
