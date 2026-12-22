@@ -1,0 +1,27 @@
+name: Publish verified A-M-T 3.1.1 ZIP
+on:
+  push:
+    branches: ['codex/publish-3.1.1']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'abdallahmostafataha6-blip/A-M-T'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /A-M-T-Setup-3.1.1.zip
+            /release311.md
+      - name: Check both digests and publish the manual package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo '376574f7d44ee3b0cd30c3c5183fef0b53dd4a614895b4c36d1a44357481a290  A-M-T-Setup-3.1.1.zip' | sha256sum -c -
+          unzip -q A-M-T-Setup-3.1.1.zip -d check
+          echo '7dd06e1fa7b4c2790ad839cfa16282ebe1729f011cac4f8e75729169e3926634  check/A-M-T-Setup-3.1.1.exe' | sha256sum -c -
+          gh release create V.3.1.1 A-M-T-Setup-3.1.1.zip --repo "$GITHUB_REPOSITORY" --target dc4fca7468349701f3d3e9cf3c2bff076a1aff6a --latest --title "A-M-T 3.1.1 — Manual ZIP installation | تثبيت يدوي" --notes-file release311.md
