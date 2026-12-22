@@ -23,15 +23,15 @@
 
 ---
 
-## A-M-T 3.1.1 · Manual ZIP installation
+## A-M-T 3.1.2 · Manual ZIP installation
 
-[Download A-M-T-Setup-3.1.1.zip](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/download/V.3.1.1/A-M-T-Setup-3.1.1.zip) · [Release notes](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/tag/V.3.1.1)
+[Download A-M-T-Setup-3.1.2.zip](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/download/V.3.1.2/A-M-T-Setup-3.1.2.zip) · [Release notes](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/tag/V.3.1.2)
 
 **Manual installation required.** Download the ZIP under Assets, extract it, then run the included setup. Select A-M-T for Revit and A-M-T MCP separately. Choose “Add or change something” to review integrations when upgrading.
 
 **التثبيت اليدوي مطلوب.** نزّل الحزمة من الرابط وفك الضغط وشغّل المثبّت. اختار أدوات Revit ومكوّن MCP بشكل منفصل. للتحديث ومراجعة المكوّنات اختار Add or change something.
 
-ZIP SHA-256 · `376574f7d44ee3b0cd30c3c5183fef0b53dd4a614895b4c36d1a44357481a290`
+ZIP SHA-256 · `22265159e56f374bcef983982b831039b13288c95e59afa0990ff3e3a8af3857`
 
 
 | Guide | English | العربية |
@@ -42,16 +42,20 @@ ZIP SHA-256 · `376574f7d44ee3b0cd30c3c5183fef0b53dd4a614895b4c36d1a44357481a290
 
 ### MCP
 
+![MCP Host](Assets/Screenshots/21-MCP-Host-Connect.png)
+
 Explore **70 Revit operations**, with input schemas, JSON examples and access flags. The compact list uses discovery and routing helpers, so the number of tools displayed by a client can differ. The application selector also covers **AutoCAD, 3ds Max, Navisworks, ETABS, SAFE, Excel, Word and PowerPoint**.
 
 1. Open a test model, start MCP Host and connect the client. Start with read-only access.
 2. Ask for the active model and view, then ask for door counts grouped by level.
 3. To try an edit, choose approval before every change and request a preview. Review affected IDs, warnings and any dependent deletions. Apply only after checking the result. Undo support depends on the operation and application.
 
-The bridge runs locally. Review your AI provider’s data policy before sharing project content. Saved Tools encountered a window error during a 3.1.1 spot check. Verify it in your environment.
+The bridge runs locally. Review your AI provider’s data policy before sharing project content. In MCP Host, scroll to Saved Tools. Version 3.1.2 reads encrypted tool descriptions and use counts under your Windows account. An unreadable file shows a warning while the other tools stay listed. Keep the original files and check the Windows account before trying to restore a backup.
 
 ### CODE CHECK
 
+
+![CODE CHECK results](Assets/Screenshots/31-Structural-Results.png)
 Run a read-only review for architecture, structure, electrical, HVAC, plumbing or model quality. Search **369 records** across SA, EG, INT and the additional Saudi 2024 and Egyptian 2025 structural editions. The internal review flag is set on 361 records, with 8 pending. This count describes reference records, not independently certified checks.
 
 Example arguments for **amt_code_check** in an Egyptian structural model
@@ -63,6 +67,8 @@ Example arguments for **amt_code_check** in an Egyptian structural model
 Compare measured and required values and review missing model or analysis inputs with the responsible engineer. Export HTML, Excel or BCF and compare with a previous Excel report using the same scope.
 
 ## Install
+
+Already on the 3.1.2 preview? Run the final setup and choose **Repair everything I have** to install the Saved Tools fix.
 
 1. Download the setup ZIP. The automatic Source code links are for the website.
 2. Verify its SHA-256, close the target apps, extract all files and run the included EXE. The publisher certificate is self-signed.

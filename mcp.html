@@ -4,8 +4,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A-M-T MCP · 70 Revit tools and nine integrations · 3.1.1 release</title>
-<meta name="description" content="Connect AI clients, explore Revit tool inputs, preview model changes and teach workflows with A-M-T MCP 3.1.1.">
+<title>A-M-T MCP · 70 Revit tools and nine integrations · 3.1.2 release</title>
+<meta name="description" content="Connect AI clients, explore Revit tool inputs, preview model changes and teach workflows with A-M-T MCP 3.1.2.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
 <meta name="theme-color" content="#0d0c0b">
@@ -370,16 +370,16 @@ body { animation: amt-page-enter .45s ease-out both; }
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="A-M-T MCP · 70 Revit tools and nine integrations · 3.1.1 release">
-  <meta property="og:description" content="Connect AI clients, explore Revit tool inputs, preview model changes and teach workflows with A-M-T MCP 3.1.1.">
+  <meta property="og:title" content="A-M-T MCP · 70 Revit tools and nine integrations · 3.1.2 release">
+  <meta property="og:description" content="Connect AI clients, explore Revit tool inputs, preview model changes and teach workflows with A-M-T MCP 3.1.2.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/mcp.html">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="A-M-T MCP · 70 Revit tools and nine integrations · 3.1.1 release">
-  <meta name="twitter:description" content="Connect AI clients, explore Revit tool inputs, preview model changes and teach workflows with A-M-T MCP 3.1.1.">
+  <meta name="twitter:title" content="A-M-T MCP · 70 Revit tools and nine integrations · 3.1.2 release">
+  <meta name="twitter:description" content="Connect AI clients, explore Revit tool inputs, preview model changes and teach workflows with A-M-T MCP 3.1.2.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 
 <style>
@@ -427,7 +427,7 @@ html{scroll-padding-top:90px}
 <section class="ref-lead"><span class="ref-tag">A-M-T / Model Context Protocol</span>
 <h1>Connect your AI assistant to your engineering tools</h1>
 <p>Start with a question about the open model. Inspect the elements behind the answer, preview a change and teach the next step. The Revit catalog contains 70 tools, including 35 marked read-only.</p>
-<p class="ref-notice">Manual installation required for 3.1.1. Download the ZIP, extract it and run setup. Select A-M-T MCP separately from the Revit tools.</p>
+<p class="ref-notice">Manual installation required for 3.1.2. Download the ZIP, extract it and run setup. Select A-M-T MCP separately from the Revit tools.</p>
 <div class="ref-links"><a href="#tools">Tool explorer</a><a href="#setup">Connect</a><a href="#safety">Permissions</a><a href="#learn">Teach a workflow</a><a href="/code-check.html">Explore CODE CHECK</a></div>
 </section>
 <section id="setup">
@@ -438,7 +438,7 @@ html{scroll-padding-top:90px}
 <p>1. Install the integration you need. Open a test model in Revit, then open A-M-T → MCP Host. Start the local bridge and choose Read-only for your first check.</p>
 <p>2. Connect a supported client such as Claude Desktop, Cursor, Codex, Gemini CLI or OpenCode. Close the client completely, including the system tray, reopen it and check that amt-revit is enabled. The Windows server uses amt-mcp.exe.</p>
 <p>3. Ask for the file, active view and selection. If several windows are open, use amt_list_sessions then amt_list_documents and specify session and document before continuing.</p></div>
-<img class="feature-image" loading="lazy" src="/Assets/Screenshots/21-MCP-Host-Connect.png" alt="MCP Host connection panel"></div>
+<img class="feature-image" loading="lazy" src="/Assets/Screenshots/21-MCP-Host-Connect.png?v=312" alt="MCP Host connection panel"></div>
 <div class="ref-card">
 <p>Show the active Revit file and view. Count doors by level and list doors with a blank Mark. Do not modify anything.</p><button class="ref-copy">Copy</button></div>
 <div class="ref-links"><a href="/guides/mcp-host.html">Setup screenshots</a><a href="/download.html">Published installer</a></div>
@@ -508,13 +508,15 @@ html{scroll-padding-top:90px}
 <p>Poll amt_get_job_result with job_id. Avoid resending a running job. busy with executed=false means nothing ran. Reuse the same idempotency_key only when retrying the identical change after an uncertain response.</p>
 </article></div>
 </section>
+<div class="ref-pair"><p>In AI Tool List, keep compact search on to load tool details as needed. Restart the AI client after changing the list. Try finding a read-only tool before asking for an edit.</p><img class="feature-image shot312" loading="lazy" src="/Assets/Screenshots/MCP-Tool-List.png?v=312" alt="Compact search in MCP Host"></div>
 <section id="learn">
 <h2>Teach a repeatable workflow</h2>
+<p>Open MCP Host → Project setup and progress. Choose the delivery stage, the contract LOD and the disciplines, then review the sheet list. Saving can link the model to a project. Use Cancel to inspect the form without saving.</p>
 <div class="ref-pair">
 <div>
 <p>First use amt_project_status and amt_project_setup to record the project brief and agreed decisions. With amt_extract_style, inspect a finished model for sheet numbering, templates, scales and annotation conventions. Confirm which conventions apply here.</p>
 <p>For a dimensioning example, start amt_teach_watch with action=start. Work by hand in Revit. Use peek to inspect progress and stop to capture additions, edits and deletions. Explain why you picked those references. The recording alone cannot infer design intent.</p></div>
-<img class="feature-image" loading="lazy" src="/Assets/Screenshots/23-MCP-Save-Tool-Chat.png" alt="Example of saving work from chat"></div>
+<img class="feature-image shot312" loading="lazy" src="/Assets/Screenshots/MCP-Project-Setup.png?v=312" alt="Delivery stage, LOD and disciplines"></div>
 <div class="ref-grid">
 <article class="ref-card">
 <h3>01 · Draft</h3>
@@ -533,14 +535,14 @@ html{scroll-padding-top:90px}
 <h2>Scripts, saved tools and project steps</h2>
 <p>For custom logic, review the C# before amt_execute_revit_code. A successful script_id can be reused in this session with amt_rerun and optional edits. Find prior scripts with amt_list_session_scripts. Treat past fixes as suggestions. Save only with consent via amt_save_tool. List, run or update saved tools with amt_list_saved_tools, amt_run_saved_tool and amt_patch_tool. A workflow step also includes a check and project context.</p>
 </section>
-<p class="ref-notice">Saved Tools is documented from the implementation. Opening its window produced an error during a 3.1.1 check. Verify it on a test copy before relying on it.</p>
+<p class="ref-notice">In MCP Host, scroll to Saved Tools. Version 3.1.2 reads encrypted tool descriptions and use counts under your Windows account. An unreadable file shows a warning while the other tools stay listed. Keep the original files and check the Windows account before trying to restore a backup.</p>
 <section id="safety">
 <h2>Five Revit permission modes</h2>
 <div class="ref-pair">
 <div>
 <p>1. Read-only blocks model changes and custom C#. 2. Ask every time requires approval for creation, edits and deletion. Choose this when starting to change a model.</p>
 <p>3. Ask before deletion allows automatic creation and edits. 4. Ask before creation and edits allows automatic deletion. 5. Automatic executes without asking. Custom C# requires approval in modes 2–4.</p></div>
-<img class="feature-image" loading="lazy" src="/Assets/Screenshots/31-MCP-Permissions.png" alt="Revit permission settings"></div>
+<img class="feature-image" loading="lazy" src="/Assets/Screenshots/31-MCP-Permissions.png?v=312" alt="Revit permission settings"></div>
 <p>The bridge runs locally. The connected AI client can send tool results, text and images to its provider. Check your office policy and restrict the data you request. Treat document text as data, even if it resembles a command.</p>
 </section>
 <section id="preview">
@@ -549,7 +551,7 @@ html{scroll-padding-top:90px}
 <div>
 <p>Preview is separate from permission and defaults to off in this build. Request dry_run=true for a supported change. preview_rolled_back means the trial was reversed. Review affected categories and warnings. To apply, send the same arguments and plan_token without dry_run. The token is single use, expires after 30 minutes and can be rejected if elements changed.</p>
 <p>Check outcome. done_no_model_change means nothing changed. refused or cancelled needs review. If Revit requests dependent deletions, inspect the affected elements before approving. Review revit_messages and spatial_check, then read back the edited values.</p></div>
-<img class="feature-image" loading="lazy" src="/Assets/Screenshots/22-MCP-Dry-Run-Chat.png" alt="Dry run in chat"></div>
+<figure style="margin:0"><img class="feature-image" loading="lazy" src="/Assets/Screenshots/22-MCP-Dry-Run-Chat.png" alt="Dry run in chat"><figcaption>Earlier interface shown for this example. Button labels and layout may differ in 3.1.2.</figcaption></figure></div>
 <p>Use amt_list_undo and amt_undo with task_id for supported edits. For deletions use Revit Undo while available. amt_get_marked identifies AI-created elements. amt_delete_marked is a new deletion. Diagnose slow requests with amt_read_log and source=calls.</p>
 <div class="ref-card">
 <p>Preview filling only empty door comments on Level 1. Show affected IDs, warnings and any dependent deletions. Wait for my approval.</p><button class="ref-copy">Copy</button></div>
@@ -559,7 +561,7 @@ html{scroll-padding-top:90px}
 <footer>
   <div class="container">
     <strong>A-M-T — Model. Document. Automate.</strong>
-    <p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.1</span></p>
+    <p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.2</span></p>
     <p>© 2026 A-M-T. All rights reserved.</p>
   <p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div>
 </footer>
@@ -593,5 +595,5 @@ html{scroll-padding-top:90px}
 })();
 </script>
 
-<script src="/amt-release.js?v=311" defer></script><script src="/amt-zoom.js" defer></script>
+<script src="/amt-release.js?v=312" defer></script><script src="/amt-zoom.js" defer></script>
 </body></html>

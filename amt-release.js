@@ -29,7 +29,7 @@
   var REPO = 'abdallahmostafataha6-blip/A-M-T';
   var API = 'https://api.github.com/repos/' + REPO + '/releases';
   var RELEASES = 'https://github.com/' + REPO + '/releases';
-  var CACHE_KEY = 'amt-github-releases-v311';
+  var CACHE_KEY = 'amt-github-releases-v312';
   var TTL = 30 * 60 * 1000;
 
   function isAr() { return (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0; }
@@ -219,7 +219,7 @@
           total += r.count;
           all.push(r);
         }
-        if (!all.length || !all.some(function (x) { return compareVersions(x.version, '3.1.1') >= 0; })) throw new Error('no release');
+        if (!all.length || !all.some(function (x) { return compareVersions(x.version, '3.1.2') >= 0; })) throw new Error('no release');
         all.sort(function (a, b) { return compareVersions(b.version, a.version) || String(b.date).localeCompare(String(a.date)); });
         data = { latest: all[0], all: all, total: total, counts: false };   // download counts are not shown to visitors
         saveCache();
