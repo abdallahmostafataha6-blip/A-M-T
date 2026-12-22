@@ -495,6 +495,11 @@ html{scroll-padding-top:90px}
 <p>Fail means the evaluated condition failed. Review means the finding needs interpretation. Not checked means the check needs manual evidence or lacks an input. Info adds context. Pass applies only to the tested condition and scope.</p>
 <p>Compare actual and required, inspect the level, element IDs, clause and source. Double-click a result to locate its elements. Read the suggested fix and distinguish missing model inputs from analysis inputs. A designer should approve any correction before editing and rerunning.</p></div>
 <img class="feature-image" loading="lazy" src="/Assets/Screenshots/26-Code-Check-Results.png" alt="Grouped results in Revit"></div>
+<article class="ref-panel" id="structural-example">
+<h3>Structural example · zero failures with open questions</h3>
+<p>This residential SBC 304-2018 run shows 215 passes, 46 items for review, 87 unchecked items and 0 failures. Expand Story drift and Strength load combinations. Both need input from the structural analysis. Check the study reference, units and governing cases before rerunning. The asterisk identifies a draft rule.</p>
+<img loading="lazy" class="feature-image" src="/Assets/Screenshots/31-Structural-Results.png" alt="A-M-T 3.1.1 structural results for SBC 304-2018">
+</article>
 <h2>Example · why a panel can be unchecked</h2>
 <p>For EL-INT-INTERRUPT, the implementation reads text parameters AMT Interrupting Rating Applies, AMT Interrupting Rating kA, AMT Available Fault Current kA and AMT Short Circuit Study Reference. A no flag skips the check. Missing applicability, numeric inputs or study reference triggers review. Obtain the study from the electrical engineer before filling gaps.</p>
 </section>
