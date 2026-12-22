@@ -4,12 +4,11 @@
 
 <h1 align="center">A-M-T | Architectural Modeling Toolkit</h1>
 
-<p align="center"><b>17 free tools for Autodesk Revit: modeling, sheets, dimensions, finishes, printing and AI (MCP).</b></p>
+<p align="center"><b>Revit automation, MCP integrations and model-based CODE CHECK · English / العربية</b></p>
 
 <p align="center">
   <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/abdallahmostafataha6-blip/A-M-T?label=release&color=16cce0"></a>
   <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/abdallahmostafataha6-blip/A-M-T/total?color=0f6f99"></a>
-  <img alt="Revit 2023-2026" src="https://img.shields.io/badge/Revit-2023%20%7C%202024%20%7C%202025%20%7C%202026-1f4e79">
   <img alt="Free" src="https://img.shields.io/badge/price-free-2e7d32">
 </p>
 
@@ -24,10 +23,44 @@
 
 ---
 
+## A-M-T 3.1.1 documentation preview
+
+The guides below describe the 3.1.1 build. [GitHub Releases](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest) determines which installer is available. Check the installed version before following the examples.
+
+المراجع دي بتشرح نسخة 3.1.1. راجع رقم الإصدار المنشور قبل التحميل، لأن بعض الأدوات ممكن تختلف عن النسخة المثبتة عندك.
+
+| Guide | English | العربية |
+|---|---|---|
+| MCP | [Connect a client](https://a-m-t-tools.pages.dev/mcp.html#setup) · [Tool explorer](https://a-m-t-tools.pages.dev/mcp.html#tools) | [الربط](https://a-m-t-tools.pages.dev/ar/mcp.html#setup) · [كتالوج الأدوات](https://a-m-t-tools.pages.dev/ar/mcp.html#tools) |
+| Workflow | [Teach steps](https://a-m-t-tools.pages.dev/mcp.html#learn) · [Permissions and undo](https://a-m-t-tools.pages.dev/mcp.html#safety) | [تعليم الخطوات](https://a-m-t-tools.pages.dev/ar/mcp.html#learn) · [الصلاحيات والتراجع](https://a-m-t-tools.pages.dev/ar/mcp.html#safety) |
+| CODE CHECK | [Discipline guide](https://a-m-t-tools.pages.dev/code-check.html#disciplines) · [Rule library](https://a-m-t-tools.pages.dev/code-check.html#sources) | [التخصصات](https://a-m-t-tools.pages.dev/ar/code-check.html#disciplines) · [مكتبة القواعد](https://a-m-t-tools.pages.dev/ar/code-check.html#sources) |
+
+### MCP
+
+Explore **70 Revit operations**, with input schemas, JSON examples and access flags. The compact list uses discovery and routing helpers, so the number of tools displayed by a client can differ. The application selector also covers **AutoCAD, 3ds Max, Navisworks, ETABS, SAFE, Excel, Word and PowerPoint**.
+
+1. Open a test model, start MCP Host and connect the client. Start with read-only access.
+2. Ask for the active model and view, then ask for door counts grouped by level.
+3. To try an edit, choose approval before every change and request a preview. Review affected IDs, warnings and any dependent deletions. Apply only after checking the result. Undo support depends on the operation and application.
+
+The bridge runs locally. Review your AI provider’s data policy before sharing project content. Saved Tools encountered a window error during a 3.1.1 spot check. Verify it in your environment.
+
+### CODE CHECK
+
+Run a read-only review for architecture, structure, electrical, HVAC, plumbing or model quality. Search **369 records** across SA, EG, INT and the additional Saudi 2024 and Egyptian 2025 structural editions. The internal review flag is set on 361 records, with 8 pending. This count describes reference records, not independently certified checks.
+
+Example arguments for **amt_code_check** in an Egyptian structural model
+
+~~~json
+{"section":"str","code":"EG","structural_edition":"2025","status":"all","show_window":true}
+~~~
+
+Compare measured and required values and review missing model or analysis inputs with the responsible engineer. Export HTML, Excel or BCF and compare with a previous Excel report using the same scope.
+
 ## Install
 
 1. Download **A-M-T-Setup** from the [latest release](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest).
-2. Close Revit and run the setup. If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**.
+2. Verify the installer against the published release, close the target applications and run the setup.
 3. Open Revit and use the **A-M-T** tab. Later updates: **Settings → Check for Updates** inside Revit.
 
 Full steps: [installation guide](https://a-m-t-tools.pages.dev/guides/installation.html).
@@ -42,9 +75,10 @@ Full steps: [installation guide](https://a-m-t-tools.pages.dev/guides/installati
 | Walls | Snap Walls to Grid · Column Dims · CW Types · Join in Views |
 | Finishes | Finishes by Room · Room Finish · Create Threshold |
 | Settings | Language (English / العربية) · TAP Coloring · Check for Updates |
-| MCP | MCP Host: lets Claude, ChatGPT, Cursor and other AI apps read and edit the model, with your approval |
+| Review | CODE CHECK · results, reports and comparison |
+| MCP | MCP Host · client connections, preview and permission settings |
 
-Every tool has a guide with pictures and a video on the [website](https://a-m-t-tools.pages.dev/tools.html).
+Browse illustrated guides on the [website](https://a-m-t-tools.pages.dev/tools.html).
 
 ## Report a problem or suggest an idea
 
@@ -62,6 +96,8 @@ This repository holds the website (Cloudflare Pages deploys it from `main`) and 
 | `guides/` | One guide page per tool, plus the installation guide |
 | `ar/` | Arabic site. **Generated** by `tools/build_ar.py`: do not edit by hand |
 | `i18n/ar.json` | Arabic translations ("English text": "النص العربي"). `i18n/missing.txt` lists texts still without one |
+| `reference-mcp.json`, `reference-rules.json` | Documentation snapshots. Keep separate from the live updater feed in `codecheck/rules.json`. |
+| `reference.js`, `reference.css` | Bilingual catalog search, filters and example copying |
 | `Assets/` | Logo, screenshots, tool icons, videos |
 | `Documentation/` | PDF guides |
 | `amt-release.js` | Reads the latest GitHub release (version, notes, download link, size, SHA-256, downloads) for every page |

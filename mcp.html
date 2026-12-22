@@ -4,13 +4,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A-M-T MCP Server | AI for Revit with 57 Tools</title>
-<meta name="description" content="The A-M-T MCP server lets Claude, Cursor, Codex and other AI apps read, check and change Revit models: 57 tools, fewer tokens, saved tools, dry-run previews, undo and five approval modes.">
+<title>A-M-T MCP · 70 Revit tools and nine integrations · 3.1.1 preview</title>
+<meta name="description" content="Connect AI clients, explore Revit tool inputs, preview model changes and teach workflows with A-M-T MCP 3.1.1.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
 <meta name="theme-color" content="#071824">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","softwareVersion":"1.16.6","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server with 57 tools that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png"}
 </script>
 <style>
 :root{
@@ -370,16 +370,16 @@ body { animation: amt-page-enter .45s ease-out both; }
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="A-M-T MCP Server | AI for Revit with 57 Tools">
-  <meta property="og:description" content="The A-M-T MCP server lets Claude, Cursor, Codex and other AI apps read, check and change Revit models: 57 tools, fewer tokens, saved tools, dry-run previews, undo and five approval modes.">
+  <meta property="og:title" content="A-M-T MCP · 70 Revit tools and nine integrations · 3.1.1 preview">
+  <meta property="og:description" content="Connect AI clients, explore Revit tool inputs, preview model changes and teach workflows with A-M-T MCP 3.1.1.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/mcp.html">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
   <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="A-M-T MCP Server | AI for Revit with 57 Tools">
-  <meta name="twitter:description" content="The A-M-T MCP server lets Claude, Cursor, Codex and other AI apps read, check and change Revit models: 57 tools, fewer tokens, saved tools, dry-run previews, undo and five approval modes.">
+  <meta name="twitter:title" content="A-M-T MCP · 70 Revit tools and nine integrations · 3.1.1 preview">
+  <meta name="twitter:description" content="Connect AI clients, explore Revit tool inputs, preview model changes and teach workflows with A-M-T MCP 3.1.1.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
 
 <style>
@@ -415,142 +415,151 @@ html{scroll-padding-top:90px}
 <link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/mcp.html">
 <link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/mcp.html">
 <link rel="stylesheet" href="/amt-site.css">
+<link rel="stylesheet" href="/reference.css">
+<script defer src="/reference.js"></script>
 </head><body><header><div class="container"><nav>
 <a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png" alt="A-M-T Logo"><span>A-M-T</span></a>
 <div class="navlinks">
 <a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a>
 <a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a>
 </div><div class="language-switch" role="group" aria-label="Language"><a href="/mcp.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/mcp.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
-<main>
-  <section class="feature-hero container">
-    <span class="section-kicker">A-M-T MCP Server</span>
-    <h1>Let AI work inside your Revit model — safely</h1>
-    <p>A-M-T includes a full MCP server: 57 tools that let Claude, Cursor, Codex, Gemini CLI and other AI apps read, check, document and change Revit models on your computer. It uses few tokens, shows every change before it happens, and learns the tasks you repeat.</p>
-    <a class="btn" href="/guides/mcp-host.html">Set up MCP Host</a>
-    <a class="btn secondary" href="/download.html">Download A-M-T — Free</a>
-  </section>
-
-  <section class="container">
-    <div class="features-overview mcp-stats">
-      <div class="features-overview-card"><strong>57</strong><span>MCP tools for Revit</span></div>
-      <div class="features-overview-card"><strong>~2,300</strong><span>tokens for the tool list, instead of 6,800</span></div>
-      <div class="features-overview-card"><strong>5</strong><span>approval modes, from read-only to automatic</span></div>
-      <div class="features-overview-card"><strong>Local</strong><span>bridge on 127.0.0.1, on your computer</span></div>
-    </div>
-  </section>
-
-  <section class="section container">
-    <div class="feature-intro">
-      <span class="section-kicker">More than a connector</span>
-      <h2>A complete AI layer for Revit</h2>
-      <p>Most Revit MCP servers only pass messages. A-M-T is built as a project of its own: it saves tokens, previews and undoes changes, follows your approval rules, answers Revit's dialogs and turns repeated work into tools.</p>
-    </div>
-    <div class="feature-showcase">
-      <div class="feature-image-wrap"><img class="feature-image" src="/Assets/Screenshots/21-MCP-Host-Status.png" alt="MCP Host window showing the AI apps found on this computer" loading="lazy"></div>
-      <div class="feature-copy">
-        <span class="section-kicker">One-click setup</span>
-        <h2>Connects to the AI apps you already use</h2>
-        <p>MCP Host finds the AI apps on your computer and writes their settings for you: Claude Desktop (also the Microsoft Store version), Cursor, Codex, Gemini CLI and OpenCode. The server ships as a single program, amt-mcp.exe — no Python and nothing else to install.</p>
-        <div class="tool-tags"><span>Claude</span><span>Cursor</span><span>Codex</span><span>Gemini CLI</span><span>OpenCode</span></div>
-        <ul class="feature-benefits"><li>“Fix AI app settings” repairs apps that point to an old version</li><li>Several Revit windows at once: each one takes the next free port</li><li>Every open file can be targeted by name</li><li>A list of the last calls with their time, to see what the AI did</li></ul>
-        <p><a class="text-link" href="/guides/mcp-host.html">Read the setup guide →</a></p>
-      </div>
-    </div>
-    <div class="feature-showcase" id="tokens">
-      <div class="feature-image-wrap"><img class="feature-image" src="/Assets/Screenshots/21-MCP-Host-Policies.png" alt="MCP Host settings: compact tool list and approval modes" loading="lazy"></div>
-      <div class="feature-copy">
-        <span class="section-kicker">Token saving</span>
-        <h2>Built to use less of your AI plan</h2>
-        <p>Many MCP servers send the full description of every tool with every message. A-M-T sends a compact list — about 2,300 tokens instead of 6,800 — and the AI opens a tool’s full description only when it needs it.</p>
-        <p>Reads start small and continue page by page, counts and totals are calculated inside Revit, and long jobs return a job id instead of timing out. Less text in the chat means faster answers and more work from the same plan.</p>
-        <div class="tool-tags"><span>Compact tool list</span><span>Paged reads</span><span>Counts in Revit</span><span>Job ids</span></div>
-        <ul class="feature-benefits"><li>About 10 core tools always shown, the rest on demand</li><li>Paged results: the AI continues where it stopped and never repeats</li><li>Counts and sums grouped by category or parameter, calculated in Revit</li><li>Short parameter output by default, full details only when asked</li></ul>
-      </div>
-    </div>
-    <div class="feature-showcase" id="save-tools">
-      <div class="feature-image-wrap"><img class="feature-image" src="/Assets/Screenshots/23-MCP-Save-Tool-Chat.png" alt="An AI app offering to save a repeated task as an A-M-T tool" loading="lazy"></div>
-      <div class="feature-copy">
-        <span class="section-kicker">Save Tools</span>
-        <h2>It learns the tasks you repeat</h2>
-        <p>When the AI has done the same kind of task successfully several times, it offers to save it as a real A-M-T tool with its own settings — for example “add levels above the top level”. From then on it runs in one step: faster, cheaper and the same every time. It is saved only when you say yes.</p>
-        <p><strong>You don’t always need the strongest AI model.</strong> The hard part — writing and testing the code — is done once, by a strong model. After that, a smaller, faster and cheaper model can run the saved tool just by filling in its settings, because the tool already knows how to do the work.</p>
-        <div class="tool-tags"><span>Saved tools</span><span>Smaller models</span><span>Your settings</span></div>
-        <ul class="feature-benefits"><li>A strong model builds the tool once; any model can run it after that</li><li>Saved tools stay on your computer, also after updates</li><li>Delete a tool by asking the AI; deleted tools can be restored from the _deleted folder</li><li>Open the saved tools folder from MCP Host</li></ul>
-      </div>
-    </div>
-    <div class="feature-showcase" id="preview">
-      <div class="feature-image-wrap"><img class="feature-image" src="/Assets/Screenshots/22-MCP-Dry-Run-Chat.png" alt="An AI app explaining what a change would do after a dry run" loading="lazy"></div>
-      <div class="feature-copy">
-        <span class="section-kicker">Preview before change</span>
-        <h2>See exactly what will happen — before it happens</h2>
-        <p>Any change can run first as a dry run: Revit does the work, A-M-T records what would be added, changed and deleted, then rolls everything back. The AI explains the result in plain words, including elements Revit would remove with it.</p>
-        <p>The real run must match the preview, or it is refused. After a change, the AI can undo it by its task id, and every element the AI made is marked so it can be found and removed together.</p>
-        <div class="tool-tags"><span>Dry run</span><span>Plan token</span><span>Undo</span><span>Marked elements</span></div>
-        <ul class="feature-benefits"><li>Counts by category: what would be added, changed and deleted</li><li>Revit messages during the change are reported, never hidden</li><li>Undo any AI change by its task id</li></ul>
-      </div>
-    </div>
-    <div class="feature-showcase" id="safety">
-      <div class="feature-image-wrap"><img class="feature-image" src="/Assets/Screenshots/24-MCP-Approval.png" alt="Revit asking before running AI code, with Allow once and Allow for 30 minutes" loading="lazy"></div>
-      <div class="feature-copy">
-        <span class="section-kicker">Your rules</span>
-        <h2>Five approval modes. Revit asks — you decide.</h2>
-        <p>Choose when Revit asks before the AI changes the model: read-only; ask before every change (recommended); ask before deletions only; ask before creation and edits only; or automatic. Custom C# code always asks unless you chose automatic, and you can allow it for 30 minutes in one Revit window.</p>
-        <div class="tool-tags"><span>Read-only</span><span>Ask before every change</span><span>Allow for 30 minutes</span></div>
-        <ul class="feature-benefits"><li>If Revit can continue only by deleting elements, the change is cancelled and the AI asks you first (default)</li><li>Warnings and dialogs that appear during AI work are answered and reported back</li><li>Your own dialogs are never touched</li></ul>
-      </div>
-    </div>
-    <div class="feature-showcase" id="tools">
-      <div class="feature-image-wrap"><img class="feature-image" src="/Assets/Screenshots/18-DIMS-EX-IN-Plan.png" alt="A plan dimensioned by DIMS EX&amp;IN, run from an AI app" loading="lazy"></div>
-      <div class="feature-copy">
-        <span class="section-kicker">Real drawing work</span>
-        <h2>Not just questions: the AI uses A-M-T’s own tools</h2>
-        <p>Through MCP the AI can run DIMS EX&amp;IN, create views, sheets and schedules, place views on sheets, tag elements, export PDF and images, audit the model and run CODE CHECK — in architectural, structural and MEP models, including linked models.</p>
-        <div class="tool-tags"><span>DIMS EX&amp;IN</span><span>Sheets &amp; views</span><span>Tags</span><span>CODE CHECK</span><span>PDF &amp; images</span></div>
-        <ul class="feature-benefits"><li>Find elements with filters, also in linked models</li><li>Change one parameter on everything a filter picks</li><li>The full Revit API for anything else, with your approval</li></ul>
-      </div>
-    </div>
-
-    <div class="feature-intro" style="margin-top:58px">
-      <span class="section-kicker">57 tools</span>
-      <h2>Grouped by the job they do</h2>
-      <p>The AI sees a short list and opens the group it needs.</p>
-    </div>
-    <div class="workflow-summary mcp-groups">
-      <article class="workflow-summary-card"><div class="summary-icon">⌕</div><h3>Read &amp; find</h3><p>The open view and file, elements, filtered queries, rooms and their boundaries, schedules, warnings and linked models.</p></article>
-      <article class="workflow-summary-card"><div class="summary-icon">✎</div><h3>Change</h3><p>Parameters one by one, by filter or in batches; walls, levels, views and sheets.</p></article>
-      <article class="workflow-summary-card"><div class="summary-icon">↺</div><h3>Delete &amp; undo</h3><p>Deletes with a preview first, undo by task id, and the elements the AI made.</p></article>
-      <article class="workflow-summary-card"><div class="summary-icon">▤</div><h3>Views &amp; sheets</h3><p>Create views, sheets and schedules, place views, read and set crops.</p></article>
-      <article class="workflow-summary-card"><div class="summary-icon">↔</div><h3>Annotation</h3><p>DIMS EX&amp;IN dimensions and tags, with the faces and references they need.</p></article>
-      <article class="workflow-summary-card"><div class="summary-icon">✓</div><h3>Check</h3><p>CODE CHECK, model audit and Revit warnings.</p></article>
-      <article class="workflow-summary-card"><div class="summary-icon">⇩</div><h3>Export</h3><p>PDF and view images.</p></article>
-      <article class="workflow-summary-card"><div class="summary-icon">★</div><h3>Saved tools</h3><p>Save, list, run and delete the tools made from your repeated tasks.</p></article>
-      <article class="workflow-summary-card"><div class="summary-icon">{ }</div><h3>Revit API</h3><p>C# code for anything else, always under your approval rules.</p></article>
-    </div>
-    <div class="feature-showcase" id="setup">
-      <div class="feature-image-wrap"><img class="feature-image" src="/Assets/Screenshots/21-MCP-Host-Connect.png" alt="MCP Host: connect an AI client and copy the configuration" loading="lazy"></div>
-      <div class="feature-copy">
-        <span class="section-kicker">Setup</span>
-        <h2>Ready in three steps</h2>
-        <p><strong>1.</strong> Install A-M-T for Revit 2023–2027.</p>
-        <p><strong>2.</strong> In the A-M-T ribbon open <strong>MCP Host</strong>, turn the bridge on and choose an approval mode.</p>
-        <p><strong>3.</strong> Press <strong>Fix AI app settings</strong> (or copy the configuration into your AI app), then restart the AI app completely.</p>
-        <ul class="feature-benefits"><li>Works with desktop AI apps on the same computer</li><li>What the AI reads is sent to your AI provider, like any chat; cloud AI cannot reach your Revit directly</li></ul>
-        <p><a class="text-link" href="/guides/mcp-host.html">Open the full MCP Host guide →</a></p>
-      </div>
-    </div>
-
-    <div class="center-cta">
-      <h2>Bring your AI into Revit — on your terms.</h2>
-      <p>A-M-T and its MCP server are free.</p>
-      <a class="btn" href="/download.html">Download A-M-T — Free</a>
-      <a class="btn secondary" href="/guides/mcp-host.html">MCP Host guide</a>
-    </div>
-  </section>
+<main class="container ref">
+<section class="ref-lead"><span class="ref-tag">A-M-T / Model Context Protocol</span>
+<h1>Connect your AI assistant to your engineering tools</h1>
+<p>Start with a question about the open model. Inspect the elements behind the answer, preview a change and teach the next step. The Revit catalog contains 70 tools, including 35 marked read-only.</p>
+<p class="ref-notice">3.1.1 documentation preview. Downloads follow GitHub Releases. Check your installed version before using these features.</p>
+<div class="ref-links"><a href="#tools">Tool explorer</a><a href="#setup">Connect</a><a href="#safety">Permissions</a><a href="#learn">Teach a workflow</a><a href="/code-check.html">Explore CODE CHECK</a></div>
+</section>
+<section id="setup">
+<h2>From installation to your first query</h2>
+<div class="ref-pair">
+<div>
+<p>MCP is the protocol between the AI client and the local A-M-T server. The client selects a tool and sends arguments. The server asks the open application to perform the operation and returns structured results to the client.</p>
+<p>1. Install the integration you need. Open a test model in Revit, then open A-M-T → MCP Host. Start the local bridge and choose Read-only for your first check.</p>
+<p>2. Connect a supported client such as Claude Desktop, Cursor, Codex, Gemini CLI or OpenCode. Close the client completely, including the system tray, reopen it and check that amt-revit is enabled. The Windows server uses amt-mcp.exe.</p>
+<p>3. Ask for the file, active view and selection. If several windows are open, use amt_list_sessions then amt_list_documents and specify session and document before continuing.</p></div>
+<img class="feature-image" loading="lazy" src="/Assets/Screenshots/21-MCP-Host-Connect.png" alt="MCP Host connection panel"></div>
+<div class="ref-card">
+<p>Show the active Revit file and view. Count doors by level and list doors with a blank Mark. Do not modify anything.</p><button class="ref-copy">Copy</button></div>
+<div class="ref-links"><a href="/guides/mcp-host.html">Setup screenshots</a><a href="/download.html">Published installer</a></div>
+</section>
+<section id="apps">
+<h2>Nine applications, nine starting points</h2>
+<p>Each integration requires its own installed program and connection. Start with status. Use amt_workspace when available to check open applications, the foreground window and recent work. Verify the destination before moving data between programs.</p>
+<div class="ref-grid">
+<article class="ref-card">
+<h3>Revit</h3>
+<p>amt_get_active_context → amt_query_elements. Inspect linked models, quantify rooms, create views, schedule elements and issue sheets.</p>
+</article>
+<article class="ref-card">
+<h3>AutoCAD</h3>
+<p>cad_status → cad_query. Confirm drawing units, inspect blocks and Xrefs, total lengths by layer, review drawings and plot layouts.</p>
+</article>
+<article class="ref-card">
+<h3>3ds Max</h3>
+<p>max_status → max_query. Inspect layers, materials, modifiers and cameras. Check renderer and frames before rendering.</p>
+</article>
+<article class="ref-card">
+<h3>Navisworks</h3>
+<p>nav_status → nav_clashes. Inspect model trees and sets, compare test results and export a report. Check clash_detective availability first.</p>
+</article>
+<article class="ref-card">
+<h3>ETABS</h3>
+<p>etabs_status → etabs_list_tables. Confirm units and model lock, select result cases or combinations, then read the chosen table.</p>
+</article>
+<article class="ref-card">
+<h3>SAFE</h3>
+<p>safe_status → safe_list_tables → safe_read_table. Verify result selection and units. Keep a backup before API edits in SAFE or ETABS because undo may be unavailable.</p>
+</article>
+<article class="ref-card">
+<h3>Excel</h3>
+<p>excel_status → excel_read. Confirm workbook, sheet and range. excel_write returns prior values. Keep them for restoration because Ctrl+Z cannot undo this write.</p>
+</article>
+<article class="ref-card">
+<h3>Word</h3>
+<p>word_status → word_read. Check the selection and paragraph numbers before replacing text or appending a report.</p>
+</article>
+<article class="ref-card">
+<h3>PowerPoint</h3>
+<p>powerpoint_status → powerpoint_read. Confirm the deck and slide, then add a slide or update shape text.</p>
+</article></div>
+<div class="ref-card">
+<p>Count doors per level in Revit. Show me the totals and the target workbook first. After approval, put them on a new Excel sheet and draft a Word summary.</p><button class="ref-copy">Copy</button></div>
+</section>
+<section id="tools">
+<h2>Explore the tool catalog</h2>
+<p>Choose an application and search by operation. Expand a Revit entry for arguments, required fields (*) and sample JSON. Other applications list operations and access flags. A read flag may still permit selection, switching views or exporting files. Examples never run from this page.</p>
+<div data-reference="mcp">
+<p>Loading catalog…</p></div><a href="/reference-mcp.json">Open catalog data (JSON)</a>
+</section>
+<section id="tokens">
+<h2>How the assistant finds the right tool</h2>
+<div class="ref-grid">
+<article class="ref-card">
+<h3>Compact mode</h3>
+<p>The default compact list exposes six core Revit operations plus helpers. Search in English or Arabic with amt_find_tools and inspect inputs with amt_tool_help. Other operations use amt_read, amt_change or amt_delete with tool and args. The full catalog lists operations individually.</p>
+</article>
+<article class="ref-card">
+<h3>Quantities and links</h3>
+<p>Use group_by and sum for totals. For linked files choose links=all and keep IDs as linkId:elementId. Revit distances use mm. For partial results follow next_offset. Request param_format=full for units, storage and raw values.</p>
+</article>
+<article class="ref-card">
+<h3>Long jobs</h3>
+<p>Poll amt_get_job_result with job_id. Avoid resending a running job. busy with executed=false means nothing ran. Reuse the same idempotency_key only when retrying the identical change after an uncertain response.</p>
+</article></div>
+</section>
+<section id="learn">
+<h2>Teach a repeatable workflow</h2>
+<div class="ref-pair">
+<div>
+<p>First use amt_project_status and amt_project_setup to record the project brief and agreed decisions. With amt_extract_style, inspect a finished model for sheet numbering, templates, scales and annotation conventions. Confirm which conventions apply here.</p>
+<p>For a dimensioning example, start amt_teach_watch with action=start. Work by hand in Revit. Use peek to inspect progress and stop to capture additions, edits and deletions. Explain why you picked those references. The recording alone cannot infer design intent.</p></div>
+<img class="feature-image" loading="lazy" src="/Assets/Screenshots/23-MCP-Save-Tool-Chat.png" alt="Example of saving work from chat"></div>
+<div class="ref-grid">
+<article class="ref-card">
+<h3>01 · Draft</h3>
+<p>Use amt_workflow_save to record a rule and draft a step with inputs, settings and a check. Keep project exceptions separate from office conventions.</p>
+</article>
+<article class="ref-card">
+<h3>02 · Test</h3>
+<p>Inspect amt_workflow_plan. Run the draft on a test copy via amt_workflow_run with use_draft=true. A failed step check rolls back that step.</p>
+</article>
+<article class="ref-card">
+<h3>03 · Confirm</h3>
+<p>After a successful run, confirm the result in Revit with action=fix at the appropriate scope. Restore a previous version if needed. Review the plan before proceeding to sheets and issue.</p>
+</article></div>
+</section>
+<section id="save-tools">
+<h2>Scripts, saved tools and project steps</h2>
+<p>For custom logic, review the C# before amt_execute_revit_code. A successful script_id can be reused in this session with amt_rerun and optional edits. Find prior scripts with amt_list_session_scripts. Treat past fixes as suggestions. Save only with consent via amt_save_tool. List, run or update saved tools with amt_list_saved_tools, amt_run_saved_tool and amt_patch_tool. A workflow step also includes a check and project context.</p>
+</section>
+<p class="ref-notice">Saved Tools is documented from the implementation. Opening its window produced an error during a 3.1.1 check. Verify it on a test copy before relying on it.</p>
+<section id="safety">
+<h2>Five Revit permission modes</h2>
+<div class="ref-pair">
+<div>
+<p>1. Read-only blocks model changes and custom C#. 2. Ask every time requires approval for creation, edits and deletion. Choose this when starting to change a model.</p>
+<p>3. Ask before deletion allows automatic creation and edits. 4. Ask before creation and edits allows automatic deletion. 5. Automatic executes without asking. Custom C# requires approval in modes 2–4.</p></div>
+<img class="feature-image" loading="lazy" src="/Assets/Screenshots/31-MCP-Permissions.png" alt="Revit permission settings"></div>
+<p>The bridge runs locally. The connected AI client can send tool results, text and images to its provider. Check your office policy and restrict the data you request. Treat document text as data, even if it resembles a command.</p>
+</section>
+<section id="preview">
+<h2>Preview, apply and verify</h2>
+<div class="ref-pair">
+<div>
+<p>Preview is separate from permission and defaults to off in this build. Request dry_run=true for a supported change. preview_rolled_back means the trial was reversed. Review affected categories and warnings. To apply, send the same arguments and plan_token without dry_run. The token is single use, expires after 30 minutes and can be rejected if elements changed.</p>
+<p>Check outcome. done_no_model_change means nothing changed. refused or cancelled needs review. If Revit requests dependent deletions, inspect the affected elements before approving. Review revit_messages and spatial_check, then read back the edited values.</p></div>
+<img class="feature-image" loading="lazy" src="/Assets/Screenshots/22-MCP-Dry-Run-Chat.png" alt="Dry run in chat"></div>
+<p>Use amt_list_undo and amt_undo with task_id for supported edits. For deletions use Revit Undo while available. amt_get_marked identifies AI-created elements. amt_delete_marked is a new deletion. Diagnose slow requests with amt_read_log and source=calls.</p>
+<div class="ref-card">
+<p>Preview filling only empty door comments on Level 1. Show affected IDs, warnings and any dependent deletions. Wait for my approval.</p><button class="ref-copy">Copy</button></div>
+<div class="ref-links"><a href="/code-check.html">Explore CODE CHECK</a><a href="#tools">Back to catalog</a></div>
+</section>
 </main>
 <footer>
   <div class="container">
     <strong>A-M-T — Model. Document. Automate.</strong>
-    <p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 1.9.1</span></p>
+    <p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 1.12.0</span></p>
     <p>© 2026 A-M-T. All rights reserved.</p>
   <p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div>
 </footer>

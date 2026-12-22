@@ -342,6 +342,8 @@ html{scroll-padding-top:90px}
 <link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/contact.html">
 <link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/faq.html">
 <link rel="stylesheet" href="/amt-site.css">
+<link rel="stylesheet" href="/reference.css">
+<script defer src="/reference.js"></script>
 </head><body><header><div class="container"><nav>
 <a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png" alt="A-M-T Logo"><span>A-M-T</span></a>
 <div class="navlinks">
@@ -349,7 +351,9 @@ html{scroll-padding-top:90px}
 <a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a>
 </div><div class="language-switch" role="group" aria-label="Language"><a href="/faq.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/faq.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header><main class="container"><section class="amt-doc">
 <span class="eyebrow">Help</span>
-<h1>FAQ &amp; troubleshooting</h1>
+<h1>FAQ &amp; troubleshooting</h1><div class="ref container"><div class="ref-panel"><span class="ref-tag">A-M-T / 3.1.1</span><h2>Preview the new engineering tools</h2><p class="ref-notice">3.1.1 documentation preview. Downloads follow GitHub Releases. Check your installed version before using these features.</p><div class="ref-grid"><article class="ref-card"><h3>Why do I see fewer tools?</h3><p>Check your installer version, compact mode and permissions. In compact mode use amt_find_tools. Restart the client after linking it.</p></article>
+<article class="ref-card"><h3>Does every change get a preview?</h3><p>Preview is optional. Ask for a dry run first and check the outcome. Revit approval settings apply separately.</p></article>
+<article class="ref-card"><h3>Does a pass certify compliance?</h3><p>A pass applies to the evaluated condition. Review scope, untested items and source editions with the responsible engineer.</p></article></div><div class="ref-links"><a href="/mcp.html">Explore MCP</a><a href="/code-check.html">Explore CODE CHECK</a></div></div></div>
 <p class="lead">Quick answers to the questions we hear most. Still stuck? <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a> or <a href="/contact.html">contact us</a>.</p>
 
 <h2>Installation</h2>
@@ -358,7 +362,7 @@ html{scroll-padding-top:90px}
 <details><summary>Windows says "Windows protected your PC". Is the installer safe?</summary><p>The installer is not signed with a paid certificate, so Windows does not know it yet. Click <b>More info</b>, then <b>Run anyway</b>. To check that the file is the original, compare its SHA-256 with the one on the <a href="/download.html">Download page</a> (PowerShell: <code>Get-FileHash .\A-M-T-Setup-x.y.z.exe</code>).</p></details>
 <details><summary>Do I need administrator rights?</summary><p>No. A-M-T installs for your Windows user only. Optional extras (PDF24, some AI apps) may ask for administrator approval.</p></details>
 <details><summary>The A-M-T tab does not appear in Revit.</summary><p>Close Revit completely and open it again: a new version loads the next time Revit starts. Check that the setup was run for your Revit version. If Revit shows a message about the add-in, send us a screenshot.</p></details>
-<details><summary>Where are the A-M-T files?</summary><p>Add-in: <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;\A-M-T</code>. Settings and logs: <code>%APPDATA%\A-M-T</code>. MCP server: <code>%LOCALAPPDATA%\A-M-T\mcp</code>. Versions before 1.9.1 used the name EL-T0P; the setup moves everything automatically.</p></details>
+<details><summary>Where are the A-M-T files?</summary><p>Add-in: <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;\A-M-T</code>. Settings and logs: <code>%APPDATA%\A-M-T</code>. MCP server: <code>%LOCALAPPDATA%\A-M-T\mcp</code>. Versions before 1.12.0 used the name EL-T0P; the setup moves everything automatically.</p></details>
 
 <h2>Updates</h2>
 <details><summary>How do I update?</summary><p>In Revit open the A-M-T tab, Settings, <b>Check for Updates</b>. It downloads the latest release from GitHub, checks its SHA-256 and installs it; the new version loads the next time Revit starts. You can also download the setup again from this site.</p></details>
@@ -379,7 +383,7 @@ html{scroll-padding-top:90px}
 </section></main><footer>
   <div class="container">
     <strong>A-M-T — Model. Document. Automate.</strong>
-    <p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 1.9.1</span></p>
+    <p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 1.12.0</span></p>
     <p>© 2026 A-M-T. All rights reserved.</p>
   <p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div>
 </footer>

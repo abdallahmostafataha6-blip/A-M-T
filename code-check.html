@@ -4,13 +4,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A-M-T CODE CHECK | Check Revit Models Against the Building Code</title>
-<meta name="description" content="A-M-T CODE CHECK reviews Revit models against the Saudi, Egyptian and international (IBC / ADA) codes: 316 approved rules with their sources, six disciplines, read only, with HTML, Excel and BCF reports.">
+<title>A-M-T CODE CHECK · 369 rule records · 3.1.1 preview</title>
+<meta name="description" content="Search the 3.1.1 reference for Saudi, Egyptian and international checks in Revit. Read findings and run CODE CHECK via MCP.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
 <meta name="theme-color" content="#071824">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","softwareVersion":"1.16.6","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server with 57 tools that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png"}
 </script>
 <style>
 :root{
@@ -370,16 +370,16 @@ body { animation: amt-page-enter .45s ease-out both; }
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="A-M-T CODE CHECK | Check Revit Models Against the Building Code">
-  <meta property="og:description" content="A-M-T CODE CHECK reviews Revit models against the Saudi, Egyptian and international (IBC / ADA) codes: 316 approved rules with their sources, six disciplines, read only, with HTML, Excel and BCF reports.">
+  <meta property="og:title" content="A-M-T CODE CHECK · 369 rule records · 3.1.1 preview">
+  <meta property="og:description" content="Search the 3.1.1 reference for Saudi, Egyptian and international checks in Revit. Read findings and run CODE CHECK via MCP.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/code-check.html">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
   <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="A-M-T CODE CHECK | Check Revit Models Against the Building Code">
-  <meta name="twitter:description" content="A-M-T CODE CHECK reviews Revit models against the Saudi, Egyptian and international (IBC / ADA) codes: 316 approved rules with their sources, six disciplines, read only, with HTML, Excel and BCF reports.">
+  <meta name="twitter:title" content="A-M-T CODE CHECK · 369 rule records · 3.1.1 preview">
+  <meta name="twitter:description" content="Search the 3.1.1 reference for Saudi, Egyptian and international checks in Revit. Read findings and run CODE CHECK via MCP.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
 
 <style>
@@ -430,43 +430,99 @@ html{scroll-padding-top:90px}
 <link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/code-check.html">
 <link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/code-check.html">
 <link rel="stylesheet" href="/amt-site.css">
+<link rel="stylesheet" href="/reference.css">
+<script defer src="/reference.js"></script>
 </head><body><header><div class="container"><nav>
 <a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png" alt="A-M-T Logo"><span>A-M-T</span></a>
 <div class="navlinks">
 <a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a>
 <a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a>
-</div><div class="language-switch" role="group" aria-label="Language"><a href="/code-check.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/code-check.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header> <main>
-<section class="feature-hero container"> <span class="cc-first">A first — free, inside Revit: Saudi, Egyptian and international codes</span><br> <span class="section-kicker">A-M-T CODE CHECK</span> <h1>The building code, checked inside Revit</h1> <p>CODE CHECK reviews the model against the Saudi, Egyptian and international (IBC / ADA) codes — parking, stairs, fire, travel distance, accessibility and more, in architectural, structural, electrical, HVAC and plumbing models. It only reads: your model is not changed.</p> <p class="cc-note">As far as we know, no other Revit add-in checks the Egyptian code, or the Saudi and Egyptian codes together — and none does it for free.</p> <a class="btn" href="/guides/code-check.html">Read the CODE CHECK guide</a> <a class="btn secondary" href="/download.html">Download A-M-T — Free</a> </section>
-<section class="container"> <div class="features-overview cc-stats"> <div class="features-overview-card"><strong>316</strong><span>approved rules, each with its source</span></div> <div class="features-overview-card"><strong>3</strong><span>codes: Saudi, Egyptian and international</span></div> <div class="features-overview-card"><strong>6</strong><span>sections, from architecture to model quality</span></div> <div class="features-overview-card"><strong>0</strong><span>changes to your elements: read only</span></div> </div> </section>
-<section class="section container"> <div class="feature-intro"> <span class="section-kicker">More than a checklist</span> <h2>A code review that knows your model</h2> <p>CODE CHECK reads rooms, doors, stairs, walls and links the way an engineer reviews a drawing: it measures the real path of travel, finds the fire rating each stair needs, and tells you which element breaks which rule and why.</p> </div>
-<div class="feature-intro" id="compare-tools" style="margin-top:40px"> <span class="section-kicker">Why it is different</span> <h2>Nothing else does all of this together</h2> <p>Code-checking tools exist, but they are paid, built for American codes, or check files you upload to a website.</p> </div>
-<div class="cc-compare-wrap"><table class="cc-compare"><thead><tr><th></th><th>Other code-checking tools</th><th class="cc-us">A-M-T CODE CHECK</th></tr></thead><tbody>
-<tr><td>Price</td><td>Paid subscriptions or quotes</td><td class="cc-us">Free</td></tr>
-<tr><td>Codes</td><td>Mostly American: IBC and US state codes</td><td class="cc-us">Saudi, Egyptian and international (IBC / ADA)</td></tr>
-<tr><td>Where it works</td><td>Often a website you upload PDF, DWG or IFC files to</td><td class="cc-us">Inside Revit, on your live model and its links</td></tr>
-<tr><td>How it decides</td><td>Often AI that reads the drawings</td><td class="cc-us">316 written rules, each naming its source</td></tr>
-<tr><td>Disciplines</td><td>Mostly architecture and fire</td><td class="cc-us">Architecture, structure, electrical, HVAC, plumbing and model quality</td></tr>
-<tr><td>After the check</td><td>A list of issues</td><td class="cc-us">Double-click to find the element, compare with the last report, BCF export</td></tr>
-</tbody></table></div>
-<div class="feature-showcase" id="setup"> <div class="feature-image-wrap"><img class="feature-image" src="/Assets/Screenshots/25-Code-Check-Dialog.png" alt="CODE CHECK window: section, code, building use, levels and items" loading="lazy"></div> <div class="feature-copy"> <span class="section-kicker">Choose what to check</span> <h2>Your code, your building, your levels</h2> <p>Pick the section, the code and the building use — residential, non-residential, mixed by room or a school — then tick the levels and the items. Tell it whether the building has sprinklers and which levels exit to the street.</p> <div class="tool-tags"><span>Saudi</span><span>Egyptian</span><span>IBC / ADA</span><span>Schools</span></div> <ul class="feature-benefits"><li>Basements and above-ground levels chosen in one click</li><li>Schools: students per stage and the city category (MOMAH 2025)</li><li>Update rules downloads the newest approved rules from this site</li></ul> </div> </div>
-<div class="feature-showcase" id="results"> <div class="feature-image-wrap"><img class="feature-image" src="/Assets/Screenshots/26-Code-Check-Results.png" alt="CODE CHECK results grouped by problem in Revit" loading="lazy"></div> <div class="feature-copy"> <span class="section-kicker">Results</span> <h2>Every problem, with the element and the rule</h2> <p>Results are grouped by problem: fail, review, not checked and pass. Each line shows the value in the model, the required value, the elements, the levels and the rule. Double-click a line and Revit selects the elements and shows them.</p> <div class="tool-tags"><span>Fail</span><span>Review</span><span>Pass</span><span>Section box (3D)</span></div> <ul class="feature-benefits"><li>Filter by item and status, or show every element on its own</li><li>Select the elements or open a 3D section box around them</li><li>Travel paths can be drawn on a copy of each plan, so you see what was measured</li></ul> </div> </div>
-<div class="feature-showcase" id="reports"> <div class="feature-image-wrap"><img class="feature-image" src="/Assets/Screenshots/26-Code-Check-Report-HTML.png" alt="CODE CHECK report in HTML with the rule links" loading="lazy"></div> <div class="feature-copy"> <span class="section-kicker">Reports</span> <h2>Reports you can send</h2> <p>Save the results as an HTML report or an Excel table next to the model. The rules link to the code documents they come from, so anyone can check the source.</p> <div class="tool-tags"><span>HTML</span><span>Excel</span><span>BCF 2.1</span></div> <ul class="feature-benefits"><li>BCF 2.1 issues for Navisworks, Solibri, BIMcollab and most BCF tools</li><li>A picture with each BCF issue if you want it</li><li>Elements are linked by their IFC GUID and Revit id</li></ul> </div> </div>
-<div class="feature-showcase" id="compare"> <div class="feature-image-wrap"><img class="feature-image" src="/Assets/Screenshots/27-Code-Check-Compare.png" alt="CODE CHECK compared with an old Excel report" loading="lazy"></div> <div class="feature-copy"> <span class="section-kicker">Track progress</span> <h2>See what was fixed since the last check</h2> <p>Compare a new run with an older CODE CHECK Excel report. Every problem shows as new, changed value, still open or fixed — a clear list for the next design review.</p> <div class="tool-tags"><span>New</span><span>Still open</span><span>Fixed</span></div> <ul class="feature-benefits"><li>Double-click a line to select its elements</li><li>Lines that are no longer in the model are marked, not lost</li></ul> </div> </div>
-<div class="feature-intro" style="margin-top:58px"> <span class="section-kicker">6 sections</span> <h2>One check for every discipline</h2> <p>Each discipline is checked in its own model; rooms and walls come from the architectural link.</p> </div>
-<div class="workflow-summary cc-groups">
-<article class="workflow-summary-card"><div class="summary-icon">⌂</div><h3>Architectural</h3><p>Parking, stairs, guards and handrails, rooms, light and ventilation, corridors and lobby, doors, accessibility, life safety and zoning.</p></article>
-<article class="workflow-summary-card"><div class="summary-icon">▥</div><h3>Structural</h3><p>Columns, concrete walls, slabs, beams, openings near columns, footings, rebar when modelled and clear height under beams.</p></article>
-<article class="workflow-summary-card"><div class="summary-icon">ϟ</div><h3>Electrical</h3><p>Smoke detectors, manual call points and strobes, exit signs, emergency lighting, panels, sockets and switch heights.</p></article>
-<article class="workflow-summary-card"><div class="summary-icon">≋</div><h3>HVAC</h3><p>Outdoor air, exhaust for toilets and kitchens, air intakes, service space at equipment and thermostat height.</p></article>
-<article class="workflow-summary-card"><div class="summary-icon">◍</div><h3>Plumbing</h3><p>Drain slope, cleanout spacing, fixture clearances and accessible fixtures.</p></article>
-<article class="workflow-summary-card"><div class="summary-icon">✓</div><h3>Model quality</h3><p>Duplicate elements, rooms with problems, duplicate rooms, walls not joined and far elements.</p></article>
-</div>
-<div class="feature-showcase cc-text-only" id="sources"> <div class="feature-copy"> <span class="section-kicker">Rules you can trust</span> <h2>Every rule has a source — and you can ask AI to run it</h2> <p>Each of the 316 rules names the code document it comes from, and most link straight to it. Rules are reviewed and approved; a rule that is not approved yet is marked with * and its results are a draft.</p> <p>CODE CHECK is also an MCP tool: Claude, Cursor or Codex can run it, read the results and explain them, under your approval rules.</p> <div class="tool-tags"><span>Sources linked</span><span>Approved rules</span><span>MCP</span></div> <ul class="feature-benefits"><li>Saudi: SBC codes and MOMAH guides. Egyptian: the Egyptian codes and Building Law 119. International: IBC, ADA, ACI 318, IMC and NFPA</li><li>New and corrected rules arrive with Update rules, without a new install</li></ul> <p><a class="text-link" href="/mcp.html">Explore the MCP server →</a></p> </div> </div>
-<div class="feature-showcase" id="start"> <div class="feature-image-wrap"><img class="feature-image" src="/Assets/Screenshots/26-Code-Check-Results.png" alt="CODE CHECK results in Revit" loading="lazy"></div> <div class="feature-copy"> <span class="section-kicker">Start</span> <h2>Ready in three steps</h2> <p><strong>1.</strong> Install A-M-T for Revit 2023–2027.</p> <p><strong>2.</strong> In the A-M-T ribbon open <strong>CODE CHECK</strong>, choose the code, the building use, the levels and the items.</p> <p><strong>3.</strong> Click <strong>Run</strong>, review the results and save the report.</p> <ul class="feature-benefits"><li>Place and name the rooms: many checks read room names and areas</li><li>Link the architectural model when you check HVAC, plumbing or structure</li></ul> <p><a class="text-link" href="/guides/code-check.html">Open the full CODE CHECK guide →</a></p> </div> </div>
-<p class="cc-disclaimer"><strong>Important:</strong> CODE CHECK results are guidance to help your design review. They do not replace the official review, the approval of the authority or the judgement of a licensed engineer. Always confirm against the code edition in force.</p> <div class="center-cta"> <h2>Find code problems before the review does.</h2> <p>A-M-T and CODE CHECK are free.</p> <a class="btn" href="/download.html">Download A-M-T — Free</a> <a class="btn secondary" href="/guides/code-check.html">CODE CHECK guide</a> </div> </section> </main> <footer>
+</div><div class="language-switch" role="group" aria-label="Language"><a href="/code-check.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/code-check.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header> <main class="container ref">
+<section class="ref-lead"><span class="ref-tag">A-M-T / CODE CHECK</span>
+<h1>Trace a finding from the room to the rule</h1>
+<p>Choose a discipline, code and building use in Revit. Compare measured values with the recorded requirement, find the element and see what still needs engineering input. Running the check reads the model without editing it.</p>
+<p class="ref-notice">3.1.1 documentation preview. Downloads follow GitHub Releases. Check your installed version before using these features.</p>
+<div class="ref-links"><a href="#sources">369 rule records</a><a href="#disciplines">Six sections</a><a href="#results">Read findings</a><a href="#ai">Run via MCP</a></div>
+</section>
+<section id="setup">
+<h2>Define the scope before running</h2>
+<div class="ref-pair">
+<div>
+<p>Open the model for the discipline you want to review. Check the architectural link and room boundaries where required. In A-M-T → CODE CHECK choose the code, building use, topics and levels. Record the rule version with the report.</p>
+<p>For residential, non-residential, mixed and educational projects use res, nonres, mixed and edu respectively. For schools verify city category and student count. Confirm sprinkler protection before relying on egress results.</p></div>
+<img class="feature-image" loading="lazy" src="/Assets/Screenshots/25-Code-Check-Dialog.png" alt="CODE CHECK scope dialog"></div>
+<div class="ref-links"><a href="/guides/code-check.html">Illustrated guide</a><a href="/download.html">Published installer</a></div>
+</section>
+<section id="disciplines">
+<h2>What each section checks</h2>
+<div class="ref-grid">
+<article class="ref-card">
+<h3>Architecture · arch</h3>
+<p>Parking bays and aisles, stairs, guards, room areas, light and ventilation, corridors, doors, accessibility, safety, zoning and schools. Review room enclosure and door references before interpreting a missing route.</p>
+</article>
+<article class="ref-card">
+<h3>Structure · str</h3>
+<p>Columns, walls, slabs, beams, openings, footings, rebar, clearances and analysis inputs. Select base or the structural edition SBC 304 (SA 2024) or ECP 203 (EG 2025). Verify analysis standard, member role and reinforcement data.</p>
+</article>
+<article class="ref-card">
+<h3>Electrical · elec</h3>
+<p>Detectors, call points, exit signs, emergency lighting, panel clearance, receptacles and reach. Some records need circuit protection, service receptacle verification or a short-circuit study.</p>
+</article>
+<article class="ref-card">
+<h3>HVAC · hvac</h3>
+<p>Air, exhaust, intakes, service access and controls. Check space assignments and design data before interpreting ventilation findings.</p>
+</article>
+<article class="ref-card">
+<h3>Plumbing · plumb</h3>
+<p>Pipe slope, cleanouts, clearances and access. Inspect the modeled direction, geometry and nearby obstructions for each flagged run.</p>
+</article>
+<article class="ref-card">
+<h3>Model quality · qa</h3>
+<p>Duplicate elements, room issues, duplicate rooms, wall joins and distant geometry. Resolve modeling errors before comparing discipline results.</p>
+</article></div>
+</section>
+<section id="sources">
+<h2>Rule library · 3.1.1</h2>
+<p>369 records across five labels. SA 140, EG 86, INT 106, SA2024 24 and EG2025 13. The last two are structural editions. 361 records carry the internal approval flag and 8 are pending. A record can support several findings or require manual input.</p>
+<p class="ref-notice">This snapshot documents the build. Internal flags do not certify compliance. Values use the stored field names and units vary by check. Confirm applicability, units, edition and local amendments with the responsible engineer and the original source. Missing links and source notes are shown where recorded.</p>
+<div data-reference="rules">
+<p>Loading catalog…</p></div><a href="/reference-rules.json">Open catalog data (JSON)</a>
+</section>
+<section id="results">
+<h2>Read the result, then inspect the element</h2>
+<div class="ref-pair">
+<div>
+<p>Fail means the evaluated condition failed. Review means the finding needs interpretation. Not checked means the check needs manual evidence or lacks an input. Info adds context. Pass applies only to the tested condition and scope.</p>
+<p>Compare actual and required, inspect the level, element IDs, clause and source. Double-click a result to locate its elements. Read the suggested fix and distinguish missing model inputs from analysis inputs. A designer should approve any correction before editing and rerunning.</p></div>
+<img class="feature-image" loading="lazy" src="/Assets/Screenshots/26-Code-Check-Results.png" alt="Grouped results in Revit"></div>
+<h2>Example · why a panel can be unchecked</h2>
+<p>For EL-INT-INTERRUPT, the implementation reads text parameters AMT Interrupting Rating Applies, AMT Interrupting Rating kA, AMT Available Fault Current kA and AMT Short Circuit Study Reference. A no flag skips the check. Missing applicability, numeric inputs or study reference triggers review. Obtain the study from the electrical engineer before filling gaps.</p>
+</section>
+<section id="reports">
+<h2>Share the findings</h2>
+<div class="ref-pair">
+<div>
+<p>Use HTML for a readable report, Excel for sorting and comparison, or BCF 2.1 for issue exchange. Keep element IDs and IFC GUIDs with each issue and add screenshots when useful.</p></div>
+<img class="feature-image" loading="lazy" src="/Assets/Screenshots/26-Code-Check-Report-HTML.png" alt="HTML report example"></div>
+</section>
+<section id="compare">
+<h2>Compare two runs</h2>
+<div class="ref-pair">
+<div>
+<p>Load a previous CODE CHECK Excel report. Match the code, edition, levels and rule version before comparing new, changed, open and fixed findings. Check whether a missing element was removed or fell outside the new scope.</p></div>
+<img class="feature-image" loading="lazy" src="/Assets/Screenshots/27-Code-Check-Compare.png" alt="Compare results"></div>
+</section>
+<section id="ai">
+<h2>Run amt_code_check from chat</h2>
+<div class="ref-card">
+<p>Check the Egyptian structural model using the 2025 edition. Separate failures from missing analysis inputs. Show the affected IDs and propose a fix for each group without changing the model.</p><button class="ref-copy">Copy</button></div><pre>{"section":"str","code":"EG","structural_edition":"2025","status":"all","show_window":true}</pre>
+<p>Choose section explicitly. Defaults include SA, residential use, base edition and all topics for the section. problems includes failures and warnings. Use not_checked for manual items or all for the full scope. Check groups_total and has_more. max_groups defaults to 40 and supports up to 300. Compare ids_total with the returned list of up to 50 IDs. Follow a job_id with amt_get_job_result.</p>
+<div class="ref-links"><a href="/mcp.html">Explore MCP</a><a href="#sources">Back to rules</a></div>
+</section>
+</main> <footer>
   <div class="container">
     <strong>A-M-T — Model. Document. Automate.</strong>
-    <p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 1.9.1</span></p>
+    <p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 1.12.0</span></p>
     <p>© 2026 A-M-T. All rights reserved.</p>
   <p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div>
 </footer>

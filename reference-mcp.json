@@ -1,0 +1,5537 @@
+{
+  "tools": [
+    {
+      "name": "amt_list_sessions",
+      "ar": "اعرض نوافذ Revit والملفات المفتوحة",
+      "read": true,
+      "description": "Running Revit windows with A-M-T (session = port) and their open files. Use when several Revit windows may be open or a call says 'more than one Revit window'.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "example": {},
+      "group": 0
+    },
+    {
+      "name": "amt_list_documents",
+      "ar": "اعرض مستندات الجلسة المحددة",
+      "read": true,
+      "description": "Open files in a Revit session. Use to pick the 'document' argument. Not needed when only one file is open.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {},
+      "group": 0
+    },
+    {
+      "name": "amt_get_active_context",
+      "ar": "حدّد الملف والمشهد والتحديد الحالي",
+      "read": true,
+      "description": "Open file, active view, selected elements. Use FIRST in every task. Cheap.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {},
+      "group": 0
+    },
+    {
+      "name": "amt_get_views",
+      "ar": "استعرض المشاهد وقوالبها",
+      "read": true,
+      "description": "Views (id, name, type, scale, level). Use to find a view id/name; filter by type or name_contains. Paged (offset/limit). With geometry=true (automatic for 3 views or fewer) each view has 'frame': right/up/view_direction, origin, crop transform, crop min/max and the crop rectangle in view coordinates (x along right, y along up, mm from the view origin).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "name_contains": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "geometry": {
+            "type": "boolean"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {
+        "type": "FloorPlan",
+        "name_contains": "L1"
+      },
+      "group": 0
+    },
+    {
+      "name": "amt_get_elements",
+      "ar": "اقرأ عناصر محددة وخصائصها",
+      "read": true,
+      "description": "Full data of elements you already have ids for: type, level, location/box mm, parameters (all, or the ones named). Paged: offset/limit (default 50, context 25), has_more/next_offset. context=true adds host, room(s), group, pin; for 10 or fewer elements also inserts, joins and warnings (lighter automatically for more). Stops at ~20 s with partial=true. Use for a few known elements; NOT for searching (use amt_query_elements). Tags also get 'tag_head': head size without the leader (model and paper mm).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "context": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "time_budget_s": {
+            "type": "number"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          },
+          "param_format": {
+            "type": "string",
+            "enum": [
+              "short",
+              "full"
+            ],
+            "description": "parameters: short (default: name, value, unit) or full (storage, raw, spec, builtin...)"
+          },
+          "result_format": {
+            "type": "string",
+            "enum": [
+              "objects",
+              "table"
+            ],
+            "description": "table returns columns and rows for uniform pages, otherwise elements"
+          }
+        },
+        "required": [
+          "ids"
+        ]
+      },
+      "example": {
+        "ids": [
+          "123456"
+        ],
+        "parameters": [
+          "Mark"
+        ]
+      },
+      "group": 0
+    },
+    {
+      "name": "amt_query_elements",
+      "ar": "ابحث وفلتر واجمع الكميات حسب المستوى أو النوع",
+      "read": true,
+      "description": "Find elements by category (Revit name, OST_..., or common Arabic names), level, view (view='active' = visible in it), parameter test (value \"\" or match=empty finds empty ones). links='all' or a link name also reads linked models (ids 'linkId:elementId'). group_by=['level','type','category','family','model','parameter:X'] and/or sum=['Area','Volume'] return counts / totals per group with NO rows (cheapest way to count or total). Rows: brief (default limit 25); detail='full' or parameters=[names] for more. Paged: offset/limit, has_more/next_offset. Stops at ~20 s with partial=true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "parameter": {
+            "type": "string",
+            "description": "filter by this parameter"
+          },
+          "value": {
+            "type": "string",
+            "description": "\"\" = empty / no value"
+          },
+          "match": {
+            "type": "string",
+            "enum": [
+              "equals",
+              "not_equals",
+              "contains",
+              "starts_with",
+              "empty",
+              "not_empty",
+              "greater",
+              "less"
+            ]
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ]
+          },
+          "time_budget_s": {
+            "type": "number"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          },
+          "links": {
+            "type": "string",
+            "description": "'all', a link title or link instance id; default none (this file only)"
+          },
+          "links_only": {
+            "type": "boolean"
+          },
+          "group_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "level | type | category | family | model | parameter:NAME"
+          },
+          "sum": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "numeric parameters to total per group (display units)"
+          },
+          "param_format": {
+            "type": "string",
+            "enum": [
+              "short",
+              "full"
+            ],
+            "description": "parameters: short (default: name, value, unit) or full (storage, raw, spec, builtin...)"
+          },
+          "result_format": {
+            "type": "string",
+            "enum": [
+              "objects",
+              "table"
+            ],
+            "description": "table returns columns and rows for uniform pages, otherwise elements"
+          }
+        }
+      },
+      "example": {
+        "category": "Walls",
+        "level": "Level 1",
+        "limit": 25
+      },
+      "group": 0
+    },
+    {
+      "name": "amt_get_room_boundaries",
+      "ar": "استخرج حدود الغرف",
+      "read": true,
+      "description": "Rooms of a plan view or level (incl. links): boundary pieces with bounding elements, and the real outline. Or room_ids. Use for room geometry; paged. Large answer: for room AREAS only use amt_query_elements category=Rooms parameters=['Area'] (about 6 times smaller).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "level": {
+            "type": "string"
+          },
+          "room_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "include_links": {
+            "type": "boolean"
+          },
+          "include_outline": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {
+        "view": "active"
+      },
+      "group": 0
+    },
+    {
+      "name": "amt_get_view_dimensions",
+      "ar": "راجع الأبعاد في المشهد",
+      "read": true,
+      "description": "Dimensions of a view. Default summary: counts + problems only (outside crop, unreadable/zero segments, duplicates). summary=false lists them (paged). Use to check dimensions; not for other annotation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "summary": {
+            "type": "boolean"
+          },
+          "only_amt": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {
+        "view": "active"
+      },
+      "group": 0
+    },
+    {
+      "name": "amt_get_warnings",
+      "ar": "اقرأ تحذيرات Revit",
+      "read": true,
+      "description": "Model warnings: count per kind; summary=false lists them (paged). element_id = only that element's warnings. element_details=true gives category, name, level and type of each element in a warning. Start with the summary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "element_id": {
+            "type": "string"
+          },
+          "element_details": {
+            "type": "boolean"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {},
+      "group": 0
+    },
+    {
+      "name": "amt_export_view_image",
+      "ar": "صدّر صورة للمشهد",
+      "read": true,
+      "description": "PNG of a view, returned as an image (default 1000 px). Use to SEE a result; not for reading values (use the read tools). Zoom: element_id (+margin_mm; detail items, tags, text etc. open in their own view when no view is given) or region_mm [x0,y0,x1,y1] in mm. region_space='model' = model X,Y (default in plans); 'view' = x along the view's right, y along its up, from the view origin (default in sections/elevations/3D; same as get_views frame and Amt.ViewPoint). The result's image_frame maps pixels: (0,0) = top-left = (x0,y1).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "pixel_size": {
+            "type": "integer"
+          },
+          "element_id": {
+            "type": "string"
+          },
+          "margin_mm": {
+            "type": "number"
+          },
+          "region_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "region_space": {
+            "type": "string",
+            "enum": [
+              "model",
+              "view"
+            ]
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {
+        "view": "active",
+        "element_id": "123456"
+      },
+      "group": 0
+    },
+    {
+      "name": "amt_run_dims",
+      "ar": "شغّل أداة الأبعاد",
+      "read": false,
+      "description": "Run DIMS EX&IN on a plan/section/elevation, or several ('views', max 30). DELETES the A-M-T dimensions already in each view, then makes new ones. Returns a summary per view; full log via amt_read_log. Use only when the user asks for automatic dimensions. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "interior": {
+            "type": "boolean"
+          },
+          "exterior": {
+            "type": "boolean"
+          },
+          "offset_mm": {
+            "type": "number"
+          },
+          "jog_mm": {
+            "type": "number"
+          },
+          "openings": {
+            "type": "boolean"
+          },
+          "ext_first_mm": {
+            "type": "number"
+          },
+          "ext_gap_mm": {
+            "type": "number"
+          },
+          "excluded_links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "wait_seconds": {
+            "type": "number"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        }
+      },
+      "example": {
+        "view": "active"
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_read_log",
+      "ar": "راجع سجل الاستدعاءات",
+      "read": true,
+      "description": "source='calls': the MCP call log (newest last): time of each call, and 'SLOW:' why a call took long, 'NOT RUN' why Revit refused it. Default: lines of the last DIMS EX&IN log (or path). Filter with 'contains' (e.g. 'SLOW').",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "dims",
+              "calls"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "contains": {
+            "type": "string"
+          },
+          "from_line": {
+            "type": "integer"
+          },
+          "max_lines": {
+            "type": "integer"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {
+        "source": "calls",
+        "contains": "SLOW"
+      },
+      "group": 4
+    },
+    {
+      "name": "amt_set_parameter",
+      "ar": "عدّل قيمة خاصية لعنصر",
+      "read": false,
+      "description": "Set one parameter on one element. For several values use amt_batch_update_parameters. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "element_id": {
+            "type": "string"
+          },
+          "parameter_name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "element_id",
+          "parameter_name",
+          "value"
+        ]
+      },
+      "example": {
+        "element_id": "123456",
+        "parameter_name": "Mark",
+        "value": "A1"
+      },
+      "group": 1
+    },
+    {
+      "name": "amt_batch_set_parameter",
+      "ar": "طبّق خاصية على عدة عناصر",
+      "read": false,
+      "description": "Same parameter value on 2-100 elements, one transaction. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "element_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parameter_name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "element_ids",
+          "parameter_name",
+          "value"
+        ]
+      },
+      "example": {
+        "element_ids": [
+          "1",
+          "2"
+        ],
+        "parameter_name": "Mark",
+        "value": "A1"
+      },
+      "group": 1
+    },
+    {
+      "name": "amt_batch_update_parameters",
+      "ar": "حدّث خصائص متعددة بقيم مختلفة",
+      "read": false,
+      "description": "Different values on 1-200 element parameters in one undo step. Give each change the value you read as 'expected': if any current value differs (or an element/parameter/value is invalid), NOTHING is changed and the problems are returned. Best tool for edits after reading. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "element_id": {
+                  "type": "string"
+                },
+                "parameter": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "expected": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "element_id",
+                "parameter",
+                "value"
+              ]
+            }
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "changes"
+        ]
+      },
+      "example": {
+        "changes": [
+          {
+            "element_id": "123456",
+            "parameter": "Mark",
+            "value": "A2",
+            "expected": "A1"
+          }
+        ]
+      },
+      "group": 1
+    },
+    {
+      "name": "amt_delete_element",
+      "ar": "احذف عنصرًا",
+      "read": false,
+      "description": "Delete one element (asks the user). dry_run=true shows what Revit would also delete.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "element_id": {
+            "type": "string"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "element_id"
+        ]
+      },
+      "example": {
+        "element_id": "123456"
+      },
+      "group": 1
+    },
+    {
+      "name": "amt_batch_delete_elements",
+      "ar": "احذف مجموعة عناصر",
+      "read": false,
+      "description": "Delete 2-100 elements, one transaction (asks the user). dry_run=true shows what Revit would also delete.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "element_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "element_ids"
+        ]
+      },
+      "example": {
+        "element_ids": [
+          "1",
+          "2"
+        ]
+      },
+      "group": 1
+    },
+    {
+      "name": "amt_create_wall",
+      "ar": "أنشئ حائطًا",
+      "read": false,
+      "description": "Straight wall from mm coordinates, type, level, height. The wall gets the MCP mark (task_id in the result). For anything more complex use amt_execute_revit_code. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "x1_mm": {
+            "type": "number"
+          },
+          "y1_mm": {
+            "type": "number"
+          },
+          "x2_mm": {
+            "type": "number"
+          },
+          "y2_mm": {
+            "type": "number"
+          },
+          "height_mm": {
+            "type": "number"
+          },
+          "wall_type": {
+            "type": "string"
+          },
+          "level_name": {
+            "type": "string"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "x1_mm",
+          "y1_mm",
+          "x2_mm",
+          "y2_mm",
+          "height_mm",
+          "wall_type",
+          "level_name"
+        ]
+      },
+      "example": {
+        "x1_mm": 0,
+        "y1_mm": 0,
+        "x2_mm": 5000,
+        "y2_mm": 0,
+        "height_mm": 3000,
+        "wall_type": "Generic - 200mm",
+        "level_name": "Level 1"
+      },
+      "group": 1
+    },
+    {
+      "name": "amt_execute_revit_code",
+      "ar": "نفّذ كود C# داخل Revit",
+      "read": false,
+      "description": "Run a C# method body in Revit (uiapp, doc, uidoc; return a string; open your own Transaction to change the model). Helpers: Amt.MmToFt/FtToMm, Amt.Mm(x,y,z) -> XYZ, Amt.ToMm(xyz), Amt.ViewPoint(view,x,y[,depth]) / Amt.ToView(view,p) (mm from view.Origin along Right/Up), Amt.ViewFrame/CropFrame/CropCorners/CropRect(view), Amt.Describe(view), Amt.Raycast(doc,origin,dir,params BuiltInCategory[]) -> Hit (DistanceMm, Point, Reference, Element, Link, Id) or null, Amt.RaycastAll(doc,origin,dir,links,maxMm,cats). Use for complex or multi-step changes no other tool does; NOT for simple reads (use the read tools). Elements it adds get the MCP mark (task_id, added/modified/deleted counts in the result). dry_run=true runs it inside a TransactionGroup and rolls back (no doc.Save / EditFamily then). Cached; output cut at max_chars (4000). Returns job_id if still running: follow with amt_get_job_result, never resend. Successful runs return script_id. To run the same or a slightly changed script again in this Revit session, use amt_rerun with script_id (+ edits) instead of resending the code; amt_list_session_scripts shows the 20 most repeated.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "wait_seconds": {
+            "type": "number"
+          },
+          "max_chars": {
+            "type": "integer"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "no_save_suggestion": {
+            "type": "boolean",
+            "description": "the user said no to saving this code as a tool: stop suggesting it"
+          }
+        },
+        "required": [
+          "code",
+          "description"
+        ]
+      },
+      "example": {
+        "code": "return doc.Title;",
+        "description": "read the file title"
+      },
+      "group": 3
+    },
+    {
+      "name": "amt_rerun",
+      "ar": "أعد تشغيل سكربت الجلسة مع تعديلات اختيارية",
+      "read": false,
+      "description": "Run a script of this Revit session again by its script_id (from an amt_execute_revit_code result or amt_list_session_scripts) instead of resending the code; edits=[{old_text, new_text}] change it first (each old_text must occur exactly once, else nothing runs). Same approval, dry run setting, plan_token, marks and undo as amt_execute_revit_code. An edited script that works gets its own script_id. Unknown id (e.g. after Revit restarted): send the code again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "script_id": {
+            "type": "string"
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "old_text": {
+                  "type": "string"
+                },
+                "new_text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "description": {
+            "type": "string",
+            "description": "for the edited version; optional"
+          },
+          "wait_seconds": {
+            "type": "number"
+          },
+          "max_chars": {
+            "type": "integer"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "no_save_suggestion": {
+            "type": "boolean",
+            "description": "the user said no to saving this code as a tool: stop suggesting it"
+          }
+        },
+        "required": [
+          "script_id"
+        ]
+      },
+      "example": {
+        "script_id": "s7",
+        "edits": [
+          {
+            "old_text": "\"A101\"",
+            "new_text": "\"A102\""
+          }
+        ]
+      },
+      "group": 3
+    },
+    {
+      "name": "amt_list_session_scripts",
+      "ar": "اعرض سكربتات الجلسة",
+      "read": true,
+      "description": "Scripts that ran successfully in this Revit session for this file (memory only), the 20 most repeated: id (script_id for amt_rerun), description, count, last_run, changes_model. query = words to look for in the description.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {
+        "query": "export"
+      },
+      "group": 3
+    },
+    {
+      "name": "amt_get_job_result",
+      "ar": "تابع نتيجة عملية طويلة",
+      "read": true,
+      "description": "Result of a call that returned job_id (the call is running in Revit or waiting for the user's approval; never send it again). Call again while status='running'.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "wait_seconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      },
+      "example": {
+        "job_id": "48885:abc123"
+      },
+      "group": 4
+    },
+    {
+      "name": "amt_get_marked",
+      "ar": "ابحث عن العناصر التي أنشأها المساعد",
+      "read": true,
+      "description": "Elements made through MCP (hidden mark, not Comments), with their task_id and time. task_id = only that call's elements; empty = all, plus a list of tasks. Paged. Use to review or undo what the AI created.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {
+        "task_id": "ab12cd34"
+      },
+      "group": 4
+    },
+    {
+      "name": "amt_delete_marked",
+      "ar": "احذف العناصر الموسومة",
+      "read": false,
+      "description": "Delete the elements one MCP call made (task_id from its result or amt_get_marked; 'all' = every MCP-made element). Asks the user like any delete. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "task_id"
+        ]
+      },
+      "example": {
+        "task_id": "ab12cd34"
+      },
+      "group": 4
+    },
+    {
+      "name": "amt_changes_since",
+      "ar": "راجع التغييرات منذ نقطة سابقة",
+      "read": true,
+      "description": "Elements added, modified or deleted in the file since a time (ISO local time, unix seconds, or relative like '10m', '2h'), net per element, with who did it ('user' or 'mcp:task'). Kept in memory for this Revit session. Use to see what changed after a step or what the user edited. Paged; kind=added|modified|deleted filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "added",
+              "modified",
+              "deleted"
+            ]
+          },
+          "user_only": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        },
+        "required": [
+          "timestamp"
+        ]
+      },
+      "example": {
+        "timestamp": "10m"
+      },
+      "group": 4
+    },
+    {
+      "name": "amt_raycast",
+      "ar": "ابحث عن تقاطعات في اتجاه محدد",
+      "read": true,
+      "description": "Shoot a ray from a point (origin_mm [x,y,z]) in a direction ([x,y,z]) and return what it hits first (max_hits for more): distance, point, element (linkId:id for links), face normal and the Reference (stable string). categories filters what counts; include_links (default true). Default: a temporary 3D view of the whole model (rolled back), so section boxes and hidden elements do not matter; view3d = use that view as it is. Use for clearances, heights to the ceiling, the wall behind a point.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origin_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "direction": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "include_links": {
+            "type": "boolean"
+          },
+          "max_distance_mm": {
+            "type": "number"
+          },
+          "max_hits": {
+            "type": "integer"
+          },
+          "view3d": {
+            "type": "string"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        },
+        "required": [
+          "origin_mm",
+          "direction"
+        ]
+      },
+      "example": {
+        "origin_mm": [
+          0,
+          0,
+          1000
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      },
+      "group": 0
+    },
+    {
+      "name": "amt_get_face_pattern_refs",
+      "ar": "اقرأ مراجع خطوط نمط السطح",
+      "read": true,
+      "description": "A face's surface pattern (material foreground/background, grids: angle, offset, shift) and the references of its hatch lines with where each referenced line is (line_point_mm, line_direction), confirmed in the given view. The view must see the face face-on (plan for floors/ceilings, elevation/section for walls); only MODEL patterns have line references. Pick the face with face_ref, point_mm (nearest face) or default (largest face facing the view); list_faces=true lists faces.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "element_id": {
+            "type": "string"
+          },
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "face_ref": {
+            "type": "string"
+          },
+          "point_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "list_faces": {
+            "type": "boolean"
+          },
+          "max_index": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        },
+        "required": [
+          "element_id"
+        ]
+      },
+      "example": {
+        "element_id": "123456",
+        "view": "active"
+      },
+      "group": 0
+    },
+    {
+      "name": "amt_align_face_pattern",
+      "ar": "حاذِ نمط السطح",
+      "read": false,
+      "description": "Move a face's model surface pattern so one of its lines lines up with a target: target_grid (name), target_element_id (grid, reference plane, level, or wall + target_side exterior|interior|center, as the wall itself defines its sides) or target_point_mm. Moves the shortest distance (the pattern repeats); exact_line=true moves that very line onto the target. hatch_ref picks the pattern line (from amt_get_face_pattern_refs), default = the one parallel to the target. lock=true keeps the alignment locked. Same view rule as amt_get_face_pattern_refs. Returns before/after line positions. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "element_id": {
+            "type": "string"
+          },
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "face_ref": {
+            "type": "string"
+          },
+          "point_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "hatch_ref": {
+            "type": "string"
+          },
+          "target_grid": {
+            "type": "string"
+          },
+          "target_element_id": {
+            "type": "string"
+          },
+          "target_side": {
+            "type": "string",
+            "enum": [
+              "exterior",
+              "interior",
+              "center"
+            ]
+          },
+          "target_point_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "lock": {
+            "type": "boolean"
+          },
+          "exact_line": {
+            "type": "boolean"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "element_id"
+        ]
+      },
+      "example": {
+        "element_id": "123456",
+        "view": "active",
+        "target_grid": "A"
+      },
+      "group": 1
+    },
+    {
+      "name": "amt_get_family_references",
+      "ar": "اعرض مراجع العائلة",
+      "read": true,
+      "description": "Named references of a family instance (Left, Center (Left/Right), Front, Top, strong/weak, named reference planes): name, types, kind (plane/line), position (point_mm, normal, offset from the family origin) and the Reference (stable string) for dimensions or alignment. Weak references only with include_weak=true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "element_id": {
+            "type": "string"
+          },
+          "include_weak": {
+            "type": "boolean"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        },
+        "required": [
+          "element_id"
+        ]
+      },
+      "example": {
+        "element_id": "123456"
+      },
+      "group": 0
+    },
+    {
+      "name": "amt_find_clashes",
+      "ar": "اكتشف التعارضات",
+      "read": true,
+      "description": "Clashes between two categories (category_a in this file against category_b in this file, or in a link: link = link instance id / name / 'all'). Optional level or view to limit A. Returns pairs with overlap volume (cm3) and center. Paged over A elements (offset/limit, next_offset); stops at ~20 s with partial=true. Filter by level/view on big models. Checks up to 2000 elements per call by default (limit up to 20000, time limited). mode='duplicates' finds exact copies on top of each other (category_a or category, optional level/view) with a keep suggestion.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category_a": {
+            "type": "string"
+          },
+          "category_b": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "max_pairs": {
+            "type": "integer"
+          },
+          "volume": {
+            "type": "boolean"
+          },
+          "time_budget_s": {
+            "type": "number"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "clashes",
+              "duplicates"
+            ],
+            "description": "duplicates: same category + type + place (fast, no geometry)"
+          },
+          "tolerance_mm": {
+            "type": "number",
+            "description": "duplicates: how close counts as the same place (default 10)"
+          },
+          "category": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "match": {
+            "type": "string"
+          }
+        }
+      },
+      "example": {
+        "category_a": "Columns",
+        "category_b": "Structural Framing",
+        "link": "all"
+      },
+      "group": 5
+    },
+    {
+      "name": "amt_rehost",
+      "ar": "غيّر العنصر المضيف",
+      "read": false,
+      "description": "Re-host family instances (doors, windows, face-based, hosted fixtures) on a new host: creates them again on new_host_id at the same place, copies their parameters, deletes the old ones (delete_old=false keeps them). Returns a table old_id -> new_id with parameters copied / not copied. New elements get the MCP mark. Asks the user. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "element_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "new_host_id": {
+            "type": "string"
+          },
+          "delete_old": {
+            "type": "boolean"
+          },
+          "copy_parameters": {
+            "type": "boolean"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "element_ids",
+          "new_host_id"
+        ]
+      },
+      "example": {
+        "element_ids": [
+          "111"
+        ],
+        "new_host_id": "222"
+      },
+      "group": 1
+    },
+    {
+      "name": "amt_get_view_crop",
+      "ar": "اقرأ حدود قص المشهد",
+      "read": true,
+      "description": "A view's crop: the crop region element (id), crop box (transform, min/max, rectangle in view coordinates, model corners), crop shape loops, annotation crop and offsets, scope box, and the view frame (right/up/view direction, origin).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {
+        "view": "active"
+      },
+      "group": 0
+    },
+    {
+      "name": "amt_save_tool",
+      "ar": "احفظ أداة لإعادة استخدامها",
+      "read": false,
+      "description": "Save C# code as a named tool, ONLY after the user agreed (A-M-T suggests it when the same code ran successfully 3 times: suggest_saving_as_tool). The code is a method body like amt_execute_revit_code; the changing values become arguments read with args.Str(\"name\") / args.Num / args.Int / args.Bool / args.List / args.Ids. It is compiled first (not run); kept on this computer in %APPDATA%\\A-M-T\\mcp-tools, also after updates. Same name = replaced (the old version is kept). To change a few lines of a saved tool use amt_patch_tool instead of resending the whole code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "lower_case_with_underscores"
+          },
+          "description": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "string",
+                    "number",
+                    "integer",
+                    "boolean",
+                    "list",
+                    "ids"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "from_code": {
+            "type": "string",
+            "description": "the original code it was made from (so it is not suggested again)"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "code"
+        ]
+      },
+      "example": {
+        "name": "renumber_doors_by_room",
+        "description": "...",
+        "code": "...",
+        "parameters": [
+          {
+            "name": "prefix",
+            "type": "string",
+            "required": true
+          }
+        ]
+      },
+      "group": 3
+    },
+    {
+      "name": "amt_list_saved_tools",
+      "ar": "اعرض الأدوات المحفوظة",
+      "read": true,
+      "description": "Saved tools on this computer: name, description, parameters, uses, last error.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {},
+      "group": 3
+    },
+    {
+      "name": "amt_run_saved_tool",
+      "ar": "شغّل أداة محفوظة",
+      "read": false,
+      "description": "Run a saved tool: {name, args:{...}}. Same approval, marks and revit_messages as amt_execute_revit_code. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "args": {
+            "type": "object"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "example": {
+        "name": "renumber_doors_by_room",
+        "args": {
+          "prefix": "D"
+        }
+      },
+      "group": 3
+    },
+    {
+      "name": "amt_patch_tool",
+      "ar": "عدّل أجزاء من أداة محفوظة",
+      "read": false,
+      "description": "Change a few lines of a saved tool instead of resending its whole code: edits=[{old_text, new_text}] (each old_text must occur exactly once). Compiled before saving (a broken result changes nothing); the previous version is kept in mcp-tools\\_versions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "old_text": {
+                  "type": "string"
+                },
+                "new_text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "description": {
+            "type": "string",
+            "description": "new description; optional"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          }
+        },
+        "required": [
+          "name",
+          "edits"
+        ]
+      },
+      "example": {
+        "name": "renumber_doors_by_room",
+        "edits": [
+          {
+            "old_text": "\"D\"",
+            "new_text": "\"DR\""
+          }
+        ]
+      },
+      "group": 3
+    },
+    {
+      "name": "amt_delete_saved_tool",
+      "ar": "احذف أداة محفوظة",
+      "read": false,
+      "description": "Remove a saved tool (moved to mcp-tools\\_deleted, so it can be brought back). Only when the user asks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "example": {
+        "name": "renumber_doors_by_room"
+      },
+      "group": 3
+    },
+    {
+      "name": "amt_get_sheets",
+      "ar": "استعرض اللوحات",
+      "read": true,
+      "description": "Sheets (number, name, title block, size) and the title block types; viewports=true adds each viewport's view, center and box (paper mm). Filter with name_contains (number or name). Paged. viewports=true also lists schedules on the sheet; positions are paper mm from the title block's lower-left corner.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name_contains": {
+            "type": "string"
+          },
+          "viewports": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {
+        "name_contains": "A-1",
+        "viewports": true
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_create_sheets",
+      "ar": "أنشئ لوحات",
+      "read": false,
+      "description": "Create 1-100 sheets: [{number, name, title_block?}] (title_block = 'Family : Type', type or family name; default: the first one, or the top-level title_block). All are checked first (numbers must be new): if any is wrong nothing is made. New sheets get the MCP mark. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "title_block": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "number",
+                "name"
+              ]
+            }
+          },
+          "title_block": {
+            "type": "string"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "sheets"
+        ]
+      },
+      "example": {
+        "sheets": [
+          {
+            "number": "A-201",
+            "name": "SECTIONS"
+          }
+        ]
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_place_views",
+      "ar": "وزّع المشاهد على اللوحات",
+      "read": false,
+      "description": "Place 1-30 views or schedules on a sheet: views=[{view, x_mm?, y_mm?}] (center on the sheet, paper mm; without x/y they are laid out left to right, top to bottom inside the title block, biggest first; sheet_used_percent tells how full it is). A view already on a sheet can't be placed again. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string"
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "view": {
+                  "type": "string"
+                },
+                "x_mm": {
+                  "type": "number"
+                },
+                "y_mm": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "view"
+              ]
+            }
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "pack": {
+            "type": "boolean",
+            "description": "default true: automatic ones biggest first"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "sheet",
+          "views"
+        ]
+      },
+      "example": {
+        "sheet": "A-201",
+        "views": [
+          {
+            "view": "SECTION A-A"
+          }
+        ]
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_edit_sheets",
+      "ar": "عدّل بيانات اللوحات",
+      "read": false,
+      "description": "Renumber / rename 1-200 sheets: changes=[{sheet, number?, name?}] (sheet = id, number or name). Sheets may swap numbers. Checked first: a number used twice changes nothing. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sheet": {
+                  "type": "string"
+                },
+                "number": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sheet"
+              ]
+            }
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "changes"
+        ]
+      },
+      "example": {
+        "changes": [
+          {
+            "sheet": "A-201",
+            "number": "A-301"
+          }
+        ]
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_export_pdf",
+      "ar": "صدّر ملفات PDF",
+      "read": true,
+      "description": "Export sheets and/or views to PDF (paper size = sheet size). combine=true (default for several) makes one file. Default folder: Documents\\A-M-T PDF. Does not change the model. dry_run=true lists the planned files without exporting.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "folder": {
+            "type": "string"
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "combine": {
+            "type": "boolean"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "true: list what would be exported and the file names, export nothing"
+          }
+        }
+      },
+      "example": {
+        "sheets": [
+          "A-101",
+          "A-102"
+        ]
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_get_schedules",
+      "ar": "اعرض الجداول",
+      "read": true,
+      "description": "Schedules: name, category, columns (name, heading, hidden), filters, sort/group. details=true (automatic for 5 or fewer). Paged.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name_contains": {
+            "type": "string"
+          },
+          "details": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        }
+      },
+      "example": {
+        "name_contains": "Door"
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_get_schedule_data",
+      "ar": "اقرأ محتوى الجدول",
+      "read": true,
+      "description": "The cells of a schedule as Revit shows them, each row with kind = header / data / group / grand_total / blank: add up only data rows (the others are Revit's own totals). Paged by rows (default 50).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "schedule": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        },
+        "required": [
+          "schedule"
+        ]
+      },
+      "example": {
+        "schedule": "Door Schedule"
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_create_schedule",
+      "ar": "أنشئ جدولًا",
+      "read": false,
+      "description": "New schedule: category (name / OST_... / 'multi'), fields = column parameter names in order, optional filters [{field, op, value}] (lengths in mm), sort [{field, descending, group}], itemize, name. A wrong field name makes nothing and lists similar names. dry_run=true previews. include_links=true adds linked models' elements; totals=true adds the grand total and column totals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "equals",
+                    "notequals",
+                    "greater",
+                    "greaterorequal",
+                    "less",
+                    "lessorequal",
+                    "contains",
+                    "notcontains",
+                    "beginswith",
+                    "endswith",
+                    "hasvalue",
+                    "hasnovalue"
+                  ]
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              },
+              "required": [
+                "field"
+              ]
+            }
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "descending": {
+                  "type": "boolean"
+                },
+                "group": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "field"
+              ]
+            }
+          },
+          "itemize": {
+            "type": "boolean"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "include_links": {
+            "type": "boolean",
+            "description": "also list elements of loaded Revit links"
+          },
+          "totals": {
+            "type": "boolean",
+            "description": "grand total line + totals of number columns"
+          }
+        },
+        "required": [
+          "category",
+          "fields"
+        ]
+      },
+      "example": {
+        "category": "Doors",
+        "fields": [
+          "Mark",
+          "Type",
+          "Width",
+          "Height"
+        ],
+        "sort": [
+          {
+            "field": "Mark"
+          }
+        ]
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_edit_schedule",
+      "ar": "عدّل إعدادات الجدول",
+      "read": false,
+      "description": "Change a schedule: add_fields, remove_fields, hide_fields, show_fields, order (column names; the rest follow), headings {field: heading}, filters / sort (replace all), itemize, name. All or nothing. dry_run=true previews. include_links=true adds linked models' elements; totals=true adds the grand total and column totals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "schedule": {
+            "type": "string"
+          },
+          "add_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "remove_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hide_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "show_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "order": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "headings": {
+            "type": "object"
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "equals",
+                    "notequals",
+                    "greater",
+                    "greaterorequal",
+                    "less",
+                    "lessorequal",
+                    "contains",
+                    "notcontains",
+                    "beginswith",
+                    "endswith",
+                    "hasvalue",
+                    "hasnovalue"
+                  ]
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              },
+              "required": [
+                "field"
+              ]
+            }
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "descending": {
+                  "type": "boolean"
+                },
+                "group": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "field"
+              ]
+            }
+          },
+          "itemize": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "include_links": {
+            "type": "boolean",
+            "description": "also list elements of loaded Revit links"
+          },
+          "totals": {
+            "type": "boolean",
+            "description": "grand total line + totals of number columns"
+          }
+        },
+        "required": [
+          "schedule"
+        ]
+      },
+      "example": {
+        "schedule": "Door Schedule",
+        "add_fields": [
+          "Fire Rating"
+        ]
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_find_untagged",
+      "ar": "ابحث عن عناصر بلا وسوم",
+      "read": true,
+      "description": "Elements of a category (or ids) in a view that have no tag there. Use before amt_tag_elements.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "category": {
+            "type": "string"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        },
+        "required": [
+          "view"
+        ]
+      },
+      "example": {
+        "view": "active",
+        "category": "Doors"
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_tag_elements",
+      "ar": "أضف وسوم العناصر",
+      "read": false,
+      "description": "Tag elements in a view (by ids or category; rooms get room tags): the loaded tag of the category, or tag_type; leader; position center|above|below (+offset_mm); skip_tagged (default true); max 300. Tags that land on other tags / text are moved to the nearest free spot (avoid_overlap, default true). Tags get the MCP mark. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string"
+          },
+          "tag_type": {
+            "type": "string"
+          },
+          "leader": {
+            "type": "boolean"
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "center",
+              "above",
+              "below"
+            ]
+          },
+          "offset_mm": {
+            "type": "number"
+          },
+          "skip_tagged": {
+            "type": "boolean"
+          },
+          "max": {
+            "type": "integer"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "avoid_overlap": {
+            "type": "boolean",
+            "description": "default true: move tags off other tags / text"
+          },
+          "max_move_mm": {
+            "type": "number",
+            "description": "paper mm a tag may move (default 15)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "view"
+        ]
+      },
+      "example": {
+        "view": "active",
+        "category": "Doors"
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_create_views",
+      "ar": "أنشئ مشاهد",
+      "read": false,
+      "description": "Create 1-50 views: [{type, name?, scale?, template?, detail_level?, view_type?}]. type floor_plan / ceiling_plan / structural_plan (+level, crop_mm [x0,y0,x1,y1]); section (start_mm [x,y], end_mm [x,y] = cut line; it looks to the RIGHT of start->end, flip=true for the left; bottom_mm, top_mm, depth_mm); elevation (point_mm [x,y], plan_view, direction north/east/south/west); 3d; drafting. Returns each view_direction. All or nothing. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "views"
+        ]
+      },
+      "example": {
+        "views": [
+          {
+            "type": "floor_plan",
+            "level": "Level 1",
+            "name": "L1 - Furniture"
+          }
+        ]
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_duplicate_views",
+      "ar": "انسخ مشاهد",
+      "read": false,
+      "description": "Duplicate 1-50 views: mode duplicate | with_detailing | dependent, optional name suffix. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "duplicate",
+              "with_detailing",
+              "dependent"
+            ]
+          },
+          "suffix": {
+            "type": "string"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "views"
+        ]
+      },
+      "example": {
+        "views": [
+          "Level 1"
+        ],
+        "mode": "with_detailing"
+      },
+      "group": 2
+    },
+    {
+      "name": "amt_set_by_filter",
+      "ar": "طبّق خاصية على عناصر يحددها فلتر",
+      "read": false,
+      "description": "Set ONE parameter on every element a filter picks (category / level / view / parameter test), any number of elements (max 5000 by default) in one undo step, read back after. only_if_empty=true skips elements that already have a value. Needs at least category, view or parameter. This file only (links are read-only). Recorded for amt_undo. dry_run=true previews (then plan_token applies exactly that).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "parameter": {
+            "type": "string",
+            "description": "filter by this parameter"
+          },
+          "value": {
+            "type": "string",
+            "description": "\"\" = empty / no value"
+          },
+          "match": {
+            "type": "string",
+            "enum": [
+              "equals",
+              "not_equals",
+              "contains",
+              "starts_with",
+              "empty",
+              "not_empty",
+              "greater",
+              "less"
+            ]
+          },
+          "set_parameter": {
+            "type": "string"
+          },
+          "set_value": {
+            "type": "string",
+            "description": "text or number in display units; \"\" clears text"
+          },
+          "only_if_empty": {
+            "type": "boolean"
+          },
+          "max": {
+            "type": "integer"
+          },
+          "best_effort": {
+            "type": "boolean",
+            "description": "change the others when one refuses (default: all or nothing)"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        },
+        "required": [
+          "set_parameter",
+          "set_value"
+        ]
+      },
+      "example": {
+        "category": "Walls",
+        "level": "Level 1",
+        "parameter": "Comments",
+        "value": "",
+        "set_parameter": "Comments",
+        "set_value": "CHECK"
+      },
+      "group": 1
+    },
+    {
+      "name": "amt_undo",
+      "ar": "تراجع عن عملية مدعومة",
+      "read": false,
+      "description": "Undo one MCP change (default: the last one in this file): restores the parameter values A-M-T tools recorded and deletes the elements that task created, after checking nobody changed them since (force=true goes on anyway). Deleted elements cannot be brought back (Ctrl+Z in Revit). Scripts that modify existing elements require Revit Undo. Check undoable and why_not before undoing. amt_list_undo lists tasks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "force": {
+            "type": "boolean"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview"
+          }
+        }
+      },
+      "example": {
+        "task_id": "ab12cd34"
+      },
+      "group": 4
+    },
+    {
+      "name": "amt_list_undo",
+      "ar": "اعرض العمليات القابلة للتراجع",
+      "read": true,
+      "description": "MCP changes this session: task_id, tool, time, recorded parameters, undone, undoable and why_not.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        }
+      },
+      "example": {},
+      "group": 4
+    },
+    {
+      "name": "amt_audit_model",
+      "ar": "راجع جودة الموديل",
+      "read": true,
+      "description": "Model health in sections (each says ok or failed): warnings (grouped, with element ids), rooms / areas (unplaced, not enclosed, no name), categories (counts), levels (and grids), views (not on sheets, no template, unused templates), sheets (no title block, empty), cad (imported vs linked), families (in-place), links (loaded?), unused (purgeable, Revit 2024+), groups. Only when named in sections: naming (copies, default names, spaces), coordinates (base / survey points, true north, far elements), phases, pinning (links, grids, levels), worksharing, structural (columns with nothing under them, beam ends on nothing, columns off the one below, concrete overlaps not joined). sections=[...] for some; top = list length (default 10).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "warnings",
+                "rooms",
+                "areas",
+                "categories",
+                "levels",
+                "views",
+                "sheets",
+                "cad",
+                "families",
+                "links",
+                "unused",
+                "groups",
+                "naming",
+                "coordinates",
+                "phases",
+                "pinning",
+                "worksharing",
+                "structural"
+              ]
+            }
+          },
+          "top": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        }
+      },
+      "example": {
+        "sections": [
+          "warnings",
+          "rooms",
+          "views"
+        ]
+      },
+      "group": 5
+    },
+    {
+      "name": "amt_code_check",
+      "ar": "افحص اشتراطات الكود",
+      "read": true,
+      "description": "Run A-M-T CODE CHECK on the open model (nothing changes): checks it against the Saudi, Egyptian or international code rules, opens the results window on the user's screen (show_window, default true) and returns the problems grouped by kind (status, check, actual vs required, count, element ids, rule, clause, source). Each discipline runs in its own model: section arch (architectural, incl. educational buildings with use=edu), str, elec, qa (model quality), hvac, plumb. After the result: explain the main problems and propose a fix per group; change the model only after the user agrees (dry_run first). Can take a minute on big models: follow job_id with amt_get_job_result.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "enum": [
+              "arch",
+              "str",
+              "elec",
+              "qa",
+              "hvac",
+              "plumb"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "SA",
+              "EG",
+              "INT"
+            ]
+          },
+          "structural_edition": {
+            "type": "string",
+            "enum": [
+              "base",
+              "2024",
+              "2025"
+            ],
+            "description": "Structural section only. 2024 = SBC 304 (SA); 2025 = ECP 203 (EG); base uses the existing edition."
+          },
+          "use": {
+            "type": "string",
+            "enum": [
+              "res",
+              "nonres",
+              "mixed",
+              "edu"
+            ],
+            "description": "building use"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "items of the section (empty = all). arch: parking, stairs, guards, rooms, light, corridors, doors, access, safety, zoning, edu; str: str.columns, str.walls, str.slabs, str.beams, str.openings, str.footings, str.rebar, str.clear, str.analysis; elec: el.detectors, el.callpoints, el.exit, el.emergency, el.panels, el.sockets, el.reach; qa: qa.duplicates, qa.rooms, qa.roomdups, qa.walljoins, qa.far; hvac: hv.air, hv.exhaust, hv.intake, hv.service, hv.controls; plumb: pl.slope, pl.cleanouts, pl.clearance, pl.access"
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "level names or ids (empty = all)"
+          },
+          "city": {
+            "type": "string",
+            "enum": [
+              "a",
+              "b",
+              "c"
+            ],
+            "description": "educational: MOMAH 2025 city category"
+          },
+          "students": {
+            "type": "object",
+            "description": "educational: students per stage, e.g. {\"primary\": 300, \"middle\": 200} (kg, early, primary, middle, secondary)"
+          },
+          "sprinklered": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "problems",
+              "fail",
+              "not_checked",
+              "all"
+            ],
+            "description": "which results to return (default problems = fail + review)"
+          },
+          "max_groups": {
+            "type": "integer",
+            "description": "default 40"
+          },
+          "show_window": {
+            "type": "boolean",
+            "description": "open the results window for the user (default true)"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        },
+        "required": [
+          "section"
+        ]
+      },
+      "example": {
+        "section": "arch",
+        "code": "SA",
+        "use": "res"
+      },
+      "group": 5
+    },
+    {
+      "name": "amt_color_by_parameter",
+      "ar": "لوّن العناصر حسب خاصية",
+      "read": false,
+      "description": "Colour a category in a view by the values of one parameter (one view filter + solid colour per value, up to 24 values) and return the legend (value, count, colour). duplicate=true (default) works on a copy of the view without its template. Elements without a value keep their look. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "description": "name, id or 'active'"
+          },
+          "category": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "duplicate": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string",
+            "description": "name of the copy"
+          },
+          "max_values": {
+            "type": "integer"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        },
+        "required": [
+          "category",
+          "parameter"
+        ]
+      },
+      "example": {
+        "view": "active",
+        "category": "Walls",
+        "parameter": "Fire Rating"
+      },
+      "group": 1
+    },
+    {
+      "name": "amt_create_structural",
+      "ar": "أنشئ عناصر إنشائية",
+      "read": false,
+      "description": "Structure in one call (mm). kind=columns: points_mm [[x,y]] or at_grids=true (grids=[names] to limit), base_level + top_level or height_mm, type, rotation_deg; skips places that already have a column. kind=beams: level, segments_mm [[[x1,y1],[x2,y2]]] or along_grids=true (one beam between neighbouring columns on each grid that reach the level). kind=walls: segments_mm, base_level, top_level or height_mm, type (structural walls). kind=floors: level, boundary_mm corners in order, type (structural). kind=footings: isolated footing under each column (column_ids, or level = columns starting there; default: lowest columns), skips columns that have one. kind=wall_footings: under wall_ids or the structural walls (level optional). Types: name or 'Family : Type' (default: the most used). dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "columns",
+              "beams",
+              "walls",
+              "floors",
+              "footings",
+              "wall_footings"
+            ]
+          },
+          "type": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "base_level": {
+            "type": "string"
+          },
+          "top_level": {
+            "type": "string"
+          },
+          "height_mm": {
+            "type": "number"
+          },
+          "points_mm": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "at_grids": {
+            "type": "boolean"
+          },
+          "grids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rotation_deg": {
+            "type": "number"
+          },
+          "segments_mm": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "along_grids": {
+            "type": "boolean"
+          },
+          "boundary_mm": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "column_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "wall_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "example": {
+        "kind": "columns",
+        "at_grids": true,
+        "base_level": "Level 1",
+        "top_level": "Level 2"
+      },
+      "group": 6
+    },
+    {
+      "name": "amt_split_by_level",
+      "ar": "قسّم العناصر حسب المناسيب",
+      "read": false,
+      "description": "Split columns AND walls at levels: at_levels=[level names] or [\"all\"] (every level they pass). kinds=[columns, walls] (default both). Which: element_ids, or level (those starting there), or all; architectural=false keeps architectural columns out. Each original keeps its lowest piece; doors / windows go to the piece that holds them. Skipped: rebar hosts (split before rebar), curtain / stacked walls, edited profiles, attached tops. Undo with amt_undo. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "at_levels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "level": {
+            "type": "string"
+          },
+          "architectural": {
+            "type": "boolean"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "columns",
+                "walls"
+              ]
+            }
+          },
+          "element_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "at_levels"
+        ]
+      },
+      "example": {
+        "at_levels": [
+          "all"
+        ],
+        "kinds": [
+          "columns",
+          "walls"
+        ]
+      },
+      "group": 6
+    },
+    {
+      "name": "amt_rebar",
+      "ar": "أنشئ التسليح",
+      "read": false,
+      "description": "Add rebar to element_ids (bars: diameter in mm like \"16\" or a bar type name; cover_mm default 40). Columns: bars (count, default 8) + bar, tie_bar + tie_spacing_mm (closed ties, 135 hooks when loaded). Beams (straight): top_bars + top_bar, bottom_bars + bottom_bar, stirrup_bar + stirrup_spacing_mm; end_spacing_mm + end_zone_ratio (default 0.25) make denser stirrups at both ends. Floors: area reinforcement, bar + spacing_mm, layers both | top | bottom. dry_run=true previews.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "element_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cover_mm": {
+            "type": "number"
+          },
+          "bars": {
+            "type": "integer"
+          },
+          "bar": {
+            "type": "string"
+          },
+          "tie_bar": {
+            "type": "string"
+          },
+          "tie_spacing_mm": {
+            "type": "number"
+          },
+          "top_bars": {
+            "type": "integer"
+          },
+          "top_bar": {
+            "type": "string"
+          },
+          "bottom_bars": {
+            "type": "integer"
+          },
+          "bottom_bar": {
+            "type": "string"
+          },
+          "stirrup_bar": {
+            "type": "string"
+          },
+          "stirrup_spacing_mm": {
+            "type": "number"
+          },
+          "end_spacing_mm": {
+            "type": "number"
+          },
+          "end_zone_ratio": {
+            "type": "number"
+          },
+          "spacing_mm": {
+            "type": "number"
+          },
+          "layers": {
+            "type": "string",
+            "enum": [
+              "both",
+              "top",
+              "bottom"
+            ]
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        },
+        "required": [
+          "element_ids"
+        ]
+      },
+      "example": {
+        "element_ids": [
+          "123456"
+        ],
+        "bars": 8,
+        "bar": "16",
+        "tie_bar": "8",
+        "tie_spacing_mm": 150
+      },
+      "group": 6
+    },
+    {
+      "name": "amt_rebar_takeoff",
+      "ar": "احصر التسليح",
+      "read": true,
+      "description": "Rebar quantities: bars, length (m) and weight (kg = length x d^2/162) per group: group_by diameter (default) | bar_type | host_category | level | host. Includes bars of area / path reinforcement.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group_by": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "diameter",
+                "bar_type",
+                "host_category",
+                "level",
+                "host"
+              ]
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        }
+      },
+      "example": {
+        "group_by": [
+          "diameter",
+          "level"
+        ]
+      },
+      "group": 6
+    },
+    {
+      "name": "amt_batch_read",
+      "ar": "اجمع عدة طلبات قراءة",
+      "read": true,
+      "description": "1-12 reads in order, one document. Use query_elements, get_elements, get_views, get_sheets, get_schedules or get_warnings with normal args. ids_from reuses an earlier nonempty elements page (zero based). profile=true adds timings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "calls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tool": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "object"
+                },
+                "ids_from": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "tool"
+              ]
+            }
+          },
+          "profile": {
+            "type": "boolean"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "return the result even if unchanged"
+          }
+        },
+        "required": [
+          "calls"
+        ]
+      },
+      "example": {
+        "calls": [
+          {
+            "tool": "query_elements",
+            "args": {
+              "category": "Walls",
+              "limit": 5
+            }
+          },
+          {
+            "tool": "get_elements",
+            "ids_from": 0
+          }
+        ]
+      },
+      "group": 0
+    },
+    {
+      "name": "amt_batch_transform",
+      "ar": "حرّك أو دوّر مجموعة عناصر",
+      "read": false,
+      "description": "Atomic geometry, 1-100 steps. move/copy use delta_mm, join/unjoin/change_type use target_id, align point locations uses target_id and axis x/y/z, wall opening uses corner1_mm and corner2_mm. XYZ arrays. Revit Undo.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "move",
+                    "copy",
+                    "join",
+                    "unjoin",
+                    "change_type",
+                    "align",
+                    "opening"
+                  ]
+                },
+                "element_id": {
+                  "type": "string"
+                },
+                "target_id": {
+                  "type": "string"
+                },
+                "delta_mm": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "corner1_mm": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "corner2_mm": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "axis": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "element_id"
+              ]
+            }
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "steps"
+        ]
+      },
+      "example": {
+        "steps": [
+          {
+            "action": "move",
+            "element_id": "123",
+            "delta_mm": [
+              100,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "group": 1
+    },
+    {
+      "name": "amt_edit_wall_profile",
+      "ar": "عدّل قطاع الحائط الجانبي",
+      "read": false,
+      "description": "Edit an unpinned wall outline in Revit 2022+. Ordered XYZ vertices in mm on the wall plane, closed automatically. Revit Undo.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "element_id": {
+            "type": "string"
+          },
+          "points_mm": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          }
+        },
+        "required": [
+          "element_id",
+          "points_mm"
+        ]
+      },
+      "example": {
+        "element_id": "123",
+        "points_mm": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5000,
+            0,
+            0
+          ],
+          [
+            5000,
+            0,
+            3000
+          ],
+          [
+            0,
+            0,
+            2800
+          ]
+        ]
+      },
+      "group": 1
+    },
+    {
+      "name": "amt_project_status",
+      "ar": "راجع تقدم المشروع وذاكرته",
+      "read": true,
+      "description": "What this project has to deliver and what is left: setup (stage, LOD, disciplines), every required sheet with its percent and next step, and the model checked against its LOD. project: a project name gives the last scan of a project whose file is closed (saved at every Save and Sync), with when it was scanned. If the project was never set up, returns what the file shows and what to ask. what: summary (default: only what is left), sheets, model, sheet_list (every item and its id), setup, decisions, history, style (the agreed office / engineer drawing style). 90% = checks pass, 100% = the engineer approved it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "what": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "sheets",
+              "model",
+              "sheet_list",
+              "setup",
+              "decisions",
+              "history",
+              "style"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "description": "another project by name: its last saved scan, file not needed"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "time_budget_s": {
+            "type": "integer",
+            "description": "model check limit, default 20"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        }
+      },
+      "example": {
+        "what": "summary"
+      },
+      "group": 7
+    },
+    {
+      "name": "amt_project_setup",
+      "ar": "اضبط بيانات المشروع وسجّل قراراته",
+      "read": false,
+      "description": "Set up the project or note something in its memory. Never invent answers: only what the user said. action: window (opens the setup / progress / approval window in Revit, the easiest) | save {stage, lod, disciplines, packages, lod_exceptions {OST_Walls:200, 0 = not in this project}, sheets (exact ids) or sheets_add / sheets_remove, project_name, same_project_as, copy} | add_item {title, discipline, kind, words, always: engineer or office} | decide {key, value, reason, by: engineer only if the user said it, else ai = provisional} | link_sheets {item, sheets:[numbers]} | ignore_check {item, checks} | save_list {scope} (this list for next projects) | save_style {scope, style:{key:value}, style_remove}. Approval is only possible in the window.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "window",
+              "save",
+              "add_item",
+              "decide",
+              "link_sheets",
+              "ignore_check",
+              "save_list",
+              "save_style"
+            ]
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "concept",
+              "sd",
+              "dd",
+              "ift",
+              "ifc",
+              "shop",
+              "asbuilt"
+            ]
+          },
+          "lod": {
+            "type": "integer",
+            "enum": [
+              100,
+              200,
+              300,
+              350,
+              400,
+              500
+            ]
+          },
+          "disciplines": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "arch",
+                "struct",
+                "plumb",
+                "hvac",
+                "fire",
+                "elec"
+              ]
+            }
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lod_exceptions": {
+            "type": "object"
+          },
+          "building": {
+            "type": "string"
+          },
+          "deadline": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "sheets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sheets_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sheets_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "project_name": {
+            "type": "string"
+          },
+          "same_project_as": {
+            "type": "string"
+          },
+          "copy": {
+            "type": "string",
+            "enum": [
+              "same",
+              "new"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "discipline": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "always": {
+            "type": "string",
+            "enum": [
+              "engineer",
+              "office"
+            ]
+          },
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string",
+            "enum": [
+              "engineer",
+              "ai"
+            ]
+          },
+          "item": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "engineer",
+              "office"
+            ]
+          },
+          "style": {
+            "type": "object"
+          },
+          "style_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "example": {
+        "action": "window"
+      },
+      "group": 7
+    },
+    {
+      "name": "amt_extract_style",
+      "ar": "استخرج أسلوب النمذجة والتوثيق",
+      "read": true,
+      "description": "Read how an office or engineer draws and models from this (finished) project. Annotation: sheet numbering and series, title block, scales, view templates and names, dimension types and rows, text and tag types. Model: wall and floor types, finishes, wall heights, ceilings, structure, levels, grids, doors, windows, rooms, worksets, materials. part: model or annotation (default both). Each finding says how often it was seen (18 of 20). Saves nothing: agree on them with the user, then amt_project_setup save_style.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string",
+            "enum": [
+              "all",
+              "model",
+              "annotation"
+            ]
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        }
+      },
+      "example": {},
+      "group": 7
+    },
+    {
+      "name": "amt_workflow_plan",
+      "ar": "اعرض خطة العمل وحالة الخطوات",
+      "read": true,
+      "description": "The ordered steps of this project (CAD review, model, views, dimensions, tags, sheets, review, issue), the state of each, which taught function does it (office before engineer) and which step is next. step = one step: its functions; with_code=true also their code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "string"
+          },
+          "with_code": {
+            "type": "boolean"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        }
+      },
+      "example": {},
+      "group": 7
+    },
+    {
+      "name": "amt_workflow_run",
+      "ar": "نفّذ خطوة متعلّمة وتحقق منها",
+      "read": false,
+      "description": "Run the taught function of one step. Its own check runs after it; if that fails everything is rolled back. The answer names the next step. Settings = the function's, then this project's exceptions, then args. use_draft=true tries the function being taught. mark: done / skipped / open sets the state of a step without running (done only after the user agreed).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "string"
+          },
+          "args": {
+            "type": "object"
+          },
+          "use_draft": {
+            "type": "boolean"
+          },
+          "mark": {
+            "type": "string",
+            "enum": [
+              "done",
+              "skipped",
+              "open"
+            ]
+          },
+          "ignore_order": {
+            "type": "boolean",
+            "description": "only after the user agreed"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "only if the user asked now: true = preview (run, report, roll back), false = no preview. Otherwise leave it out: the user's A-M-T Dry Run setting decides"
+          },
+          "allow_revit_deletes": {
+            "type": "boolean",
+            "description": "only after the user agreed: let Revit delete elements when that is the only way to finish (a result with change_cancelled asks for it)"
+          },
+          "plan_token": {
+            "type": "string",
+            "description": "from a dry run: apply exactly that preview; refused if args differ or the elements changed since"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        },
+        "required": [
+          "step"
+        ]
+      },
+      "example": {
+        "step": "annotate.dims"
+      },
+      "group": 7
+    },
+    {
+      "name": "amt_workflow_save",
+      "ar": "احفظ أو صحح خطوة عمل",
+      "read": false,
+      "description": "Teach a workflow function (not a saved tool). action: rule {step, rule} the moment the engineer corrects something or states how they work (kept for every later draft; remove: n asks them in Revit) | draft {step, description, code, check, sources, rules_met, rules, settings, needs, when, not_when, example, stop_for_review} | fix {step, scope} when the user says this is the result they want (Revit asks them; the draft must have run successfully) | restore {step, scope, version} | exception {step, settings} for this project only. code = a method body like amt_execute_revit_code; every number the office may change is a setting read with args. check = a body that only reads and returns 'ok' or what is wrong. Write it general (by geometry and category), never for one file's names or ids. ACCURACY: read every plan on its own and never copy one level's data to another because they look alike (top floors, roofs and closed or open parts differ); read every section and find its cut line in the plan, and take from it what plans do not show (sunken or raised floors, double heights, what is closed above); elements that stand on each other stay one continuous element. sources is required: what was read and from which plan or section. LEARNING: every correction of the engineer becomes a rule (action rule) before the code is changed; a draft is refused unless rules_met says, for each rule in order, how the code follows it; the check tests the rules, not only counts. The check compares each level with its own input, not only counts. Before showing the result, look at every level and at the sections against the drawing. A fixed function is changed only after the user agreed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "fix",
+              "restore",
+              "exception"
+            ]
+          },
+          "step": {
+            "type": "string",
+            "description": "e.g. annotate.dims, or a new one like arch.shafts"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "check": {
+            "type": "string"
+          },
+          "settings": {
+            "type": "object"
+          },
+          "needs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "steps that must be finished before"
+          },
+          "when": {
+            "type": "string"
+          },
+          "not_when": {
+            "type": "string"
+          },
+          "example": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string",
+            "description": "action rule: the engineer's rule in their words"
+          },
+          "remove": {
+            "type": "integer",
+            "description": "action rule: number of the rule to take away (the engineer is asked in Revit)"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "draft: new rules of the engineer to keep with it"
+          },
+          "rules_met": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "draft: for each of the engineer's rules of this step, in order, how the code follows it"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "draft: what was read and from where, one line each, e.g. 'slab ROOF SSL: roof plan outline', 'stage floor -1500: section S.1 cut through the hall'"
+          },
+          "stop_for_review": {
+            "type": "boolean",
+            "description": "default true"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "engineer",
+              "office"
+            ]
+          },
+          "version": {
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "a new unique key per change; resending the same key + args returns the first result instead of running twice"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        },
+        "required": [
+          "action",
+          "step"
+        ]
+      },
+      "example": {
+        "action": "fix",
+        "step": "annotate.dims",
+        "scope": "engineer"
+      },
+      "group": 7
+    },
+    {
+      "name": "amt_teach_watch",
+      "ar": "راقب التنفيذ اليدوي لتعليم خطوة",
+      "read": true,
+      "description": "Learn a step from the user working by hand: action start, then the user works in Revit, then stop returns what they added, changed and deleted (peek = without stopping). Then ask why before writing the function.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "start",
+              "peek",
+              "stop"
+            ]
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "session": {
+            "type": "string",
+            "description": "Revit window (port); optional"
+          },
+          "document": {
+            "type": "string",
+            "description": "open file title; optional"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "example": {
+        "action": "start"
+      },
+      "group": 7
+    }
+  ],
+  "apps": {
+    "AutoCAD": [
+      [
+        "cad_status",
+        true,
+        "Active drawing: name, units, layouts, extents, object counts.",
+        "اعرض حالة البرنامج والملف"
+      ],
+      [
+        "cad_layers",
+        true,
+        "All layers with colour, linetype, on/frozen/locked.",
+        "استعرض الطبقات"
+      ],
+      [
+        "cad_blocks",
+        true,
+        "Block definitions: times inserted, attribute tags, xref/dynamic.",
+        "اعرض البلوكات"
+      ],
+      [
+        "cad_query",
+        true,
+        "Find objects with their geometry, text, length and area; or totals with group_by. Filters combine (AND). Page with next_offset. inside_blocks: also the objects inside blocks and bound xrefs (room names, areas, doors in a plan that is one block), at their place in the drawing.",
+        "استعلم عن العناصر والإجماليات"
+      ],
+      [
+        "cad_image",
+        true,
+        "Picture of the current view, or of a window [x1,y1,x2,y2]; the user's view is put back.",
+        "التقط صورة"
+      ],
+      [
+        "cad_draw",
+        false,
+        "Draw entities in the active drawing using its own units.",
+        "ارسم عناصر"
+      ],
+      [
+        "cad_edit",
+        false,
+        "Change objects: move, rotate, scale, copy (changes apply to the copies), layer, color, linetype, lineweight, text, block attributes. Give handles, or filter (the cad_query filters) for many at once.",
+        "عدّل عناصر"
+      ],
+      [
+        "cad_layer_set",
+        false,
+        "Create a layer, or change one that exists.",
+        "اضبط الطبقات"
+      ],
+      [
+        "cad_delete",
+        false,
+        "Delete objects by handle.",
+        "احذف عناصر"
+      ],
+      [
+        "cad_command",
+        false,
+        "Send a command sequence to AutoCAD. Review all prompts first.",
+        "شغّل أمرًا"
+      ],
+      [
+        "cad_replace_text",
+        false,
+        "Find and replace in texts, dimension texts and block attributes. The filters limit where.",
+        "استبدل نصًا"
+      ],
+      [
+        "cad_block_create",
+        false,
+        "Make a block from objects and put it in their place (keep_objects: leave them as they are).",
+        "أنشئ بلوك"
+      ],
+      [
+        "cad_layouts",
+        true,
+        "Paper layouts: paper size, plotter, plot style, viewports with scale.",
+        "اعرض اللوحات"
+      ],
+      [
+        "cad_layout_set",
+        false,
+        "Create (copy_from = keep its title block and page setup), rename, delete a layout, or make it current.",
+        "اضبط اللوحة"
+      ],
+      [
+        "cad_viewport",
+        false,
+        "Add a viewport on a layout showing a model window. Give scale (paper units per model unit: 10 = 1:100 for metres on an mm sheet), or width and height.",
+        "اضبط نافذة العرض"
+      ],
+      [
+        "cad_pdf",
+        false,
+        "Plot the requested layouts to PDF.",
+        "صدّر PDF"
+      ],
+      [
+        "cad_audit",
+        true,
+        "Drawing check: objects on layer 0 / Defpoints, exact duplicates, zero length, empty text, typed-over dimensions, colours not by layer, unused layers and blocks, missing xrefs.",
+        "راجع الملف"
+      ],
+      [
+        "cad_xrefs",
+        true,
+        "External references: path and whether they are loaded.",
+        "راجع المراجع الخارجية"
+      ],
+      [
+        "cad_selection",
+        true,
+        "Handles of what the user has selected now.",
+        "اقرأ التحديد"
+      ],
+      [
+        "cad_select",
+        true,
+        "Select objects for the user and zoom to them. Changes nothing.",
+        "حدّد عناصر"
+      ],
+      [
+        "cad_documents",
+        true,
+        "Open drawings, and which one is active.",
+        "اعرض الملفات المفتوحة"
+      ],
+      [
+        "cad_activate",
+        true,
+        "Make another open drawing the active one.",
+        "نشّط ملفًا"
+      ],
+      [
+        "cad_log",
+        true,
+        "The last requests in this AutoCAD and their errors.",
+        "اقرأ السجل"
+      ],
+      [
+        "cad_run_code",
+        false,
+        "Run custom code in AutoCAD. Inspect it before authorizing.",
+        "نفّذ كودًا مخصصًا"
+      ],
+      [
+        "cad_rerun",
+        false,
+        "Run code of this AutoCAD session again by its script_id, changed by edits if given.",
+        "أعد تشغيل سكربت"
+      ],
+      [
+        "cad_scripts",
+        true,
+        "Code that ran in this AutoCAD session, most used first, with its script_id.",
+        "استعرض السكربتات"
+      ],
+      [
+        "cad_saved_tools",
+        true,
+        "Saved C# tools of this user; give name to see the code.",
+        "اعرض الأدوات المحفوظة"
+      ],
+      [
+        "cad_run_tool",
+        false,
+        "Run a saved tool.",
+        "شغّل أداة محفوظة"
+      ],
+      [
+        "cad_save_tool",
+        false,
+        "Save C# code (as for cad_run_code) as a tool, or replace one. Only with the user's yes.",
+        "احفظ أداة"
+      ],
+      [
+        "cad_patch_tool",
+        false,
+        "Change a few lines of a saved tool. It must compile; the version before is kept.",
+        "حدّث أداة"
+      ],
+      [
+        "cad_delete_tool",
+        false,
+        "Delete a saved tool.",
+        "احذف أداة"
+      ],
+      [
+        "cad_undo",
+        false,
+        "Undo the last change the AI made, or go back to before a task_id (with_later: also undo the changes after it). Refused if the user worked in between.",
+        "تراجع عن عملية"
+      ],
+      [
+        "cad_list_undo",
+        true,
+        "The AI's changes that cad_undo can still take back.",
+        "اعرض سجل التراجع"
+      ],
+      [
+        "cad_marked",
+        true,
+        "Objects the AI made (hidden mark, saved in the drawing): per task, or the handles of one task.",
+        "اعرض العناصر الموسومة"
+      ],
+      [
+        "cad_delete_marked",
+        false,
+        "Delete what one AI task made ('all' = everything the AI made). Objects the user drew are never touched.",
+        "احذف العناصر الموسومة"
+      ],
+      [
+        "cad_changes_since",
+        true,
+        "Objects added, modified or deleted since a time, and by whom (user or AI task). Followed since the drawing was opened.",
+        "اعرض التغييرات الأخيرة"
+      ],
+      [
+        "cad_job_result",
+        true,
+        "Result of a call that returned a job_id.",
+        "تابع نتيجة عملية"
+      ],
+      [
+        "cad_sessions",
+        true,
+        "List the open AutoCAD windows that A-M-T can reach.",
+        "اعرض الجلسات"
+      ],
+      [
+        "cad_review_start",
+        true,
+        "Start a folder review and load the saved review rules.",
+        "ابدأ مراجعة مجلد"
+      ],
+      [
+        "cad_open",
+        true,
+        "Open a drawing read-only (never saved) and make it the active one.",
+        "افتح رسمة للقراءة"
+      ],
+      [
+        "cad_close",
+        true,
+        "Close a drawing that cad_open opened, without saving.",
+        "أغلق رسمة المراجعة"
+      ],
+      [
+        "cad_code_rules",
+        true,
+        "List code rules available for the drawing review.",
+        "اعرض قواعد الفحص"
+      ],
+      [
+        "cad_review_notes",
+        true,
+        "The notes of this review, with the engineer's decisions.",
+        "اقرأ الملاحظات"
+      ],
+      [
+        "cad_review_note",
+        false,
+        "Record an issue for the drawing review.",
+        "سجّل ملاحظة"
+      ],
+      [
+        "cad_review_remove",
+        false,
+        "Remove a review note and its picture.",
+        "احذف ملاحظة"
+      ],
+      [
+        "cad_review_decide",
+        false,
+        "Record a decision on a finding.",
+        "سجّل قرار المراجعة"
+      ],
+      [
+        "cad_review_forget",
+        false,
+        "Remove a saved review rule.",
+        "أزل قاعدة مراجعة"
+      ],
+      [
+        "cad_review_report",
+        false,
+        "Produce a report from the review notes.",
+        "جهّز تقرير المراجعة"
+      ]
+    ],
+    "3ds Max": [
+      [
+        "max_status",
+        true,
+        "Open scene: file, units, extents, object counts, cameras, renderer, frames.",
+        "اعرض حالة البرنامج والملف"
+      ],
+      [
+        "max_layers",
+        true,
+        "All layers: objects, on, frozen, renderable, colour.",
+        "استعرض الطبقات"
+      ],
+      [
+        "max_materials",
+        true,
+        "Materials of the scene: class, colour, maps, how many objects use each.",
+        "اعرض الخامات"
+      ],
+      [
+        "max_query",
+        true,
+        "Find objects with type, layer, material, position, size and modifiers; or totals with group_by. Filters combine (AND). Page with next_offset.",
+        "استعلم عن العناصر والإجماليات"
+      ],
+      [
+        "max_object",
+        true,
+        "All parameters of up to 10 objects and of their modifiers.",
+        "افحص تفاصيل مجسم"
+      ],
+      [
+        "max_image",
+        true,
+        "Picture of the viewport. view: top, front, left, right, back, bottom, perspective or a camera name; filters zoom to those objects. The user's view is put back.",
+        "التقط صورة"
+      ],
+      [
+        "max_create",
+        false,
+        "Create objects from geometric definitions in the scene.",
+        "أنشئ مجسمات"
+      ],
+      [
+        "max_edit",
+        false,
+        "Change objects: move, turn, scale, copy (changes apply to the copies), name, layer, material, parameters, modifiers, hide, freeze, parent, group. Give handles, or filter for many at once. at_frame: move/rotate/scale as an animation key.",
+        "عدّل عناصر"
+      ],
+      [
+        "max_material_set",
+        false,
+        "Make a material (fitting the renderer: Physical, V-Ray or Corona) or change one, and give it to objects.",
+        "اضبط خامة"
+      ],
+      [
+        "max_layer_set",
+        false,
+        "Create a layer, or change one that exists.",
+        "اضبط الطبقات"
+      ],
+      [
+        "max_rename",
+        false,
+        "Find and replace in object names. The filters limit where.",
+        "غيّر الاسم"
+      ],
+      [
+        "max_delete",
+        false,
+        "Delete objects by handle.",
+        "احذف عناصر"
+      ],
+      [
+        "max_import",
+        false,
+        "Bring a file into the scene: .max (merge), .fbx, .obj, .dwg, .skp, .3ds... Not undoable; the new objects are marked.",
+        "استورد ملفًا"
+      ],
+      [
+        "max_export",
+        false,
+        "Write the scene or some objects to .fbx, .obj, .dwg, or .max (a copy). Never overwrites a file.",
+        "صدّر ملفًا"
+      ],
+      [
+        "max_render",
+        false,
+        "Render the current view or a camera with the scene's own renderer and settings. 3ds Max is busy until it is done. Never overwrites a file.",
+        "ابدأ الرندر"
+      ],
+      [
+        "max_audit",
+        true,
+        "Scene check: doubled names and objects, no material, empty, very heavy, scaled or mirrored objects, far from the origin, hidden, empty layers, missing files.",
+        "راجع الملف"
+      ],
+      [
+        "max_files",
+        true,
+        "Pictures and xref scenes the scene uses, and whether they are found.",
+        "إدارة الملفات"
+      ],
+      [
+        "max_selection",
+        true,
+        "What the user has selected now.",
+        "اقرأ التحديد"
+      ],
+      [
+        "max_select",
+        true,
+        "Select objects for the user and zoom to them. Changes nothing.",
+        "حدّد عناصر"
+      ],
+      [
+        "max_log",
+        true,
+        "The last requests in this 3ds Max and their errors.",
+        "اقرأ السجل"
+      ],
+      [
+        "max_run_code",
+        false,
+        "Run Python in 3ds Max: the body of a function with rt (pymxs.runtime), pymxs and args; end with return <plain data>. MAXScript: rt.execute('...'). The whole run is one undo step already: do not use pymxs.undo, and do not save, reset or open a scene.",
+        "نفّذ كودًا مخصصًا"
+      ],
+      [
+        "max_rerun",
+        false,
+        "Run code of this 3ds Max session again by its script_id, changed by edits if given.",
+        "أعد تشغيل سكربت"
+      ],
+      [
+        "max_scripts",
+        true,
+        "Code that ran in this 3ds Max session, most used first, with its script_id.",
+        "استعرض السكربتات"
+      ],
+      [
+        "max_saved_tools",
+        true,
+        "Saved Python tools of this user; give name to see the code.",
+        "اعرض الأدوات المحفوظة"
+      ],
+      [
+        "max_run_tool",
+        false,
+        "Run a saved tool.",
+        "شغّل أداة محفوظة"
+      ],
+      [
+        "max_save_tool",
+        false,
+        "Save Python code (as for max_run_code) as a tool, or replace one. Only with the user's yes.",
+        "احفظ أداة"
+      ],
+      [
+        "max_patch_tool",
+        false,
+        "Change a few lines of a saved tool. It must compile; the version before is kept.",
+        "حدّث أداة"
+      ],
+      [
+        "max_delete_tool",
+        false,
+        "Delete a saved tool.",
+        "احذف أداة"
+      ],
+      [
+        "max_undo",
+        false,
+        "Undo the last change the AI made, or go back to before a task_id (with_later: also undo the changes after it). Refused if the user worked in between.",
+        "تراجع عن عملية"
+      ],
+      [
+        "max_list_undo",
+        true,
+        "The AI's changes that max_undo can still take back.",
+        "اعرض سجل التراجع"
+      ],
+      [
+        "max_marked",
+        true,
+        "Objects the AI made (hidden mark, saved in the scene): per task, or the handles of one task.",
+        "اعرض العناصر الموسومة"
+      ],
+      [
+        "max_delete_marked",
+        false,
+        "Delete what one AI task made ('all' = everything the AI made). Objects the user made are never touched.",
+        "احذف العناصر الموسومة"
+      ],
+      [
+        "max_changes_since",
+        true,
+        "Objects added, modified or deleted since a time, and by whom (user or AI task). Followed since the AI's first call in this scene.",
+        "اعرض التغييرات الأخيرة"
+      ],
+      [
+        "max_job_result",
+        true,
+        "Result of a call that returned a job_id.",
+        "تابع نتيجة عملية"
+      ]
+    ],
+    "Navisworks": [
+      [
+        "nav_status",
+        true,
+        "Open model: program, clash_detective yes/no, files in it, units, extents, levels, counts.",
+        "اعرض حالة البرنامج والملف"
+      ],
+      [
+        "nav_tree",
+        true,
+        "Selection tree: the models, or what is under one item.",
+        "اعرض شجرة الموديل"
+      ],
+      [
+        "nav_property_names",
+        true,
+        "Which property categories and properties the items have, with an example value.",
+        "اعرض أسماء الخصائص"
+      ],
+      [
+        "nav_query",
+        true,
+        "Find items by name, type or any property, with columns; or counts and totals with group_by (file, type, name or 'Category.Property') and sum. Filters combine (AND). Page with next_offset.",
+        "استعلم عن العناصر والإجماليات"
+      ],
+      [
+        "nav_item",
+        true,
+        "All properties of up to 10 items, their box and place in the tree.",
+        "اقرأ عنصرًا"
+      ],
+      [
+        "nav_export_csv",
+        true,
+        "Write items or totals (as nav_query) to a new CSV file for Excel.",
+        "صدّر CSV"
+      ],
+      [
+        "nav_sets",
+        true,
+        "Saved selection and search sets.",
+        "اعرض المجموعات"
+      ],
+      [
+        "nav_viewpoints",
+        true,
+        "Saved viewpoints.",
+        "اعرض نقاط النظر"
+      ],
+      [
+        "nav_selection",
+        true,
+        "What the user has selected now.",
+        "اقرأ التحديد"
+      ],
+      [
+        "nav_select",
+        true,
+        "Select items for the user.",
+        "حدّد عناصر"
+      ],
+      [
+        "nav_view",
+        true,
+        "Show something on the user's screen: a saved viewpoint, a zoom to items, a section box around them (margin mm) or section planes (below: 3000 keeps what is under z = 3000).",
+        "اضبط المشهد"
+      ],
+      [
+        "nav_image",
+        true,
+        "Picture of the screen, a saved viewpoint, some items (highlight colours them) or one clash (test + clash). The user's view is put back.",
+        "التقط صورة"
+      ],
+      [
+        "nav_clash_tests",
+        true,
+        "All clash tests: sides, type, tolerance, up to date or not, results by status.",
+        "اعرض اختبارات التعارض"
+      ],
+      [
+        "nav_clashes",
+        true,
+        "Read clash results and totals for a test.",
+        "اعرض التعارضات"
+      ],
+      [
+        "nav_clash_compare",
+        true,
+        "What came, went and stayed since an earlier run (kept automatically at each run).",
+        "قارن النتائج"
+      ],
+      [
+        "nav_clash_report",
+        true,
+        "Write a report of clashes to a new file: html with pictures (opens in a browser, prints to PDF) or csv for Excel.",
+        "صدّر تقرير التعارضات"
+      ],
+      [
+        "nav_clash_test",
+        false,
+        "Create a clash test, or change the one with this name. a and b: {set:'name'} or the filters of nav_query; a search stays up to date.",
+        "اضبط اختبار تعارض"
+      ],
+      [
+        "nav_clash_run",
+        false,
+        "Run clash tests; default all. Status, comments and groups of known clashes stay.",
+        "شغّل اختبار تعارض"
+      ],
+      [
+        "nav_clash_edit",
+        false,
+        "Set status, assign, comment or describe clashes: by name, by the filters of nav_clashes, or all=true.",
+        "عدّل بيانات التعارض"
+      ],
+      [
+        "nav_clash_group",
+        false,
+        "Organize clash results into groups.",
+        "جمّع التعارضات"
+      ],
+      [
+        "nav_appearance",
+        false,
+        "Colour, transparency, hide, show, isolate or reset items. reset and show without items = the whole model.",
+        "اضبط المظهر"
+      ],
+      [
+        "nav_set_save",
+        false,
+        "Save items as a set. From name/type/where/revit_ids it is a search set that stays up to date (live=false: fixed items).",
+        "احفظ مجموعة"
+      ],
+      [
+        "nav_viewpoint_save",
+        false,
+        "Save what the screen shows (camera, section, colours, hidden) as a viewpoint; with filters it zooms there first.",
+        "احفظ نقطة نظر"
+      ],
+      [
+        "nav_rename",
+        false,
+        "Rename a set, viewpoint, clash test or clash group.",
+        "غيّر الاسم"
+      ],
+      [
+        "nav_delete_saved",
+        false,
+        "Delete sets, viewpoints or clash tests (with their results).",
+        "احذف عنصرًا محفوظًا"
+      ],
+      [
+        "nav_files",
+        false,
+        "append files to the model, refresh the ones that changed on the disk, or remove one from the model (2023 and newer). Cannot be undone.",
+        "إدارة الملفات"
+      ],
+      [
+        "nav_export_nwd",
+        false,
+        "Write everything into a new NWD file. Never overwrites a file.",
+        "صدّر NWD"
+      ],
+      [
+        "nav_audit",
+        true,
+        "Model check: units, missing or doubled files, models far away, empty sets, clash tests out of date or empty, open clashes nobody has.",
+        "راجع الملف"
+      ],
+      [
+        "nav_log",
+        true,
+        "The last requests in this Navisworks and their errors.",
+        "اقرأ السجل"
+      ],
+      [
+        "nav_run_code",
+        false,
+        "Run C# 5 in Navisworks: the body of a method with Document doc and Dictionary<string, object> args (Autodesk.Navisworks.Api, .DocumentParts and .Clash are imported); end with return <plain data>. The whole run is one undo step already: do not begin a transaction, and do not save or open a file. Values are in document units.",
+        "نفّذ كودًا مخصصًا"
+      ],
+      [
+        "nav_rerun",
+        false,
+        "Run code of this Navisworks session again by its script_id, changed by edits if given.",
+        "أعد تشغيل سكربت"
+      ],
+      [
+        "nav_scripts",
+        true,
+        "Code that ran in this Navisworks session, most used first, with its script_id.",
+        "استعرض السكربتات"
+      ],
+      [
+        "nav_saved_tools",
+        true,
+        "Saved C# tools of this user; give name to see the code.",
+        "اعرض الأدوات المحفوظة"
+      ],
+      [
+        "nav_run_tool",
+        false,
+        "Run a saved tool.",
+        "شغّل أداة محفوظة"
+      ],
+      [
+        "nav_save_tool",
+        false,
+        "Save C# code (as for nav_run_code) as a tool, or replace one. Only with the user's yes.",
+        "احفظ أداة"
+      ],
+      [
+        "nav_patch_tool",
+        false,
+        "Change a few lines of a saved tool. It must compile; the version before is kept.",
+        "حدّث أداة"
+      ],
+      [
+        "nav_delete_tool",
+        false,
+        "Delete a saved tool.",
+        "احذف أداة"
+      ],
+      [
+        "nav_undo",
+        false,
+        "Undo the last change the AI made, or go back to before a task_id (with_later: also undo the changes after it). Refused if the user worked in between.",
+        "تراجع عن عملية"
+      ],
+      [
+        "nav_list_undo",
+        true,
+        "The AI's changes that nav_undo can still take back.",
+        "اعرض سجل التراجع"
+      ],
+      [
+        "nav_job_result",
+        true,
+        "Result of a call that returned a job_id.",
+        "تابع نتيجة عملية"
+      ]
+    ],
+    "ETABS": [
+      [
+        "etabs_sessions",
+        true,
+        "List open application sessions.",
+        "اعرض الجلسات"
+      ],
+      [
+        "etabs_overview",
+        true,
+        "Stories, load patterns, cases, combos, materials, sections and object counts in one call.",
+        "اعرض ملخص الموديل"
+      ],
+      [
+        "etabs_check",
+        true,
+        "Quick model check: never saved, locked, load cases not run, frames and areas without a section. It is not a design check.",
+        "افحص الموديل"
+      ],
+      [
+        "etabs_image",
+        true,
+        "Get a picture of the model.",
+        "التقط صورة"
+      ],
+      [
+        "etabs_selection",
+        true,
+        "Objects the user has selected now.",
+        "اقرأ التحديد"
+      ],
+      [
+        "etabs_select",
+        true,
+        "Select objects by name for the user (clears the old selection). Changes nothing in the model.",
+        "حدّد عناصر"
+      ],
+      [
+        "etabs_export_table",
+        true,
+        "Write a whole table to a new CSV file (for Excel) in the folder 'A-M-T export' next to the model.",
+        "صدّر جدولًا"
+      ],
+      [
+        "etabs_backups",
+        true,
+        "Backup copies that A-M-T made of this model, newest first.",
+        "اعرض النسخ الاحتياطية"
+      ],
+      [
+        "etabs_open_backup",
+        false,
+        "Open a copy of a saved backup.",
+        "افتح نسخة من النسخة الاحتياطية"
+      ],
+      [
+        "etabs_run_code",
+        false,
+        "Run custom C# through the application API. Review the code first.",
+        "نفّذ كودًا مخصصًا"
+      ],
+      [
+        "etabs_rerun",
+        false,
+        "Run code of this session again by its script_id, changed by edits if given.",
+        "أعد تشغيل سكربت"
+      ],
+      [
+        "etabs_scripts",
+        true,
+        "Code that ran in this session, most used first, with its script_id.",
+        "استعرض السكربتات"
+      ],
+      [
+        "etabs_patch_tool",
+        false,
+        "Change a few lines of a saved tool. It must compile; the version before is kept.",
+        "حدّث أداة"
+      ],
+      [
+        "etabs_changes",
+        true,
+        "What the AI changed in models through A-M-T: time, new and deleted objects, backup. Changes the user made are not in it.",
+        "اعرض التغييرات"
+      ],
+      [
+        "etabs_job_result",
+        true,
+        "Result of a call that returned a job_id.",
+        "تابع نتيجة عملية"
+      ],
+      [
+        "etabs_saved_tools",
+        true,
+        "Saved C# tools of this user; give name to see the code.",
+        "اعرض الأدوات المحفوظة"
+      ],
+      [
+        "etabs_run_tool",
+        false,
+        "Run a saved tool.",
+        "شغّل أداة محفوظة"
+      ],
+      [
+        "etabs_save_tool",
+        false,
+        "Save C# code (as for run_code) as a tool, or replace one. Only with the user's yes.",
+        "احفظ أداة"
+      ],
+      [
+        "etabs_delete_tool",
+        false,
+        "Delete a saved tool.",
+        "احذف أداة"
+      ],
+      [
+        "etabs_log",
+        true,
+        "The last requests and their errors.",
+        "اقرأ السجل"
+      ],
+      [
+        "etabs_host_window",
+        true,
+        "Open the A-M-T MCP Host window on the user's screen, where only the user can change the permissions.",
+        "اعرض نافذة الاتصال"
+      ],
+      [
+        "etabs_status",
+        true,
+        "Connection, version, model file, units, locked or not, running analysis.",
+        "اعرض حالة البرنامج والملف"
+      ],
+      [
+        "etabs_list_tables",
+        true,
+        "Names of the model and result tables that have data now.",
+        "اعرض الجداول"
+      ],
+      [
+        "etabs_read_table",
+        true,
+        "Read a table, in the model's units. where = {field: value} exact match.",
+        "اقرأ جدولًا"
+      ],
+      [
+        "etabs_select_results",
+        false,
+        "Choose which load cases and combos the result tables show. Does not change the structure.",
+        "حدّد حالات النتائج"
+      ],
+      [
+        "etabs_edit_table",
+        false,
+        "Change rows of an editable table, or add rows. update = [{where:{field:value}, set:{field:value}}]; add = [{field:value}]. A copy of the saved model file is made first.",
+        "عدّل جدولًا"
+      ],
+      [
+        "etabs_run_analysis",
+        false,
+        "Run the analysis. It saves nothing by itself and needs a model that was saved once. A long run returns a job_id.",
+        "شغّل التحليل"
+      ],
+      [
+        "etabs_api_search",
+        true,
+        "Find functions of the installed CSI API with their exact arguments, e.g. 'FrameObj section' or 'eUnits'.",
+        "ابحث في واجهة البرمجة"
+      ],
+      [
+        "etabs_api_read",
+        true,
+        "Call a Get.../Count function: path like 'FrameObj.GetSection', args = {argument: value}; ref arguments can be left out and come back in the answer.",
+        "اقرأ عبر واجهة البرمجة"
+      ],
+      [
+        "etabs_api_change",
+        false,
+        "Call a function that changes the model, e.g. 'FrameObj.SetSection'. Enum arguments take their name. A copy of the saved model file is made first.",
+        "عدّل عبر واجهة البرمجة"
+      ]
+    ],
+    "SAFE": [
+      [
+        "safe_sessions",
+        true,
+        "List open application sessions.",
+        "اعرض الجلسات"
+      ],
+      [
+        "safe_overview",
+        true,
+        "Stories, load patterns, cases, combos, materials, sections and object counts in one call.",
+        "اعرض ملخص الموديل"
+      ],
+      [
+        "safe_check",
+        true,
+        "Quick model check: never saved, locked, load cases not run, frames and areas without a section. It is not a design check.",
+        "افحص الموديل"
+      ],
+      [
+        "safe_image",
+        true,
+        "Get a picture of the model.",
+        "التقط صورة"
+      ],
+      [
+        "safe_selection",
+        true,
+        "Objects the user has selected now.",
+        "اقرأ التحديد"
+      ],
+      [
+        "safe_select",
+        true,
+        "Select objects by name for the user (clears the old selection). Changes nothing in the model.",
+        "حدّد عناصر"
+      ],
+      [
+        "safe_export_table",
+        true,
+        "Write a whole table to a new CSV file (for Excel) in the folder 'A-M-T export' next to the model.",
+        "صدّر جدولًا"
+      ],
+      [
+        "safe_backups",
+        true,
+        "Backup copies that A-M-T made of this model, newest first.",
+        "اعرض النسخ الاحتياطية"
+      ],
+      [
+        "safe_open_backup",
+        false,
+        "Open a copy of a saved backup.",
+        "افتح نسخة من النسخة الاحتياطية"
+      ],
+      [
+        "safe_run_code",
+        false,
+        "Run custom C# through the application API. Review the code first.",
+        "نفّذ كودًا مخصصًا"
+      ],
+      [
+        "safe_rerun",
+        false,
+        "Run code of this session again by its script_id, changed by edits if given.",
+        "أعد تشغيل سكربت"
+      ],
+      [
+        "safe_scripts",
+        true,
+        "Code that ran in this session, most used first, with its script_id.",
+        "استعرض السكربتات"
+      ],
+      [
+        "safe_patch_tool",
+        false,
+        "Change a few lines of a saved tool. It must compile; the version before is kept.",
+        "حدّث أداة"
+      ],
+      [
+        "safe_changes",
+        true,
+        "What the AI changed in models through A-M-T: time, new and deleted objects, backup. Changes the user made are not in it.",
+        "اعرض التغييرات"
+      ],
+      [
+        "safe_job_result",
+        true,
+        "Result of a call that returned a job_id.",
+        "تابع نتيجة عملية"
+      ],
+      [
+        "safe_saved_tools",
+        true,
+        "Saved C# tools of this user; give name to see the code.",
+        "اعرض الأدوات المحفوظة"
+      ],
+      [
+        "safe_run_tool",
+        false,
+        "Run a saved tool.",
+        "شغّل أداة محفوظة"
+      ],
+      [
+        "safe_save_tool",
+        false,
+        "Save C# code (as for run_code) as a tool, or replace one. Only with the user's yes.",
+        "احفظ أداة"
+      ],
+      [
+        "safe_delete_tool",
+        false,
+        "Delete a saved tool.",
+        "احذف أداة"
+      ],
+      [
+        "safe_log",
+        true,
+        "The last requests and their errors.",
+        "اقرأ السجل"
+      ],
+      [
+        "safe_host_window",
+        true,
+        "Open the A-M-T MCP Host window on the user's screen, where only the user can change the permissions.",
+        "اعرض نافذة الاتصال"
+      ],
+      [
+        "safe_status",
+        true,
+        "Connection, version, model file, units, locked or not, running analysis.",
+        "اعرض حالة البرنامج والملف"
+      ],
+      [
+        "safe_list_tables",
+        true,
+        "Names of the model and result tables that have data now.",
+        "اعرض الجداول"
+      ],
+      [
+        "safe_read_table",
+        true,
+        "Read a table, in the model's units. where = {field: value} exact match.",
+        "اقرأ جدولًا"
+      ],
+      [
+        "safe_select_results",
+        false,
+        "Choose which load cases and combos the result tables show. Does not change the structure.",
+        "حدّد حالات النتائج"
+      ],
+      [
+        "safe_edit_table",
+        false,
+        "Change rows of an editable table, or add rows. update = [{where:{field:value}, set:{field:value}}]; add = [{field:value}]. A copy of the saved model file is made first.",
+        "عدّل جدولًا"
+      ],
+      [
+        "safe_run_analysis",
+        false,
+        "Run the analysis. It saves nothing by itself and needs a model that was saved once. A long run returns a job_id.",
+        "شغّل التحليل"
+      ],
+      [
+        "safe_api_search",
+        true,
+        "Find functions of the installed CSI API with their exact arguments, e.g. 'FrameObj section' or 'eUnits'.",
+        "ابحث في واجهة البرمجة"
+      ],
+      [
+        "safe_api_read",
+        true,
+        "Call a Get.../Count function: path like 'FrameObj.GetSection', args = {argument: value}; ref arguments can be left out and come back in the answer.",
+        "اقرأ عبر واجهة البرمجة"
+      ],
+      [
+        "safe_api_change",
+        false,
+        "Call a function that changes the model, e.g. 'FrameObj.SetSection'. Enum arguments take their name. A copy of the saved model file is made first.",
+        "عدّل عبر واجهة البرمجة"
+      ]
+    ],
+    "Excel": [
+      [
+        "excel_status",
+        true,
+        "Open workbooks, their sheets, the active sheet, the selection and the used range. Start here.",
+        "اعرض حالة البرنامج والملف"
+      ],
+      [
+        "excel_read",
+        true,
+        "Read cell values and optionally formulas in a range. Specify the range to limit the response.",
+        "اقرأ المحتوى"
+      ],
+      [
+        "excel_write",
+        false,
+        "Writes values (rows of cells) starting at a cell; text starting with = is a formula. Returns the previous values: Excel cannot undo this with Ctrl+Z.",
+        "اكتب المحتوى"
+      ],
+      [
+        "excel_add_sheet",
+        false,
+        "Adds a sheet after the last one.",
+        "أضف ورقة"
+      ]
+    ],
+    "Word": [
+      [
+        "word_status",
+        true,
+        "Open documents, the active one (pages, words) and the selected text. Start here.",
+        "اعرض حالة البرنامج والملف"
+      ],
+      [
+        "word_read",
+        true,
+        "Paragraphs of a document with their number and style, from a paragraph on, up to max_chars.",
+        "اقرأ المحتوى"
+      ],
+      [
+        "word_write",
+        false,
+        "Writes text. mode: replace_selection, after_selection, append (end of document) or replace_all (every 'find' becomes 'text'). One Ctrl+Z step in Word.",
+        "اكتب المحتوى"
+      ]
+    ],
+    "PowerPoint": [
+      [
+        "powerpoint_status",
+        true,
+        "Open presentations, the active one, its slide count and the slide shown. Start here.",
+        "اعرض حالة البرنامج والملف"
+      ],
+      [
+        "powerpoint_read",
+        true,
+        "Text of slides (each shape by name) and their notes.",
+        "اقرأ المحتوى"
+      ],
+      [
+        "powerpoint_add_slide",
+        false,
+        "Adds a title and text slide.",
+        "أضف شريحة"
+      ],
+      [
+        "powerpoint_set_text",
+        false,
+        "Replaces the text of one shape on a slide.",
+        "عدّل النص"
+      ]
+    ]
+  }
+}

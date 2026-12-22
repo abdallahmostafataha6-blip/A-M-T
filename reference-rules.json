@@ -1,0 +1,6252 @@
+[
+  {
+    "id": "PK-SA-01",
+    "key": "parking.stall.perp",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "w": 2800
+    },
+    "item": "عرض الموقف العمودي والمائل",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - فيه تعارض بين نص الدليل وجداوله ورسوماته"
+  },
+  {
+    "id": "PK-SA-02",
+    "key": "parking.stall.perp",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "l": 5500
+    },
+    "item": "طول الموقف العمودي والمائل",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - فيه تعارض بين نص الدليل وجداوله ورسوماته"
+  },
+  {
+    "id": "PK-SA-03",
+    "key": "parking.stall.parallel",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "w": 2500
+    },
+    "item": "عرض الموقف الموازي",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-04",
+    "key": "parking.stall.parallel",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "l": 6500
+    },
+    "item": "طول الموقف الموازي",
+    "clause": "أبعاد المواقف - بند 1 (شكل 3)",
+    "doc": "وزارة البلديات والإسكان - دليل المعايير التخطيطية والتصميمية لمواقف السيارات: المعايير التصميمية العامة",
+    "url": "https://istitlaa.scbc.gov.sa/ar/Municipality/momra/planning/Pages/Article_007.aspx",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اعتمده المستخدم بدل 5000 الموجودة في الدليل"
+  },
+  {
+    "id": "PK-SA-07",
+    "key": "parking.aisle.90",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "one": 7500,
+      "two": 7500
+    },
+    "item": "عرض الممر - موقف 90°: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-08",
+    "key": "parking.aisle.60",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "one": 5000,
+      "two": 7200
+    },
+    "item": "عرض الممر - موقف 60°: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-09",
+    "key": "parking.aisle.45",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "one": 5000,
+      "two": 7200
+    },
+    "item": "عرض الممر - موقف 45°: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-10",
+    "key": "parking.aisle.30",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "one": 5000,
+      "two": 7200
+    },
+    "item": "عرض الممر - موقف 30°: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-11",
+    "key": "parking.aisle.parallel",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "one": 4000,
+      "two": 7000
+    },
+    "item": "عرض الممر - موقف موازي: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-12",
+    "key": "parking.ramp.slope.straight",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "max": 18
+    },
+    "item": "أقصى ميل للرامب المستقيم",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-13",
+    "key": "parking.ramp.slope.curved",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "max": 12
+    },
+    "item": "أقصى ميل للرامب المنحني أحادي الاتجاه",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-14",
+    "key": "parking.ramp.width.straight",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "one": 3500,
+      "two": 7000
+    },
+    "item": "عرض الرامب المستقيم: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-15",
+    "key": "parking.ramp.width.curved.cw",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "one": 6100,
+      "two": 12200
+    },
+    "item": "عرض الرامب المنحني مع عقارب الساعة: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-16",
+    "key": "parking.ramp.width.curved.ccw",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "one": 4570,
+      "two": 9140
+    },
+    "item": "عرض الرامب المنحني عكس عقارب الساعة: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-17",
+    "key": "parking.ramp.radius.inner",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 5180
+    },
+    "item": "نصف القطر الداخلي للرامب المنحني",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - فيه تعارض بين نص الدليل وجداوله ورسوماته"
+  },
+  {
+    "id": "PK-SA-18",
+    "key": "parking.ramp.radius.outer.cw",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "one": 11280,
+      "two": 17280
+    },
+    "item": "نصف القطر الخارجي - مع عقارب الساعة: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - فيه تعارض بين نص الدليل وجداوله ورسوماته"
+  },
+  {
+    "id": "PK-SA-19",
+    "key": "parking.ramp.radius.outer.ccw",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "one": 9570,
+      "two": 14230
+    },
+    "item": "نصف القطر الخارجي - عكس عقارب الساعة: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - فيه تعارض بين نص الدليل وجداوله ورسوماته"
+  },
+  {
+    "id": "PK-SA-20",
+    "key": "parking.ramp.transition.slope",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "max": 10
+    },
+    "item": "ميل الانتقال في أول الرامب وآخره",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - فيه تعارض بين نص الدليل وجداوله ورسوماته"
+  },
+  {
+    "id": "PK-SA-21",
+    "key": "parking.ramp.transition.length",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 5000
+    },
+    "item": "طول الانتقال لكل طرف",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-22",
+    "key": "parking.clearheight",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 2500
+    },
+    "item": "الارتفاع الصافي للجراج",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-23",
+    "key": "parking.ramp.clearheight",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 2500
+    },
+    "item": "الارتفاع الصافي للرامب",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - توصية مش إلزام"
+  },
+  {
+    "id": "PK-SA-24",
+    "key": "parking.turn.inner",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 2600
+    },
+    "item": "نصف قطر الدوران الداخلي للممر",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-SA-25",
+    "key": "parking.turn.outer",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "one": 6100,
+      "two": 10600
+    },
+    "item": "نصف قطر الدوران الخارجي: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم",
+    "url": "https://sbc.gov.sa/ar/BC/Lists/SBCTechnicalEvidence/Attachments/168/20.pdf",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-01",
+    "key": "parking.stall.perp",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "w": 2200,
+      "l": 4700
+    },
+    "item": "مقاس الموقف العمودي: العرض × الطول",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - الكود بيدي مدى 2200-2500 × 4700-5000، والمستخدم اعتمد الحد الأدنى"
+  },
+  {
+    "id": "PK-EG-02",
+    "key": "parking.stall.angled",
+    "code": "EG",
+    "use": "res",
+    "values": {
+      "w": 2300,
+      "l": 5000
+    },
+    "item": "مقاس الموقف المائل (سكني / إداري): العرض × الطول",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - متعدد الاستخدام 2400 × 5000"
+  },
+  {
+    "id": "PK-EG-02B",
+    "key": "parking.stall.angled",
+    "code": "EG",
+    "use": "nonres",
+    "values": {
+      "w": 2500,
+      "l": 5000
+    },
+    "item": "مقاس الموقف المائل (تجاري / انتظار قصير): العرض × الطول",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - الإداري 2300 × 5000"
+  },
+  {
+    "id": "PK-EG-03",
+    "key": "parking.stall.parallel",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "w": 2500,
+      "l": 6500
+    },
+    "item": "مقاس الموقف الموازي: العرض × الطول",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-04",
+    "key": "parking.aisle.90",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "one": 6000,
+      "two": 7000
+    },
+    "item": "عرض الممر - موقف 90°: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-05",
+    "key": "parking.aisle.60",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "one": 5000,
+      "two": 7920
+    },
+    "item": "عرض الممر - موقف 60°: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - الاتجاهين من جدول المواقف العام"
+  },
+  {
+    "id": "PK-EG-06",
+    "key": "parking.aisle.45",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "one": 4500,
+      "two": 6710
+    },
+    "item": "عرض الممر - موقف 45°: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - الاتجاهين من جدول المواقف العام"
+  },
+  {
+    "id": "PK-EG-07",
+    "key": "parking.aisle.30",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "one": 4250,
+      "two": 6710
+    },
+    "item": "عرض الممر - موقف 30°: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - الاتجاهين من جدول المواقف العام"
+  },
+  {
+    "id": "PK-EG-08",
+    "key": "parking.aisle.parallel",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "one": 5500,
+      "two": 6710
+    },
+    "item": "عرض الممر - موقف موازي: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-09",
+    "key": "parking.aisle.nomaneuver",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "one": 3000,
+      "two": 6000
+    },
+    "item": "ممر حركة بدون مناورات: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-10",
+    "key": "parking.ramp.slope.straight",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "max": 15
+    },
+    "item": "أقصى ميل للرامب المستقيم",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-11",
+    "key": "parking.ramp.slope.curved",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "max": 12
+    },
+    "item": "أقصى ميل للرامب المنحني",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-12",
+    "key": "parking.ramp.crossslope",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "max": 4
+    },
+    "item": "أقصى ميل عرضي للرامب المنحني",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-13",
+    "key": "parking.ramp.width.straight",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "one": 3000,
+      "two": 6000
+    },
+    "item": "عرض الرامب المستقيم: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-14",
+    "key": "parking.ramp.width.curved",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "one": 4500,
+      "two": 9600
+    },
+    "item": "عرض الرامب المنحني: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-15",
+    "key": "parking.ramp.radius.inner",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 5300
+    },
+    "item": "نصف القطر الداخلي للرامب المنحني",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-16",
+    "key": "parking.ramp.radius.outer",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "one": 9800,
+      "two": 14900
+    },
+    "item": "نصف القطر الخارجي: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-17",
+    "key": "parking.ramp.transition.slope",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "half": 1
+    },
+    "item": "ميل الانتقال في أول الرامب وآخره",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-18",
+    "key": "parking.ramp.transition.length",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 3000
+    },
+    "item": "طول الانتقال لكل طرف",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-19",
+    "key": "parking.ramp.transition.required",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "above": 10
+    },
+    "item": "الانتقال مطلوب لما ميل الرامب يزيد عن",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-20",
+    "key": "parking.clearheight",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 2200
+    },
+    "item": "الارتفاع الصافي للجراج",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - مسموح 2050 بعيد عن مسارات الحركة"
+  },
+  {
+    "id": "PK-EG-21",
+    "key": "parking.ramp.clearheight",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 2200
+    },
+    "item": "الارتفاع الصافي للرامب",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-22",
+    "key": "parking.turn.inner",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 5300
+    },
+    "item": "نصف قطر الدوران الداخلي في الملفات",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم - نفس قيمة المنحدرات الحلزونية"
+  },
+  {
+    "id": "PK-EG-22B",
+    "key": "parking.turn.outer",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "one": 9800,
+      "two": 14900
+    },
+    "item": "نصف قطر الدوران الخارجي: اتجاه واحد / اتجاهين",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "PK-EG-23",
+    "key": "door.garage",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 2800
+    },
+    "item": "عرض باب الجراج",
+    "clause": "المادة 97",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "PK-INT-02",
+    "key": "parking.clearheight",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 2134
+    },
+    "item": "الارتفاع الصافي في الجراج (كل دور)",
+    "clause": "406.2.2",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الباركينج",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "ST-SA-01",
+    "key": "stairs.riser",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "max": 178
+    },
+    "item": "ارتفاع القائمة",
+    "clause": "1011.5.2",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "ST-SA-02",
+    "key": "stairs.riser",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 102
+    },
+    "item": "ارتفاع القائمة",
+    "clause": "1011.5.2",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "ST-SA-03",
+    "key": "stairs.tread",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 279
+    },
+    "item": "عمق النائمة",
+    "clause": "1011.5.2",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "ST-SA-05",
+    "key": "stairs.width",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 1118,
+      "min_small": 914
+    },
+    "item": "عرض السلم: عام / سلالم سكنية محدودة الاستخدام",
+    "clause": "1011.2",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC) - 914 حسب نوع السلم وعدد المستخدمين"
+  },
+  {
+    "id": "ST-SA-06",
+    "key": "stairs.headroom",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 2032
+    },
+    "item": "الارتفاع الصافي فوق السلم",
+    "clause": "1011.3",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "قيمة IBC المقابلة - لازم تتطابق مع نص SBC"
+  },
+  {
+    "id": "ST-SA-07",
+    "key": "stairs.flight.rise",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "max": 3658
+    },
+    "item": "أقصى ارتفاع للقلبة الواحدة",
+    "clause": "1011.8",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "قيمة IBC المقابلة - لازم تتطابق مع نص SBC"
+  },
+  {
+    "id": "ST-EG-01",
+    "key": "stairs.riser",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "max": 170
+    },
+    "item": "ارتفاع القائمة",
+    "clause": "المادة 100",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "ST-EG-02",
+    "key": "stairs.tread",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 270
+    },
+    "item": "عمق النائمة",
+    "clause": "المادة 100",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "ST-EG-03",
+    "key": "stairs.flight.risers",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "max": 14
+    },
+    "item": "عدد القوائم المتتالية قبل البسطة",
+    "clause": "المادة 100",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "ST-EG-04",
+    "key": "stairs.landing",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "treads": 4
+    },
+    "item": "عمق البسطة",
+    "clause": "المادة 100",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "ST-EG-05",
+    "key": "stairs.headroom",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 2100
+    },
+    "item": "الارتفاع الصافي فوق السلم",
+    "clause": "المادة 100",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "ST-EG-06",
+    "key": "stairs.width",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 1100,
+      "min_large": 1300
+    },
+    "item": "عرض السلم (الطول الظاهر للدرجة): 4 وحدات أو أقل في الدور / أكتر من 4 (السلم الرئيسي)",
+    "clause": "المادة 100",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "من المستخدم - السلم الثانوي 1100"
+  },
+  {
+    "id": "ST-INT-01",
+    "key": "stairs.riser",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "max": 178,
+      "min": 102
+    },
+    "item": "ارتفاع القائمة",
+    "clause": "1011.5.2",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "ST-INT-02",
+    "key": "stairs.tread",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 279
+    },
+    "item": "عمق النائمة",
+    "clause": "1011.5.2",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "ST-INT-03",
+    "key": "stairs.dwelling",
+    "code": "INT",
+    "use": "res",
+    "values": {
+      "riser_max": 197,
+      "tread_min": 254
+    },
+    "item": "استثناء داخل الوحدة السكنية: قائمة / نائمة",
+    "clause": "1011.5.2 استثناء",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "ST-INT-04",
+    "key": "stairs.width",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 1118,
+      "min_small": 914
+    },
+    "item": "عرض السلم",
+    "clause": "1011.2",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "ST-INT-05",
+    "key": "stairs.headroom",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 2032
+    },
+    "item": "الارتفاع الصافي فوق السلم",
+    "clause": "1011.3",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "ST-INT-06",
+    "key": "stairs.landing",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "cap": 1219
+    },
+    "item": "عمق البسطة",
+    "clause": "1011.6",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "ST-INT-07",
+    "key": "stairs.flight.rise",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "max": 3658
+    },
+    "item": "أقصى ارتفاع للقلبة الواحدة",
+    "clause": "1011.8",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلالم",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "GR-SA-01",
+    "key": "guard.height",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 1067
+    },
+    "item": "ارتفاع الحاجز (Guard)",
+    "clause": "1015.3",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الدرابزين والهاندريل",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "GR-SA-04",
+    "key": "guard.required.drop",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 762
+    },
+    "item": "الحاجز مطلوب لما فرق المنسوب أكبر من",
+    "clause": "1015.2",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الدرابزين والهاندريل",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "GR-SA-02",
+    "key": "guard.opening",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "max": 102
+    },
+    "item": "فتحات الحاجز (كرة لا تعدي)",
+    "clause": "1015.4",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الدرابزين والهاندريل",
+    "approved": true,
+    "source_status": "قيمة IBC المقابلة - لازم تتطابق مع نص SBC"
+  },
+  {
+    "id": "GR-SA-03",
+    "key": "handrail.height",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 864,
+      "max": 965
+    },
+    "item": "ارتفاع الهاندريل",
+    "clause": "1014.2",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الدرابزين والهاندريل",
+    "approved": true,
+    "source_status": "قيمة IBC المقابلة - لازم تتطابق مع نص SBC"
+  },
+  {
+    "id": "GR-EG-01",
+    "key": "guard.height.stair",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 900
+    },
+    "item": "ارتفاع درابزين السلم",
+    "clause": "المادة 100",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الدرابزين والهاندريل",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "GR-EG-02",
+    "key": "guard.height.balcony",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 900,
+      "floors": 5,
+      "step": 50,
+      "cap": 1200
+    },
+    "item": "ارتفاع درابزين البلكونات والتراسات",
+    "clause": "المادة 103",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الدرابزين والهاندريل",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "GR-EG-03",
+    "key": "guard.opening",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "max": 100
+    },
+    "item": "فتحات الدرابزين",
+    "clause": "المادة 103",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الدرابزين والهاندريل",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "GR-INT-01",
+    "key": "guard.height",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 1067,
+      "min_dwelling": 914
+    },
+    "item": "ارتفاع الحاجز",
+    "clause": "1015.3",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الدرابزين والهاندريل",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "GR-INT-02",
+    "key": "guard.opening",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "max": 102
+    },
+    "item": "فتحات الحاجز",
+    "clause": "1015.4",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الدرابزين والهاندريل",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "GR-INT-03",
+    "key": "guard.required.drop",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 762
+    },
+    "item": "الحاجز مطلوب لما فرق المنسوب أكبر من",
+    "clause": "1015.2",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الدرابزين والهاندريل",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "GR-INT-04",
+    "key": "handrail.height",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 864,
+      "max": 965
+    },
+    "item": "ارتفاع الهاندريل",
+    "clause": "1014.2",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الدرابزين والهاندريل",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "RM-SA-01",
+    "key": "room.bedroom",
+    "code": "SA",
+    "use": "res",
+    "values": {
+      "area": 6.5,
+      "width": 2100
+    },
+    "item": "غرفة نوم: المساحة / أقل عرض",
+    "clause": "304 - الحد الأدنى لمساحات الغرف (ص 75)",
+    "doc": "الكود السعودي للمباني السكنية SBC 1101 (2018) - الاشتراطات المعمارية - القيم من المستخدم (الرابط فهرس المحتويات، النص الكامل يحتاج حساب على sbc.gov.sa)",
+    "url": "https://sbc.gov.sa/ar/BC/Documents/tableofcontent2018/SBC%201101/SBC1101-AR-T2018.pdf",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "RM-SA-01B",
+    "key": "room.living",
+    "code": "SA",
+    "use": "res",
+    "values": {
+      "area": 11.2,
+      "width": 2800
+    },
+    "item": "معيشة / صالة / مجلس / طعام: المساحة / أقل عرض",
+    "clause": "304 - الحد الأدنى لمساحات الغرف (ص 75)",
+    "doc": "الكود السعودي للمباني السكنية SBC 1101 (2018) - الاشتراطات المعمارية - القيم من المستخدم (الرابط فهرس المحتويات، النص الكامل يحتاج حساب على sbc.gov.sa)",
+    "url": "https://sbc.gov.sa/ar/BC/Documents/tableofcontent2018/SBC%201101/SBC1101-AR-T2018.pdf",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "RM-SA-01C",
+    "key": "room.kitchen",
+    "code": "SA",
+    "use": "res",
+    "values": {
+      "area": 5,
+      "width": 1800
+    },
+    "item": "مطبخ: المساحة / أقل عرض",
+    "clause": "304 - الحد الأدنى لمساحات الغرف (ص 75)",
+    "doc": "الكود السعودي للمباني السكنية SBC 1101 (2018) - الاشتراطات المعمارية - القيم من المستخدم (الرابط فهرس المحتويات، النص الكامل يحتاج حساب على sbc.gov.sa)",
+    "url": "https://sbc.gov.sa/ar/BC/Documents/tableofcontent2018/SBC%201101/SBC1101-AR-T2018.pdf",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "RM-SA-01D",
+    "key": "room.bath",
+    "code": "SA",
+    "use": "res",
+    "values": {
+      "area": 2.8,
+      "width": 1400
+    },
+    "item": "حمام: المساحة / أقل عرض",
+    "clause": "304 - الحد الأدنى لمساحات الغرف (ص 75)",
+    "doc": "الكود السعودي للمباني السكنية SBC 1101 (2018) - الاشتراطات المعمارية - القيم من المستخدم (الرابط فهرس المحتويات، النص الكامل يحتاج حساب على sbc.gov.sa)",
+    "url": "https://sbc.gov.sa/ar/BC/Documents/tableofcontent2018/SBC%201101/SBC1101-AR-T2018.pdf",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "RM-SA-01E",
+    "key": "room.wc",
+    "code": "SA",
+    "use": "res",
+    "values": {
+      "area": 2,
+      "width": 1200
+    },
+    "item": "دورة مياه: المساحة / أقل عرض",
+    "clause": "304 - الحد الأدنى لمساحات الغرف (ص 75)",
+    "doc": "الكود السعودي للمباني السكنية SBC 1101 (2018) - الاشتراطات المعمارية - القيم من المستخدم (الرابط فهرس المحتويات، النص الكامل يحتاج حساب على sbc.gov.sa)",
+    "url": "https://sbc.gov.sa/ar/BC/Documents/tableofcontent2018/SBC%201101/SBC1101-AR-T2018.pdf",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "RM-SA-02",
+    "key": "room.height",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 2286
+    },
+    "item": "الارتفاع الصافي للأدوار",
+    "clause": "1208.2",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "RM-EG-01",
+    "key": "room.height",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 2700
+    },
+    "item": "الارتفاع الصافي للدور",
+    "clause": "المادة 93",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "RM-EG-02",
+    "key": "room.height.service",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 2300
+    },
+    "item": "الارتفاع الصافي للمداخل والممرات والحمامات والغسيل وغرف الحراس",
+    "clause": "المادة 93",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "RM-EG-03",
+    "key": "room.habitable",
+    "code": "EG",
+    "use": "res",
+    "values": {
+      "area": 7.5
+    },
+    "item": "غرفة سكنية (نوم / معيشة): المساحة",
+    "clause": "المادة 94",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "RM-EG-04",
+    "key": "room.habitable",
+    "code": "EG",
+    "use": "res",
+    "values": {
+      "width": 2500
+    },
+    "item": "غرفة سكنية: أقل ضلع",
+    "clause": "المادة 94",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "RM-EG-05",
+    "key": "room.kitchen",
+    "code": "EG",
+    "use": "res",
+    "values": {
+      "area": 3,
+      "width": 1500
+    },
+    "item": "مطبخ: المساحة / أقل ضلع",
+    "clause": "المادة 94",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "RM-EG-06",
+    "key": "room.bath",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "area": 1.5,
+      "width": 1200
+    },
+    "item": "حمام: المساحة / أقل ضلع",
+    "clause": "المادة 94",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "RM-EG-07",
+    "key": "room.wc",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "area": 0.8,
+      "width": 800
+    },
+    "item": "دورة مياه: المساحة / أقل ضلع",
+    "clause": "المادة 94",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "RM-EG-08",
+    "key": "room.guard",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "area": 5,
+      "width": 2000
+    },
+    "item": "غرفة حارس: المساحة / أقل ضلع",
+    "clause": "المادة 94",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "RM-INT-01",
+    "key": "room.height",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 2286
+    },
+    "item": "الارتفاع الصافي للغرف المشغولة",
+    "clause": "1208.2",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "RM-INT-02",
+    "key": "room.habitable",
+    "code": "INT",
+    "use": "res",
+    "values": {
+      "width": 2134
+    },
+    "item": "أقل بُعد للغرفة السكنية المشغولة",
+    "clause": "1208.1",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "RM-INT-03",
+    "key": "room.largest",
+    "code": "INT",
+    "use": "res",
+    "values": {
+      "area": 11.1
+    },
+    "item": "غرفة واحدة على الأقل في الوحدة السكنية",
+    "clause": "1208.3",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "RM-INT-04",
+    "key": "room.habitable",
+    "code": "INT",
+    "use": "res",
+    "values": {
+      "area": 6.5
+    },
+    "item": "باقي الغرف المشغولة (غير المطبخ)",
+    "clause": "1208.3",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الغرف",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "LV-SA-01",
+    "key": "light.glazing",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "pct": 8
+    },
+    "item": "مساحة الزجاج للإضاءة الطبيعية",
+    "clause": "1204.2",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإضاءة والتهوية",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "LV-SA-02",
+    "key": "vent.open",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "pct": 4
+    },
+    "item": "المساحة القابلة للفتح للتهوية الطبيعية",
+    "clause": "1202.5.1",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإضاءة والتهوية",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "LV-EG-01",
+    "key": "light.glazing",
+    "code": "EG",
+    "use": "res",
+    "values": {
+      "pct": 8
+    },
+    "item": "فتحات غرف النوم والمعيشة",
+    "clause": "المادة 96",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الإضاءة والتهوية",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "LV-EG-02",
+    "key": "light.glazing.service",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "pct": 10
+    },
+    "item": "فتحات الخدمات (حمام، مطبخ، دورة مياه، سلم)",
+    "clause": "المادة 96",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الإضاءة والتهوية",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "LV-EG-03",
+    "key": "window.minarea",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "habitable": 0.5,
+      "service": 0.25
+    },
+    "item": "أقل مساحة للفتحة الواحدة: غرف ومكاتب وسلالم / خدمات",
+    "clause": "المادة 96",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الإضاءة والتهوية",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "LV-EG-04",
+    "key": "window.sill",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 900
+    },
+    "item": "جلسة الشباك (لو مفيش بلكونة أو درابزين 0.9)",
+    "clause": "المادة 96",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الإضاءة والتهوية",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "LV-INT-01",
+    "key": "light.glazing",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "pct": 8
+    },
+    "item": "الإضاءة الطبيعية: مساحة الزجاج",
+    "clause": "1204.2",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الإضاءة والتهوية",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "LV-INT-02",
+    "key": "vent.open",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "pct": 4
+    },
+    "item": "التهوية الطبيعية: المساحة القابلة للفتح",
+    "clause": "1202.5.1",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الإضاءة والتهوية",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "CO-SA-01",
+    "key": "corridor.width",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 1118
+    },
+    "item": "عرض الطرقة (عام)",
+    "clause": "1020.3",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الطرقات واللوبي",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "CO-SA-02",
+    "key": "corridor.width",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "small": 914
+    },
+    "item": "عرض الطرقة لإشغال أقل من 50",
+    "clause": "1020.3",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الطرقات واللوبي",
+    "approved": true,
+    "source_status": "قيمة IBC المقابلة - لازم تتطابق مع نص SBC"
+  },
+  {
+    "id": "CO-EG-01",
+    "key": "corridor.width",
+    "code": "EG",
+    "use": "res",
+    "values": {
+      "min": 1200
+    },
+    "item": "عرض الطرقة / اللوبي (الطرقات الداخلية في السكني)",
+    "clause": "",
+    "doc": "الكود المصري - قيم بعتها المستخدم",
+    "url": "",
+    "sheet": "الطرقات واللوبي",
+    "approved": true,
+    "source_status": "من المستخدم - حد شائع، مع مراعاة اشتراطات الهروب"
+  },
+  {
+    "id": "CO-EG-02",
+    "key": "elevator.required",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "res": 17,
+      "nonres": 10
+    },
+    "item": "المصعد مطلوب لو منسوب آخر دور أعلى من",
+    "clause": "المادة 147",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الطرقات واللوبي",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "CO-INT-01",
+    "key": "corridor.width",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 1118
+    },
+    "item": "عرض الطرقة (عام)",
+    "clause": "1020.3",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الطرقات واللوبي",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "CO-INT-02",
+    "key": "corridor.width",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "small": 914
+    },
+    "item": "عرض الطرقة: إشغال أقل من 50 / داخل الوحدة السكنية",
+    "clause": "1020.3",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الطرقات واللوبي",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "DR-SA-01",
+    "key": "door.width",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 813
+    },
+    "item": "العرض الصافي للباب",
+    "clause": "1010.1.1",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الأبواب",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "DR-SA-02",
+    "key": "door.height",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 2032
+    },
+    "item": "ارتفاع الباب",
+    "clause": "1010.1.1",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الأبواب",
+    "approved": true,
+    "source_status": "قيمة IBC المقابلة - لازم تتطابق مع نص SBC"
+  },
+  {
+    "id": "DR-EG-01",
+    "key": "door.width",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 800
+    },
+    "item": "أبواب الغرف والمكاتب",
+    "clause": "المادة 97",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الأبواب",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "DR-EG-02",
+    "key": "door.width.service",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 700
+    },
+    "item": "أبواب المطابخ والحمامات ودورات المياه",
+    "clause": "المادة 97",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الأبواب",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "DR-EG-03",
+    "key": "door.width.shop",
+    "code": "EG",
+    "use": "nonres",
+    "values": {
+      "min": 1000
+    },
+    "item": "أبواب المحلات",
+    "clause": "المادة 97",
+    "doc": "اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009)",
+    "url": "https://lawyeregypt.net/?p=3758",
+    "sheet": "الأبواب",
+    "approved": true,
+    "source_status": "ملخص للنص - يحتاج تحقق"
+  },
+  {
+    "id": "DR-INT-01",
+    "key": "door.width",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 813
+    },
+    "item": "العرض الصافي للباب",
+    "clause": "1010.1.1",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الأبواب",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "DR-INT-02",
+    "key": "door.height",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 2032
+    },
+    "item": "ارتفاع الباب",
+    "clause": "1010.1.1",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الأبواب",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "AC-SA-01",
+    "key": "access.stall.parallel",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "w": 3900,
+      "l": 5400
+    },
+    "item": "موقف ذوي الإعاقة الموازي",
+    "clause": "",
+    "doc": "كود الوصول الشامل لمدينة الرياض - الهيئة الملكية لمدينة الرياض - القيم من المستخدم",
+    "url": "https://www.rcrc.gov.sa/publications/accessibility-code-for-riyadh-city-2/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "من المستخدم - نفس رقم صفحة المعايير التصميمية"
+  },
+  {
+    "id": "AC-SA-02",
+    "key": "access.stall.perp",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "w": 2400,
+      "l": 6100
+    },
+    "item": "موقف ذوي الإعاقة العمودي",
+    "clause": "",
+    "doc": "كود الوصول الشامل لمدينة الرياض - الهيئة الملكية لمدينة الرياض - القيم من المستخدم",
+    "url": "https://www.rcrc.gov.sa/publications/accessibility-code-for-riyadh-city-2/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "من المستخدم - معتمد من المستخدم (كود الرياض) بدل 2900 × 6400 في صفحة الوزارة"
+  },
+  {
+    "id": "AC-SA-03",
+    "key": "access.stall.angled",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "w": 2900,
+      "l": 6350
+    },
+    "item": "موقف ذوي الإعاقة المائل",
+    "clause": "",
+    "doc": "كود الوصول الشامل لمدينة الرياض - الهيئة الملكية لمدينة الرياض - القيم من المستخدم",
+    "url": "https://www.rcrc.gov.sa/publications/accessibility-code-for-riyadh-city-2/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "من المستخدم - معتمد من المستخدم (كود الرياض) بدل 2900 × 6400 في صفحة الوزارة"
+  },
+  {
+    "id": "AC-SA-03B",
+    "key": "access.aisle",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 1200
+    },
+    "item": "ممر الوصول جنب موقف ذوي الإعاقة",
+    "clause": "",
+    "doc": "كود الوصول الشامل لمدينة الرياض - الهيئة الملكية لمدينة الرياض - القيم من المستخدم",
+    "url": "https://www.rcrc.gov.sa/publications/accessibility-code-for-riyadh-city-2/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "من المستخدم - معتمد من المستخدم (كود الرياض) بدل 1500 - 2100 في صفحة الوزارة"
+  },
+  {
+    "id": "AC-SA-04",
+    "key": "access.count",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "pct": 5,
+      "min": 2
+    },
+    "item": "عدد مواقف ذوي الإعاقة",
+    "clause": "مواقف ذوي الإعاقة - بند 4",
+    "doc": "وزارة البلديات والإسكان - دليل المعايير التخطيطية والتصميمية لمواقف السيارات: المعايير التصميمية العامة",
+    "url": "https://istitlaa.scbc.gov.sa/ar/Municipality/momra/planning/Pages/Article_007.aspx",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص رسمي مقروء"
+  },
+  {
+    "id": "AC-EG-01",
+    "key": "access.door.width",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 850
+    },
+    "item": "العرض الصافي للأبواب",
+    "clause": "",
+    "doc": "اللائحة التنفيذية لقانون 10 لسنة 2018 / الكود المصري لذوي الإعاقة - مصدر صحفي",
+    "url": "https://nosaed.com/%D8%A7%D9%84%D9%83%D9%88%D8%AF-%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A-%D9%84%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D8%B0%D9%88%D9%8A-%D8%A7%D9%84%D8%A5%D8%B9%D8%A7%D9%82%D8%A9/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "مصدر صحفي - يحتاج تحقق"
+  },
+  {
+    "id": "AC-EG-03",
+    "key": "access.stall.perp",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "w": 3600,
+      "l": 5500
+    },
+    "item": "مقاس موقف ذوي الإعاقة: العرض × الطول",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "من المستخدم - كان 3600 × 5000 في القيم الأولى"
+  },
+  {
+    "id": "AC-EG-04",
+    "key": "access.aisle",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 1200
+    },
+    "item": "ممر الوصول جنب موقف ذوي الإعاقة",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "AC-EG-05",
+    "key": "access.count",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "pct": 5,
+      "min": 2
+    },
+    "item": "عدد مواقف ذوي الإعاقة: نسبة من الإجمالي / أقل عدد",
+    "clause": "",
+    "doc": "الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "من المستخدم"
+  },
+  {
+    "id": "AC-EG-06",
+    "key": "access.ramp.slope",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "max": 8.333
+    },
+    "item": "أقصى ميل لمنحدر المشاة لذوي الإعاقة",
+    "clause": "3-3-2 نسبة الانحدار - جدول (3-1)",
+    "doc": "الكود المصري لتصميم الفراغات الخارجية والمباني لاستخدام المعاقين - كود 601 (2003) - نسخة منشورة على موقع جمعية iHelp",
+    "url": "https://ihelpnetwork.com/%D8%A7%D9%84%D9%83%D9%88%D8%AF-%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%BA%D8%A7%D8%AA/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص مقروء - اتراجع على نسخة الكود (2026-12-04)"
+  },
+  {
+    "id": "AC-EG-07",
+    "key": "access.ramp.width",
+    "code": "EG",
+    "use": "res",
+    "values": {
+      "min": 1000
+    },
+    "item": "أقل عرض لمنحدر ذوي الإعاقة (سكني)",
+    "clause": "3-3-1 عرض المنحدر",
+    "doc": "الكود المصري لتصميم الفراغات الخارجية والمباني لاستخدام المعاقين - كود 601 (2003) - نسخة منشورة على موقع جمعية iHelp",
+    "url": "https://ihelpnetwork.com/%D8%A7%D9%84%D9%83%D9%88%D8%AF-%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%BA%D8%A7%D8%AA/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص مقروء - اتراجع على نسخة الكود (2026-12-04)"
+  },
+  {
+    "id": "AC-EG-08",
+    "key": "access.ramp.width",
+    "code": "EG",
+    "use": "nonres",
+    "values": {
+      "min": 1500
+    },
+    "item": "أقل عرض لمنحدر ذوي الإعاقة (مباني عامة)",
+    "clause": "3-3-1 عرض المنحدر",
+    "doc": "الكود المصري لتصميم الفراغات الخارجية والمباني لاستخدام المعاقين - كود 601 (2003) - نسخة منشورة على موقع جمعية iHelp",
+    "url": "https://ihelpnetwork.com/%D8%A7%D9%84%D9%83%D9%88%D8%AF-%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%BA%D8%A7%D8%AA/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص مقروء - اتراجع على نسخة الكود (2026-12-04)"
+  },
+  {
+    "id": "AC-INT-01",
+    "key": "access.turn",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 1524
+    },
+    "item": "دائرة الدوران للكرسي المتحرك",
+    "clause": "304.3.1",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص رسمي مقروء"
+  },
+  {
+    "id": "AC-INT-03",
+    "key": "access.route.width",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 914
+    },
+    "item": "عرض مسار الحركة",
+    "clause": "403.5.1",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص رسمي مقروء"
+  },
+  {
+    "id": "AC-INT-04",
+    "key": "access.door.width",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 813
+    },
+    "item": "العرض الصافي للباب",
+    "clause": "404.2.3",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص رسمي مقروء"
+  },
+  {
+    "id": "AC-INT-07",
+    "key": "access.ramp.slope",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "max": 8.333
+    },
+    "item": "ميل المنحدر",
+    "clause": "405.2",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص رسمي مقروء"
+  },
+  {
+    "id": "AC-INT-08",
+    "key": "access.ramp.rise",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "max": 762
+    },
+    "item": "أقصى ارتفاع للقلبة الواحدة من المنحدر",
+    "clause": "405.6",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص رسمي مقروء"
+  },
+  {
+    "id": "AC-INT-09",
+    "key": "access.ramp.width",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 914
+    },
+    "item": "عرض المنحدر الصافي",
+    "clause": "405.5",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص رسمي مقروء"
+  },
+  {
+    "id": "AC-INT-10",
+    "key": "access.ramp.landing",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 1524
+    },
+    "item": "طول بسطة المنحدر",
+    "clause": "405.7.3",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص رسمي مقروء"
+  },
+  {
+    "id": "AC-INT-11",
+    "key": "access.stall.perp",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "w": 2438,
+      "w_van": 3353
+    },
+    "item": "موقف ذوي الإعاقة: سيارة / فان",
+    "clause": "502.2",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص رسمي مقروء"
+  },
+  {
+    "id": "AC-INT-12",
+    "key": "access.aisle",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 1524
+    },
+    "item": "ممر الانتقال جنب الموقف",
+    "clause": "502.3.1",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص رسمي مقروء"
+  },
+  {
+    "id": "AC-INT-14",
+    "key": "access.count",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "ada_table": 1
+    },
+    "item": "عدد مواقف ذوي الإعاقة (1-25:1 / 26-50:2 / 51-75:3 / 76-100:4 / 101-150:5 / 151-200:6 / 201-300:7 / 301-400:8 / 401-500:9 / 501-1000: 2% / فوق 1000: 20 + 1 لكل 100)",
+    "clause": "208.2",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "ذوي الهمم",
+    "approved": true,
+    "source_status": "نص رسمي مقروء"
+  },
+  {
+    "id": "LS-SA-01",
+    "key": "egress.travel",
+    "code": "SA",
+    "use": "res",
+    "values": {
+      "plain": 61,
+      "sprinklered": 76
+    },
+    "item": "أقصى مسافة هروب لباب السلم - سكني: بدون رشاشات / مع رشاشات",
+    "clause": "1017.2",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "LS-SA-02",
+    "key": "egress.travel",
+    "code": "SA",
+    "use": "nonres",
+    "values": {
+      "plain": 61,
+      "sprinklered": 91
+    },
+    "item": "أقصى مسافة هروب - إداري: بدون / مع رشاشات",
+    "clause": "1017.2",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)؛ التجاري 61 / 76"
+  },
+  {
+    "id": "LS-SA-03",
+    "key": "fire.stair.high",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "wall": 120,
+      "door": 90
+    },
+    "item": "مقاومة حريق بيت السلم - 4 أدوار أو أكتر: الحيطة / الباب",
+    "clause": "1023.2 / 716.1",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "LS-SA-04",
+    "key": "fire.stair.low",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "wall": 60,
+      "door": 60
+    },
+    "item": "مقاومة حريق بيت السلم - أقل من 4 أدوار: الحيطة / الباب",
+    "clause": "1023.2 / 716.1",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "LS-SA-05",
+    "key": "fire.shaft.high",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "wall": 120,
+      "door": 90
+    },
+    "item": "مقاومة حريق الشافت - 4 أدوار أو أكتر: الحيطة / الباب",
+    "clause": "713.4 / 716.1",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "LS-SA-06",
+    "key": "fire.shaft.low",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "wall": 60,
+      "door": 60
+    },
+    "item": "مقاومة حريق الشافت - أقل من 4 أدوار: الحيطة / الباب",
+    "clause": "713.4 / 716.1",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المستخدم - أكّده المستخدم (نفس قيمة IBC)"
+  },
+  {
+    "id": "LS-EG-01",
+    "key": "egress.travel",
+    "code": "EG",
+    "use": "res",
+    "values": {
+      "plain": 30,
+      "sprinklered": 45
+    },
+    "item": "أقصى مسافة هروب لباب السلم - سكني وإداري: بدون رشاشات / مع رشاشات",
+    "clause": "",
+    "doc": "الكود المصري - قيم بعتها المستخدم",
+    "url": "",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المستخدم - الجدول المصري مكتوب بترتيب مع رشاشات / بدون"
+  },
+  {
+    "id": "LS-EG-02",
+    "key": "egress.travel",
+    "code": "EG",
+    "use": "nonres",
+    "values": {
+      "plain": 30,
+      "sprinklered": 60
+    },
+    "item": "أقصى مسافة هروب - تجاري: بدون / مع رشاشات",
+    "clause": "",
+    "doc": "الكود المصري - قيم بعتها المستخدم",
+    "url": "",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المستخدم - الإداري 30 / 45"
+  },
+  {
+    "id": "LS-EG-03",
+    "key": "fire.stair.high",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "wall": 120,
+      "door": 90
+    },
+    "item": "مقاومة حريق بيت السلم: الحيطة / الباب",
+    "clause": "",
+    "doc": "الكود المصري - قيم بعتها المستخدم",
+    "url": "",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المستخدم - القيمة العملية الشائعة"
+  },
+  {
+    "id": "LS-EG-04",
+    "key": "fire.shaft.high",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "wall": 120,
+      "door": 90
+    },
+    "item": "مقاومة حريق الشافت: الحيطة / الباب",
+    "clause": "",
+    "doc": "الكود المصري - قيم بعتها المستخدم",
+    "url": "",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المستخدم - القيمة العملية الشائعة"
+  },
+  {
+    "id": "LS-INT-01",
+    "key": "egress.travel",
+    "code": "INT",
+    "use": "res",
+    "values": {
+      "plain": 61,
+      "sprinklered": 76
+    },
+    "item": "أقصى مسافة هروب - سكني R: بدون / مع رشاشات",
+    "clause": "1017.2",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "LS-INT-02",
+    "key": "egress.travel",
+    "code": "INT",
+    "use": "nonres",
+    "values": {
+      "plain": 61,
+      "sprinklered": 91
+    },
+    "item": "أقصى مسافة هروب - إداري B: بدون / مع رشاشات",
+    "clause": "1017.2",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق؛ التجاري M 61 / 76"
+  },
+  {
+    "id": "LS-INT-03",
+    "key": "fire.stair.high",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "wall": 120,
+      "door": 90
+    },
+    "item": "مقاومة حريق بيت السلم - 4 أدوار أو أكتر: الحيطة / الباب",
+    "clause": "1023.2 / 716.1",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "LS-INT-04",
+    "key": "fire.stair.low",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "wall": 60,
+      "door": 60
+    },
+    "item": "مقاومة حريق بيت السلم - أقل من 4 أدوار: الحيطة / الباب",
+    "clause": "1023.2 / 716.1",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "LS-INT-05",
+    "key": "fire.shaft.high",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "wall": 120,
+      "door": 90
+    },
+    "item": "مقاومة حريق الشافت - 4 أدوار أو أكتر: الحيطة / الباب",
+    "clause": "713.4 / 716.1",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "LS-INT-06",
+    "key": "fire.shaft.low",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "wall": 60,
+      "door": 60
+    },
+    "item": "مقاومة حريق الشافت - أقل من 4 أدوار: الحيطة / الباب",
+    "clause": "713.4 / 716.1",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "السلامة",
+    "approved": true,
+    "source_status": "من المعرفة - موقع ICC منع القراءة الآلية - يحتاج تحقق"
+  },
+  {
+    "id": "SR-SA-01",
+    "key": "str.column.special",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 300
+    },
+    "item": "أقل بُعد للعمود في إطار مقاوم للعزوم خاص (مقاوم للزلازل)",
+    "clause": "18.7.2.1(a)",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح"
+  },
+  {
+    "id": "SR-SA-02",
+    "key": "str.column.special",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "ratio": 0.4
+    },
+    "item": "نسبة البُعد الصغير للبُعد العمودي عليه في العمود (إطار خاص)",
+    "clause": "18.7.2.1(b)",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "SR-SA-03",
+    "key": "str.wall.bearing",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 100,
+      "ratio": 25
+    },
+    "item": "سُمك الحائط الخرساني الحامل (طريقة التصميم المبسطة)",
+    "clause": "جدول 11.3.1.1 حاشية 1، 11.5.3",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: لو الحائط متصمم بالتحليل ممكن يبقى أرفع"
+  },
+  {
+    "id": "SR-SA-04",
+    "key": "str.wall.basement",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 190
+    },
+    "item": "سُمك حائط البدروم الخارجي وحائط الأساس (طريقة التصميم المبسطة)",
+    "clause": "جدول 11.3.1.1 حاشية 1",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: التصميم بالتحليل ممكن يسمح بأقل"
+  },
+  {
+    "id": "SR-SA-05",
+    "key": "str.slab.oneway",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "simple": 20,
+      "one": 24,
+      "both": 28,
+      "cant": 10
+    },
+    "item": "سُمك البلاطة المصمتة اتجاه واحد من غير حساب ترخيم: بسيطة / طرف مستمر / طرفين مستمرين / كابولي",
+    "clause": "جدول 7.3.1.1، 7.3.2",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح (حديد 420، خرسانة عادية الوزن)"
+  },
+  {
+    "id": "SR-SA-06",
+    "key": "str.beam.depth",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "simple": 16,
+      "one": 18.5,
+      "both": 21,
+      "cant": 8
+    },
+    "item": "عمق الكمرة الكلي من غير حساب ترخيم: بسيطة / طرف مستمر / طرفين مستمرين / كابولي",
+    "clause": "جدول 9.3.1.1، 9.3.2",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح (حديد 420)"
+  },
+  {
+    "id": "SR-SA-07",
+    "key": "str.slab.flat",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "ext": 30,
+      "int": 33,
+      "min": 125
+    },
+    "item": "سُمك البلاطة المسطحة من غير Drop: طرفية من غير كمرة حافة / داخلية أو بكمرة حافة / أقل سُمك",
+    "clause": "8.3.1.1 وجدوله",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: Ln الاتجاه الطويل بين وشوش الركايز، نسبة البحرين حتى 2، كمرة الحافة αf ≥ 0.8"
+  },
+  {
+    "id": "SR-SA-08",
+    "key": "str.slab.flatdrop",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "ext": 33,
+      "int": 36,
+      "min": 100
+    },
+    "item": "سُمك البلاطة المسطحة مع Drop panel: طرفية من غير كمرة حافة / داخلية أو بكمرة حافة / أقل سُمك",
+    "clause": "8.2.4، 8.3.1.1 وجدوله",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: أبعاد الـ Drop مستوفية 8.2.4"
+  },
+  {
+    "id": "SR-SA-09",
+    "key": "str.opening.column",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "h": 10,
+      "strip": 1
+    },
+    "item": "فتحة في بلاطة قريبة من العمود (بتقلل محيط مقاومة الاختراق)",
+    "clause": "22.6.4.3",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: نسخة 2018 بتقول 10h أو داخل شريحة العمود"
+  },
+  {
+    "id": "SR-SA-10",
+    "key": "str.cover",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "soil": 75,
+      "ext_large": 50,
+      "ext_small": 40,
+      "int_slab": 20,
+      "int_beam": 40
+    },
+    "item": "الغطاء الخرساني: صب على التربة / معرض للجو أو للتربة 18 مم فأكبر / معرض 16 مم فأقل / داخلي بلاطات وحوائط / داخلي كمرات وأعمدة",
+    "clause": "جدول 20.6.1.3.1",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: الأقطار السعودية 18-50؛ البلاطات بأسياخ 40 و50 مم = 40"
+  },
+  {
+    "id": "SR-SA-11",
+    "key": "str.bar.spacing",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 25
+    },
+    "item": "أقل مسافة صافية بين أسياخ الطبقة الواحدة (كمرات وبلاطات)",
+    "clause": "25.2.1، 25.2.2",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح؛ المسافة الرأسية بين الطبقات ليها بند مستقل"
+  },
+  {
+    "id": "SR-SA-12",
+    "key": "str.col.bar.spacing",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 40
+    },
+    "item": "أقل مسافة صافية بين أسياخ العمود الطولية",
+    "clause": "25.2.3",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح"
+  },
+  {
+    "id": "SR-SA-13",
+    "key": "str.slab.bar.spacing",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "h": 3,
+      "max": 450
+    },
+    "item": "أقصى تباعد (محور لمحور) لحديد البلاطة الرئيسي اتجاه واحد",
+    "clause": "7.7.2.2 - 7.7.2.3",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح؛ ممكن يحكم حد أصغر للتشقق"
+  },
+  {
+    "id": "SR-SA-14",
+    "key": "str.slab2.bar.spacing",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "crit": 2,
+      "other": 3,
+      "max": 450
+    },
+    "item": "أقصى تباعد لحديد البلاطة ذات الاتجاهين: عند القطاع الحرج / باقي القطاعات",
+    "clause": "8.7.2.2",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح"
+  },
+  {
+    "id": "SR-SA-15",
+    "key": "str.column.steel",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 1,
+      "max": 8,
+      "max_special": 6
+    },
+    "item": "نسبة حديد العمود الطولي: أدنى / أقصى عادي / أقصى إطار خاص",
+    "clause": "10.6.1.1، 18.7.4.1",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح"
+  },
+  {
+    "id": "SR-SA-16",
+    "key": "str.column.bars",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "rect": 4,
+      "round": 6
+    },
+    "item": "أقل عدد أسياخ طولية في العمود: بكانات مستطيلة أو دائرية / بحلزون أو أطواق إطار خاص",
+    "clause": "10.7.3.1، 18.7.4.2",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "SR-SA-17",
+    "key": "str.footing",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "d": 150
+    },
+    "item": "العمق الفعّال للقاعدة المسلحة (من وش الضغط لمركز الحديد السفلي)",
+    "clause": "13.3.1.2",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح الوصف: d مش السُمك الكلي"
+  },
+  {
+    "id": "SR-EG-01",
+    "key": "str.column.min",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "rect": 200,
+      "round": 200
+    },
+    "item": "أقل بُعد للعمود المستطيل / قطر العمود الدائري",
+    "clause": "6-4-7 هـ",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: الدائري 200 مش 250"
+  },
+  {
+    "id": "SR-EG-02",
+    "key": "str.column.special",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 300,
+      "ratio": 0.4
+    },
+    "item": "أقل بُعد للعمود في الإطارات ذات الممطولية الكافية / نسبته للبُعد الأكبر",
+    "clause": "6-8-2-3-2 أ",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: للإطارات الممطولة بس، مش لكل عمود في مبنى متصمم للزلازل"
+  },
+  {
+    "id": "SR-EG-03",
+    "key": "str.slab.min",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 80,
+      "dynamic": 120
+    },
+    "item": "أقل سُمك للبلاطة المصمتة المصبوبة في الموقع: أحمال استاتيكية / أحمال ديناميكية أو متحركة",
+    "clause": "6-2-1-2-1 فقرة 3",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "SR-EG-04",
+    "key": "str.slab.oneway",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "simple": 25,
+      "one": 28,
+      "both": 31,
+      "cant": 10
+    },
+    "item": "سُمك البلاطة المصمتة اتجاه واحد من غير حساب ترخيم (البحر الخالص): بسيطة / طرف مستمر / طرفين مستمرين / كابولي",
+    "clause": "جدول 4-10",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: 28 و31 مش 30 و36؛ للمباني العادية والحمل الحي حتى 5 كن/م2"
+  },
+  {
+    "id": "SR-EG-04B",
+    "key": "str.slab.oneway.eff",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "simple": 30,
+      "one": 35,
+      "both": 40
+    },
+    "item": "حد البلاطة المصمتة اتجاه واحد على البحر الفعّال: بسيطة / طرف مستمر / طرفين مستمرين",
+    "clause": "6-2-1-2-1",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - بند جديد من المراجعة"
+  },
+  {
+    "id": "SR-EG-05",
+    "key": "str.beam.depth",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "simple": 12,
+      "one": 14,
+      "both": 16,
+      "cant": 5
+    },
+    "item": "عمق الكمرة المستطيلة الجاسئة من غير حساب ترخيم (البحر الخالص): بسيطة / طرف مستمر / طرفين مستمرين / كابولي",
+    "clause": "جدول 4-10، شكل 4-32",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: 12 / 14 / 16 / 5؛ القطاع T ليه معامل تعديل"
+  },
+  {
+    "id": "SR-EG-05B",
+    "key": "str.beam.hidden",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "simple": 20,
+      "one": 23,
+      "both": 24,
+      "cant": 8
+    },
+    "item": "عمق الكمرة المدفونة من غير حساب ترخيم: بسيطة / طرف مستمر / طرفين مستمرين / كابولي",
+    "clause": "جدول 4-10",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - بند جديد من المراجعة"
+  },
+  {
+    "id": "SR-EG-06",
+    "key": "str.slab.flat",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "ext": 30,
+      "int": 33
+    },
+    "item": "سُمك البلاطة اللاكمرية من غير Drop (حديد 420): طرفية من غير كمرة طرفية / طرفية بكمرة مؤهلة أو داخلية",
+    "clause": "6-2-5-2 أ، جدول 6-3",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: مفيش حد ثابت 150 مم في الجدول؛ الكمرة الطرفية المؤهلة عمقها ≥ 3 × سُمك البلاطة"
+  },
+  {
+    "id": "SR-EG-07",
+    "key": "str.cover.eg",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "vdry": 20,
+      "dry": 25,
+      "wet": 35,
+      "moist": 35,
+      "cyclic": 40
+    },
+    "item": "الغطاء الخرساني حسب بيئة التعرض (كربنة): جاف جدًا / جاف أو مبلول دائمًا / مبلول نادر الجفاف / رطوبة معتدلة / بلل وجفاف دوري",
+    "clause": "2-3-4-2-7، جداول 2-21 إلى 2-23",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: بيعتمد على بيئة التعرض مش نوع العنصر؛ لازم كمان متطلبات الحريق"
+  },
+  {
+    "id": "SR-EG-08",
+    "key": "str.cover.cl",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "c1": 45,
+      "c2": 50,
+      "c3": 60
+    },
+    "item": "الغطاء الخرساني مع الكلوريدات حسب البيئة (ماء البحر جدول منفصل)",
+    "clause": "2-3-4-2-7، جداول 2-21 إلى 2-23",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح"
+  },
+  {
+    "id": "SR-EG-09",
+    "key": "str.column.steel",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 0.6,
+      "max": 4,
+      "max_edge": 5,
+      "max_corner": 6
+    },
+    "item": "نسبة حديد العمود الطولي: أدنى من القطاع الفعلي / أقصى داخلي / طرفي / ركني",
+    "clause": "6-4-7 أ، ب",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح جزئيًا: الأدنى 0.8% من المطلوب حسابيًا و0.6% من الفعلي؛ عند وصلات التراكب 8%"
+  },
+  {
+    "id": "SR-EG-10",
+    "key": "str.column.bars",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "dia": 12,
+      "rect": 4,
+      "round": 6,
+      "spacing": 250
+    },
+    "item": "أقل قطر سيخ طولي في العمود / أقل عدد: مستطيل / دائري / أقصى تباعد",
+    "clause": "6-4-7 ج - و",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: الضلع أكبر من 300 مم محتاج أسياخ في النص"
+  },
+  {
+    "id": "SR-EG-11",
+    "key": "str.slab.bars",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "max_spacing": 200,
+      "dia": 6,
+      "dia_bent": 8
+    },
+    "item": "حديد البلاطة المصمتة الرئيسي: أقصى تباعد / أقل قطر مستقيم / مكسّح",
+    "clause": "6-2-1-2-3 فقرتا 4 و8",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: الفحص على التباعد مباشرة"
+  },
+  {
+    "id": "SR-EG-12",
+    "key": "str.bar.spacing",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "agg": 1.5
+    },
+    "item": "أقل مسافة صافية بين أسياخ الكمرة: أفقي / رأسي",
+    "clause": "7-3-3-1، شكل 7-2",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: مفيش 25 مم ثابتة"
+  },
+  {
+    "id": "SR-EG-13",
+    "key": "str.wall.bearing",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 120,
+      "ratio": 25
+    },
+    "item": "سُمك الحائط الخرساني المسلح الحامل (الطريقة المبسطة)",
+    "clause": "6-5-1، 6-5-2-1-2 ج",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح"
+  },
+  {
+    "id": "SR-EG-14",
+    "key": "str.footing",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 300,
+      "cap": 400
+    },
+    "item": "السُمك الكلي للقاعدة المسلحة / لهامة الخوازيق",
+    "clause": "6-7-1 فقرة 5",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتكمل"
+  },
+  {
+    "id": "SR-EG-15",
+    "key": "str.opening.column",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "pct": 10
+    },
+    "item": "فتحات عند تقاطع شريحتي العمود في البلاطة اللاكمرية: مجموع أطوالها في كل اتجاه",
+    "clause": "6-2-5-10، شكلا 6-17 و6-18",
+    "doc": "الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتكمل: مع تحقق مقاومة العزوم والقص"
+  },
+  {
+    "id": "SR-INT-01",
+    "key": "str.column.special",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 300
+    },
+    "item": "أقل بُعد للعمود في إطار مقاوم للعزوم خاص",
+    "clause": "18.7.2.1(a)",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح"
+  },
+  {
+    "id": "SR-INT-02",
+    "key": "str.column.special",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "ratio": 0.4
+    },
+    "item": "نسبة البُعد الصغير للبُعد العمودي عليه (إطار خاص)",
+    "clause": "18.7.2.1(b)",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "SR-INT-03",
+    "key": "str.wall.bearing",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 100,
+      "ratio": 25,
+      "ratio_nb": 30
+    },
+    "item": "سُمك الحائط الخرساني الحامل (طريقة التصميم المبسطة)",
+    "clause": "جدول 11.3.1.1 حاشية 1، 11.5.3",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "SR-INT-04",
+    "key": "str.wall.basement",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 190
+    },
+    "item": "سُمك حائط البدروم الخارجي وحائط الأساس (طريقة التصميم المبسطة)",
+    "clause": "جدول 11.3.1.1 حاشية 1",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "SR-INT-05",
+    "key": "str.slab.oneway",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "simple": 20,
+      "one": 24,
+      "both": 28,
+      "cant": 10
+    },
+    "item": "سُمك البلاطة المصمتة اتجاه واحد: بسيطة / طرف مستمر / طرفين مستمرين / كابولي",
+    "clause": "جدول 7.3.1.1، 7.3.2",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح (fy 420)"
+  },
+  {
+    "id": "SR-INT-06",
+    "key": "str.beam.depth",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "simple": 16,
+      "one": 18.5,
+      "both": 21,
+      "cant": 8
+    },
+    "item": "عمق الكمرة الكلي: بسيطة / طرف مستمر / طرفين مستمرين / كابولي",
+    "clause": "جدول 9.3.1.1، 9.3.2",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح (fy 420)"
+  },
+  {
+    "id": "SR-INT-07",
+    "key": "str.slab.flat",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "ext": 30,
+      "int": 33,
+      "min": 125
+    },
+    "item": "سُمك البلاطة المسطحة من غير Drop: طرفية من غير كمرة حافة / داخلية أو بكمرة حافة / أقل سُمك",
+    "clause": "8.3.1.1 وجدوله",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: Ln الاتجاه الطويل، نسبة البحرين حتى 2، كمرة الحافة αf ≥ 0.8"
+  },
+  {
+    "id": "SR-INT-08",
+    "key": "str.slab.flatdrop",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "ext": 33,
+      "int": 36,
+      "min": 100
+    },
+    "item": "سُمك البلاطة المسطحة مع Drop panel: طرفية / داخلية أو بكمرة حافة / أقل سُمك",
+    "clause": "8.2.4، 8.3.1.1 وجدوله",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "SR-INT-09",
+    "key": "str.opening.column",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "h": 4
+    },
+    "item": "فتحة في بلاطة قريبة من العمود (بتقلل محيط مقاومة الاختراق)",
+    "clause": "8.5.4.2(d)، 22.6.4.3",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: القرب محتاج حساب"
+  },
+  {
+    "id": "SR-INT-10",
+    "key": "str.cover",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "soil": 75,
+      "ext_large": 50,
+      "ext_small": 40,
+      "int_slab": 20,
+      "int_beam": 40
+    },
+    "item": "الغطاء الخرساني: صب على التربة / معرض للجو أو للتربة 19 مم فأكبر / معرض 16 مم فأقل / داخلي بلاطات وحوائط / داخلي كمرات وأعمدة",
+    "clause": "جدول 20.5.1.3.1",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: البلاطات بأسياخ No.43 و57 = 40"
+  },
+  {
+    "id": "SR-INT-11",
+    "key": "str.bar.spacing",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 25
+    },
+    "item": "أقل مسافة صافية بين أسياخ الطبقة الواحدة",
+    "clause": "25.2.1، 25.2.2",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح"
+  },
+  {
+    "id": "SR-INT-12",
+    "key": "str.col.bar.spacing",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 40
+    },
+    "item": "أقل مسافة صافية بين أسياخ العمود",
+    "clause": "25.2.3",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح"
+  },
+  {
+    "id": "SR-INT-13",
+    "key": "str.slab.bar.spacing",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "h": 3,
+      "max": 450
+    },
+    "item": "أقصى تباعد (محور لمحور) لحديد البلاطة الرئيسي اتجاه واحد",
+    "clause": "7.7.2.2 - 7.7.2.3",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح"
+  },
+  {
+    "id": "SR-INT-14",
+    "key": "str.slab2.bar.spacing",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "crit": 2,
+      "other": 3,
+      "max": 450
+    },
+    "item": "أقصى تباعد لحديد البلاطة ذات الاتجاهين: عند القطاع الحرج / باقي القطاعات",
+    "clause": "8.7.2.2",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح"
+  },
+  {
+    "id": "SR-INT-15",
+    "key": "str.column.steel",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 1,
+      "max": 8,
+      "max_special": 6
+    },
+    "item": "نسبة حديد العمود الطولي: أدنى / أقصى عادي / أقصى إطار خاص",
+    "clause": "10.6.1.1، 18.7.4.1",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح"
+  },
+  {
+    "id": "SR-INT-16",
+    "key": "str.column.bars",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "rect": 4,
+      "round": 6
+    },
+    "item": "أقل عدد أسياخ طولية في العمود: بكانات / بحلزون أو أطواق إطار خاص",
+    "clause": "10.7.3.1، 18.7.4.2",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "SR-INT-17",
+    "key": "str.footing",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "d": 150
+    },
+    "item": "العمق الفعّال للقاعدة المسلحة (لمركز الحديد السفلي)",
+    "clause": "13.3.1.2",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح الوصف: d مش السُمك الكلي"
+  },
+  {
+    "id": "SR-INT-18",
+    "key": "str.column.slender",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "sway": 22,
+      "braced": 40,
+      "second": 100,
+      "r_rect": 0.3,
+      "r_round": 0.25
+    },
+    "item": "نحافة العمود kℓu/r (ارتفاع حر بين البلاطات والكمرات، k = 1)",
+    "clause": "6.2.5.1، 6.2.5.2، 6.2.6",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "من المهندس الإنشائي 2026-12-18: حدود الفصول 6 و7 و8 و9 و10 و11"
+  },
+  {
+    "id": "SR-INT-19",
+    "key": "str.slab.minsteel",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "low": 0.002,
+      "high": 0.0018,
+      "floor": 0.0014
+    },
+    "item": "أقل حديد للبلاطة في كل اتجاه (نسبة من Ag)",
+    "clause": "7.6.1.1، 8.6.1.1، 24.4.3.2",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "من المهندس الإنشائي 2026-12-18: حدود الفصول 6 و7 و8 و9 و10 و11"
+  },
+  {
+    "id": "SR-INT-20",
+    "key": "str.beam.minsteel",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "a": 0.25,
+      "b": 1.4,
+      "d_off": 60
+    },
+    "item": "أقل حديد سفلي للكمرة As,min",
+    "clause": "9.6.1.2",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "من المهندس الإنشائي 2026-12-18: حدود الفصول 6 و7 و8 و9 و10 و11"
+  },
+  {
+    "id": "SR-INT-21",
+    "key": "str.wall.minsteel",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "long_small": 0.0012,
+      "long_large": 0.0015,
+      "trans_small": 0.002,
+      "trans_large": 0.0025,
+      "dia": 16
+    },
+    "item": "أقل حديد للحائط الخرساني رأسي وأفقي",
+    "clause": "11.6.1 جدول 11.6.1",
+    "doc": "ACI 318M-19 Building Code Requirements for Structural Concrete (SI)",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "الإنشائي",
+    "approved": true,
+    "source_status": "من المهندس الإنشائي 2026-12-18: حدود الفصول 6 و7 و8 و9 و10 و11"
+  },
+  {
+    "id": "SR-SA-SL-01",
+    "key": "str.column.slender",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "sway": 22,
+      "braced": 40,
+      "second": 100,
+      "r_rect": 0.3,
+      "r_round": 0.25
+    },
+    "item": "نحافة العمود kℓu/r",
+    "clause": "6.2.5.1، 6.2.5.2، 6.2.6",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": false,
+    "source_status": "نفس بند ACI 318 اللي SBC 304 مبني عليه - لسه متراجعش على نص SBC"
+  },
+  {
+    "id": "SR-SA-SL-02",
+    "key": "str.slab.minsteel",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "low": 0.002,
+      "high": 0.0018,
+      "floor": 0.0014
+    },
+    "item": "أقل حديد للبلاطة في كل اتجاه",
+    "clause": "7.6.1.1، 8.6.1.1، 24.4.3.2",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": false,
+    "source_status": "نفس بند ACI 318 اللي SBC 304 مبني عليه - لسه متراجعش على نص SBC"
+  },
+  {
+    "id": "SR-SA-SL-03",
+    "key": "str.beam.minsteel",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "a": 0.25,
+      "b": 1.4,
+      "d_off": 60
+    },
+    "item": "أقل حديد سفلي للكمرة As,min",
+    "clause": "9.6.1.2",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": false,
+    "source_status": "نفس بند ACI 318 اللي SBC 304 مبني عليه - لسه متراجعش على نص SBC"
+  },
+  {
+    "id": "SR-SA-SL-04",
+    "key": "str.wall.minsteel",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "long_small": 0.0012,
+      "long_large": 0.0015,
+      "trans_small": 0.002,
+      "trans_large": 0.0025,
+      "dia": 16
+    },
+    "item": "أقل حديد للحائط رأسي وأفقي",
+    "clause": "11.6.1",
+    "doc": "كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الإنشائي",
+    "approved": false,
+    "source_status": "نفس بند ACI 318 اللي SBC 304 مبني عليه - لسه متراجعش على نص SBC"
+  },
+  {
+    "id": "SR-SA2024-SL-05",
+    "key": "str.column.slender",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "sway": 22,
+      "braced": 40,
+      "second": 100,
+      "r_rect": 0.3,
+      "r_round": 0.25
+    },
+    "item": "نحافة العمود kℓu/r",
+    "clause": "6.2.5.1، 6.2.5.2، 6.2.6",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "الإنشائي",
+    "approved": false,
+    "source_status": "نفس بند ACI 318 اللي SBC 304 مبني عليه - لسه متراجعش على نص SBC"
+  },
+  {
+    "id": "SR-SA2024-SL-06",
+    "key": "str.slab.minsteel",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "low": 0.002,
+      "high": 0.0018,
+      "floor": 0.0014
+    },
+    "item": "أقل حديد للبلاطة في كل اتجاه",
+    "clause": "7.6.1.1، 8.6.1.1، 24.4.3.2",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "الإنشائي",
+    "approved": false,
+    "source_status": "نفس بند ACI 318 اللي SBC 304 مبني عليه - لسه متراجعش على نص SBC"
+  },
+  {
+    "id": "SR-SA2024-SL-07",
+    "key": "str.beam.minsteel",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "a": 0.25,
+      "b": 1.4,
+      "d_off": 60
+    },
+    "item": "أقل حديد سفلي للكمرة As,min",
+    "clause": "9.6.1.2",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "الإنشائي",
+    "approved": false,
+    "source_status": "نفس بند ACI 318 اللي SBC 304 مبني عليه - لسه متراجعش على نص SBC"
+  },
+  {
+    "id": "SR-SA2024-SL-08",
+    "key": "str.wall.minsteel",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "long_small": 0.0012,
+      "long_large": 0.0015,
+      "trans_small": 0.002,
+      "trans_large": 0.0025,
+      "dia": 16
+    },
+    "item": "أقل حديد للحائط رأسي وأفقي",
+    "clause": "11.6.1",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "الإنشائي",
+    "approved": false,
+    "source_status": "نفس بند ACI 318 اللي SBC 304 مبني عليه - لسه متراجعش على نص SBC"
+  },
+  {
+    "id": "EL-SA-01",
+    "key": "el.smoke.spacing",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "s": 9100
+    },
+    "item": "كاشف الدخان النقطي على سقف أملس مستوي: التباعد الاسمي في طريقة الشبكة",
+    "clause": "NFPA 72-2013: 17.7.3.2.3.1(1)",
+    "doc": "كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: أو طريقة التغطية (البند التالي) وتعليمات المصنّع"
+  },
+  {
+    "id": "EL-SA-02",
+    "key": "el.smoke.point",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "max": 6370
+    },
+    "item": "كاشف الدخان (طريقة التغطية البديلة): أقصى بُعد لأي نقطة في السقف عن أقرب كاشف = 0.7 × التباعد",
+    "clause": "NFPA 72-2013: 17.7.3.2.3.1(2)",
+    "doc": "كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: 0.7 × 9100 = 6370"
+  },
+  {
+    "id": "EL-SA-03",
+    "key": "el.smoke.wall",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "max": 4550
+    },
+    "item": "كاشف الدخان (طريقة الشبكة): أقصى بُعد عمودي عن الحائط أو القاطع = نص التباعد",
+    "clause": "NFPA 72-2013: 17.7.3.2.1، 17.7.3.2.3.1(1)",
+    "doc": "كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: 4550؛ اتشال حد 100 مم كاشتراط عام"
+  },
+  {
+    "id": "EL-SA-04",
+    "key": "el.smoke.res",
+    "code": "SA",
+    "use": "res",
+    "values": {
+      "bedroom": 1
+    },
+    "item": "إنذار الدخان في السكني (R-2 / R-3 / R-4 / I-1): جوه كل غرفة نوم، وبره كل منطقة نوم، وفي كل دور من الوحدة",
+    "clause": "SBC 801-2018: 907.2.11.2",
+    "doc": "كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "EL-SA-05",
+    "key": "el.smoke.res.dist",
+    "code": "SA",
+    "use": "res",
+    "values": {
+      "bath": 900,
+      "cook_ion": 6000,
+      "cook_hush": 3000,
+      "cook_photo": 1800
+    },
+    "item": "إنذار الدخان: أقل بُعد أفقي عن باب حمام فيه دش أو بانيو / عن جهاز الطبخ (تأيني / تأيني بإسكات / كهروضوئي)",
+    "clause": "SBC 801-2018: 907.2.11.3 - 907.2.11.4",
+    "doc": "كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: الطبخ حسب نوع الإنذار"
+  },
+  {
+    "id": "EL-SA-06",
+    "key": "el.callpoint",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "door": 1500,
+      "travel": 60000
+    },
+    "item": "ضاغط الإنذار اليدوي: أقصى بُعد عن مدخل كل مخرج / أقصى مسافة مشي لأقرب ضاغط (مبنى مش متغطي كله برشاشات)",
+    "clause": "SBC 801-2018: 907.4.2.1",
+    "doc": "كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: 60 م"
+  },
+  {
+    "id": "EL-SA-07",
+    "key": "el.callpoint.height",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 1000,
+      "max": 1200
+    },
+    "item": "ضاغط الإنذار اليدوي: ارتفاع مقبض التشغيل من الأرضية النهائية",
+    "clause": "SBC 801-2018: 907.4.2.2",
+    "doc": "كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: 1000 - 1200"
+  },
+  {
+    "id": "EL-SA-08",
+    "key": "el.strobe.height",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 2030,
+      "max": 2440
+    },
+    "item": "الإنذار الضوئي على الحائط (Strobe): العدسة كلها في المدى ده من الأرض",
+    "clause": "NFPA 72-2013: 18.5.5.1 - 18.5.5.2",
+    "doc": "كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: فيه معالجة للسقف الواطي"
+  },
+  {
+    "id": "EL-SA-09",
+    "key": "el.exit.sign",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "max": 30000
+    },
+    "item": "علامة الخروج: أقصى بُعد لأي نقطة في الممر عن أقرب علامة ظاهرة (أو مدى رؤيتها لو أقل)",
+    "clause": "SBC 801-2018: 1013.1",
+    "doc": "كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: 30 م؛ مراجعة الاستثناءات"
+  },
+  {
+    "id": "EL-SA-10",
+    "key": "el.emergency",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "avg": 11,
+      "min": 1,
+      "minutes": 90
+    },
+    "item": "إضاءة الطوارئ على مسار الهروب: المتوسط / الأقل في البداية / المتوسط / الأقل في النهاية / المدة",
+    "clause": "SBC 801-2018: 1008.3.4 - 1008.3.5",
+    "doc": "كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتكمل: نسبة الأقصى للأقل ≤ 40:1"
+  },
+  {
+    "id": "EL-SA-11",
+    "key": "el.panel.clear",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "depth": 900,
+      "depth2": 1000,
+      "depth3": 1200,
+      "width": 750,
+      "height": 2000
+    },
+    "item": "الفراغ قدّام لوحة الكهرباء (220 - 600 فولت للأرض): العمق حالة 1 / 2 / 3 - العرض - الارتفاع",
+    "clause": "SBC 401-2018: الملحق F.51، جدول F.51-1",
+    "doc": "كود البناء السعودي SBC 401-2018 - المتطلبات الكهربائية (بنية IEC 60364 + ملاحق سعودية)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: العرض 750 أو عرض الجهاز، الارتفاع 2000 أو ارتفاع الجهاز"
+  },
+  {
+    "id": "EL-SA-12",
+    "key": "el.panel.above",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "any": 1
+    },
+    "item": "مواسير أو دكت في الحيز المخصص للوحة الكهرباء",
+    "clause": "SBC 401-2018: F.51، 52-8.3",
+    "doc": "كود البناء السعودي SBC 401-2018 - المتطلبات الكهربائية (بنية IEC 60364 + ملاحق سعودية)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح جزئيًا: رقم 1800 مش متحقق سعوديًا"
+  },
+  {
+    "id": "EL-SA-13",
+    "key": "el.panel.bath",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "zone": 1
+    },
+    "item": "لوحة توزيع في منطقتي الحمام 0 و1 (وفي منطقة 2 الأنواع المسموحة بس)",
+    "clause": "SBC 401-2018: 701:51-2.4، F.51",
+    "doc": "كود البناء السعودي SBC 401-2018 - المتطلبات الكهربائية (بنية IEC 60364 + ملاحق سعودية)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: الحظر على مناطق الحمام، مش على الدولاب"
+  },
+  {
+    "id": "EL-SA-14",
+    "key": "el.socket.bath",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "zone2": 600,
+      "shower": 1200
+    },
+    "item": "البرايز العادية في الحمام: خارج المنطقة 2 (600 مم بعد المنطقة 1) / للدش من غير حوض: خارج المنطقة 1 (1200 مم من مخرج المية)",
+    "clause": "SBC 401-2018: 701:3-03/04، 701:51-2.4، 701:41-5.1",
+    "doc": "كود البناء السعودي SBC 401-2018 - المتطلبات الكهربائية (بنية IEC 60364 + ملاحق سعودية)",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح؛ مقابس الحلاقة والأنواع الخاصة مستثناة"
+  },
+  {
+    "id": "EL-EG-01",
+    "key": "el.smoke.spacing",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "s": 9000,
+      "point": 7500
+    },
+    "item": "كاشف الدخان على سقف أفقي مستوي: أقصى تباعد / أقصى بُعد لأبعد نقطة",
+    "clause": "3-1-5-9 (أ، ب)",
+    "doc": "الكود المصري لحماية المنشآت من الحريق - الجزء الثالث: أنظمة الإنذار (1999)",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: مكان مش معرّض لتيارات هوا؛ للممرات أضيق من 5 م حكم خاص"
+  },
+  {
+    "id": "EL-EG-02",
+    "key": "el.smoke.wall",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 100
+    },
+    "item": "كاشف الدخان السقفي: أقل بُعد عن الحائط",
+    "clause": "3-1-5-4، 3-1-5-9",
+    "doc": "الكود المصري لحماية المنشآت من الحريق - الجزء الثالث: أنظمة الإنذار (1999)",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: 4500 مش حد عام؛ التغطية بأبعد نقطة"
+  },
+  {
+    "id": "EL-EG-03",
+    "key": "el.smoke.area",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "ach6": 84,
+      "ach10": 70,
+      "ach30": 23
+    },
+    "item": "كاشف الدخان: المساحة التقريبية للكاشف حسب تجدد الهوا 6 / 10 / 30 مرة في الساعة",
+    "clause": "3-1-5-5، جدول 3-ب",
+    "doc": "الكود المصري لحماية المنشآت من الحريق - الجزء الثالث: أنظمة الإنذار (1999)",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتكمل: الجدول كامل محتاج يتخزن"
+  },
+  {
+    "id": "EL-EG-04",
+    "key": "el.callpoint",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "travel": 30000
+    },
+    "item": "ضاغط الإنذار اليدوي: أقصى مسافة مشي لأقرب ضاغط",
+    "clause": "3-2-2-3، 3-2-2-4",
+    "doc": "الكود المصري لحماية المنشآت من الحريق - الجزء الثالث: أنظمة الإنذار (1999)",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتكمل"
+  },
+  {
+    "id": "EL-EG-05",
+    "key": "el.callpoint.height",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 1100,
+      "max": 1400
+    },
+    "item": "ضاغط الإنذار اليدوي: الارتفاع من الأرض",
+    "clause": "3-2-2-5",
+    "doc": "الكود المصري لحماية المنشآت من الحريق - الجزء الثالث: أنظمة الإنذار (1999)",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتكمل"
+  },
+  {
+    "id": "EL-EG-06",
+    "key": "el.exit.sign",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "door": 1
+    },
+    "item": "علامة خروج ظاهرة عند المخرج، وعلامات اتجاه بسهم على مسار الوصول",
+    "clause": "4-3-6-1 إلى 4-3-6-10",
+    "doc": "الكود المصري لحماية المنشآت من الحريق - الجزء الأول، الطبعة الرابعة (2007)",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتكمل: فيه استثناء لبعض المساكن"
+  },
+  {
+    "id": "EL-EG-07",
+    "key": "el.emergency",
+    "code": "EG",
+    "use": "all",
+    "values": {
+      "min": 10,
+      "high": 120,
+      "inst": 90,
+      "other": 60
+    },
+    "item": "إضاءة الطوارئ عند الأرض: أقل شدة / المدة: مباني مرتفعة / إشغالات مؤسسية / الباقي",
+    "clause": "4-3-8-1، 4-3-8-2",
+    "doc": "الكود المصري لحماية المنشآت من الحريق - الجزء الأول، الطبعة الرابعة (2007)",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتكمل"
+  },
+  {
+    "id": "EL-INT-01",
+    "key": "el.smoke.spacing",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "s": 9100
+    },
+    "item": "كاشف الدخان النقطي على سقف أملس مستوي: التباعد الاسمي في طريقة الشبكة",
+    "clause": "17.7.4.2.3.1(1) - (3)",
+    "doc": "NFPA 72 National Fire Alarm and Signaling Code 2022",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-72-standard-development/72",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط؛ الترقيم 2022"
+  },
+  {
+    "id": "EL-INT-02",
+    "key": "el.smoke.point",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "max": 6370
+    },
+    "item": "كاشف الدخان (طريقة التغطية البديلة): أقصى بُعد لأي نقطة = 0.7 × التباعد",
+    "clause": "17.7.4.2.3.1(2)",
+    "doc": "NFPA 72 National Fire Alarm and Signaling Code 2022",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-72-standard-development/72",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: 6370"
+  },
+  {
+    "id": "EL-INT-03",
+    "key": "el.smoke.wall",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "max": 4550
+    },
+    "item": "كاشف الدخان (طريقة الشبكة): أقصى بُعد عمودي عن الحائط أو القاطع = نص التباعد",
+    "clause": "17.7.4.2.1، 17.7.4.2.3.1(1)",
+    "doc": "NFPA 72 National Fire Alarm and Signaling Code 2022",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-72-standard-development/72",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: اتشال حد 100 مم"
+  },
+  {
+    "id": "EL-INT-04",
+    "key": "el.smoke.res",
+    "code": "INT",
+    "use": "res",
+    "values": {
+      "bedroom": 1
+    },
+    "item": "إنذار الدخان في السكني: جوه كل غرفة نوم، وبره كل منطقة نوم، وفي كل دور من الوحدة",
+    "clause": "907.2.11.2",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: جهاز واحد في الشقة مش كفاية"
+  },
+  {
+    "id": "EL-INT-05",
+    "key": "el.smoke.res.dist",
+    "code": "INT",
+    "use": "res",
+    "values": {
+      "bath": 910,
+      "cook": 3000
+    },
+    "item": "إنذار الدخان: أقل مسار أفقي عن باب حمام فيه دش أو بانيو / منطقة استبعاد جهاز الطبخ الثابت",
+    "clause": "29.11.3.4(4) - (6)",
+    "doc": "NFPA 72 National Fire Alarm and Signaling Code 2022",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-72-standard-development/72",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح: 910؛ من 3 لـ 6.1 م اشتراطات نوع الجهاز"
+  },
+  {
+    "id": "EL-INT-06",
+    "key": "el.callpoint",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "door": 1500,
+      "travel": 61000
+    },
+    "item": "ضاغط الإنذار اليدوي: أقصى بُعد عن باب كل مخرج / أقصى مسافة مشي أفقية لأقرب ضاغط",
+    "clause": "17.15.9.4 - 17.15.9.5",
+    "doc": "NFPA 72 National Fire Alarm and Signaling Code 2022",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-72-standard-development/72",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح؛ اتصحح رقم البند"
+  },
+  {
+    "id": "EL-INT-07",
+    "key": "el.callpoint.height",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 1070,
+      "max": 1220
+    },
+    "item": "ضاغط الإنذار اليدوي: ارتفاع جزء التشغيل",
+    "clause": "17.15.6",
+    "doc": "NFPA 72 National Fire Alarm and Signaling Code 2022",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-72-standard-development/72",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح؛ اتصحح رقم البند"
+  },
+  {
+    "id": "EL-INT-08",
+    "key": "el.strobe.height",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 2030,
+      "max": 2440
+    },
+    "item": "الإنذار الضوئي على الحائط: العدسة كلها في المدى ده",
+    "clause": "18.5.5.1 - 18.5.5.2",
+    "doc": "NFPA 72 National Fire Alarm and Signaling Code 2022",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-72-standard-development/72",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "EL-INT-09",
+    "key": "el.exit.sign",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "max": 30480
+    },
+    "item": "علامة الخروج في الممر المطلوب تعليمه: أقصى بُعد عن أقرب علامة ظاهرة (أو مدى رؤيتها لو أقل)",
+    "clause": "1013.1",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح النطاق: مش كل باب لازم علامة؛ راجع الاستثناءات"
+  },
+  {
+    "id": "EL-INT-10",
+    "key": "el.emergency",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "avg": 11,
+      "min": 1,
+      "minutes": 90
+    },
+    "item": "إضاءة الطوارئ: المتوسط / الأقل في البداية / المتوسط / الأقل بعد المدة / المدة",
+    "clause": "1008.3.4 - 1008.3.5",
+    "doc": "International Building Code 2021 (ICC)",
+    "url": "https://codes.iccsafe.org/content/IBC2021P2",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: نسبة ≤ 40:1"
+  },
+  {
+    "id": "EL-INT-11",
+    "key": "el.panel.clear",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "depth": 900,
+      "v600c1": 900,
+      "v600c2": 1000,
+      "v600c3": 1200,
+      "v1000c1": 900,
+      "v1000c2": 1200,
+      "v1000c3": 1500,
+      "width": 762,
+      "height": 2000
+    },
+    "item": "الفراغ أمام المعدات الكهربائية حسب الجهد للأرض وحالة حيز العمل",
+    "clause": "110.26(A)(1) - (3)",
+    "doc": "NFPA 70 National Electrical Code (NEC) 2023",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: العرض والارتفاع أو مقاس الجهاز لو أكبر؛ فتح الأبواب 90°"
+  },
+  {
+    "id": "EL-INT-12",
+    "key": "el.panel.above",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "height": 1800
+    },
+    "item": "الحيز المخصص فوق اللوحة (بعرض وعمقها لحد 1800 مم فوقها أو السقف الإنشائي): مفيهوش مواسير ولا دكت",
+    "clause": "110.26(E)(1)(a) - (d)",
+    "doc": "NFPA 70 National Electrical Code (NEC) 2023",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "EL-INT-13",
+    "key": "el.panel.bath",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "room": 1
+    },
+    "item": "أجهزة حماية زيادة التيار (لوحة) في حمام أو مكان استحمام أو غرفة تبديل فيها دش",
+    "clause": "240.24(D)، 240.24(E)",
+    "doc": "NFPA 70 National Electrical Code (NEC) 2023",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح النطاق: كل الإشغالات؛ الدولاب مثال لمواد قابلة للاشتعال"
+  },
+  {
+    "id": "EL-INT-14",
+    "key": "el.socket.wall",
+    "code": "INT",
+    "use": "res",
+    "values": {
+      "max": 1800
+    },
+    "item": "البرايز في غرف المسكن: أقصى بُعد لأي نقطة على خط الأرضية عن أقرب بريزة",
+    "clause": "210.52(A)(1) - (2)",
+    "doc": "NFPA 70 National Electrical Code (NEC) 2023",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط: الزوايا وفواصل الأبواب"
+  },
+  {
+    "id": "EL-INT-15",
+    "key": "el.socket.counter",
+    "code": "INT",
+    "use": "res",
+    "values": {
+      "max": 600
+    },
+    "item": "برايز رخامة المطبخ (عرضها 300 مم أو أكتر): أقصى بُعد لأي نقطة على خط الحائط عن أقرب بريزة",
+    "clause": "210.52(C)(1) - (2)",
+    "doc": "NFPA 70 National Electrical Code (NEC) 2023",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح النطاق: الجزر ليها حكم تاني"
+  },
+  {
+    "id": "EL-INT-16",
+    "key": "el.socket.basin",
+    "code": "INT",
+    "use": "res",
+    "values": {
+      "max": 900
+    },
+    "item": "بريزة واحدة على الأقل في حدود المسافة دي من الحافة الخارجية لكل حوض حمام في المسكن",
+    "clause": "210.52(D)",
+    "doc": "NFPA 70 National Electrical Code (NEC) 2023",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "EL-INT-17",
+    "key": "el.light.tub",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "h": 900,
+      "v": 2500
+    },
+    "item": "منطقة حظر الكشافات المعلقة فوق البانيو أو الدش: أفقي / رأسي من أعلى الحافة أو العتبة",
+    "clause": "410.10(D)(1) - (2)",
+    "doc": "NFPA 70 National Electrical Code (NEC) 2023",
+    "url": "https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - اتصحح طريقة الاختبار: تقاطع الكشاف مع الحجم"
+  },
+  {
+    "id": "EL-INT-18",
+    "key": "el.reach",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 380,
+      "max": 1220
+    },
+    "item": "مدى الوصول لجزء تشغيل المفاتيح والبرايز في الأماكن المطلوب إتاحتها",
+    "clause": "205.1، 308.2 - 308.3، 309",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "الكهرباء",
+    "approved": true,
+    "source_status": "روجع على نص الكود (مراجعة خارجية 2026-11-28) - صحيح بشروط"
+  },
+  {
+    "id": "ED-SA-01",
+    "key": "edu.parking.kg",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "a": 0.3333333333333333,
+      "b": 0.3333333333333333,
+      "c": 0.25
+    },
+    "item": "مواقف السيارات - حضانة / رياض أطفال (أ / ب / ج)",
+    "clause": "4.1 بند 2 - جدول 2",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=13",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-02",
+    "key": "edu.parking.primary",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "a": 2,
+      "b": 1,
+      "c": 0.5
+    },
+    "item": "مواقف السيارات - ابتدائي (أ / ب / ج)",
+    "clause": "4.1 بند 2 - جدول 2",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=13",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-03",
+    "key": "edu.parking.middle",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "a": 2,
+      "b": 1,
+      "c": 0.5
+    },
+    "item": "مواقف السيارات - متوسط (أ / ب / ج)",
+    "clause": "4.1 بند 2 - جدول 2",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=13",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-04",
+    "key": "edu.parking.secondary",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "a": 4,
+      "b": 3,
+      "c": 2
+    },
+    "item": "مواقف السيارات - ثانوي (أ / ب / ج)",
+    "clause": "4.1 بند 2 - جدول 2",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=13",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-05",
+    "key": "edu.parking.bus",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "a": 0.3333333333333333,
+      "b": 0.3333333333333333,
+      "c": 0.3333333333333333
+    },
+    "item": "مواقف الحافلات (أ / ب / ج)",
+    "clause": "4.1 بند 2 - جدول 2",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=13",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-06",
+    "key": "edu.land.kg",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "a": 5,
+      "b": 4.4,
+      "c": 4
+    },
+    "item": "مساحة الأرض لكل طالب - حضانة / رياض أطفال (أ / ب / ج)",
+    "clause": "4.2 - جدول 3",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=14",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-07",
+    "key": "edu.land.early",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "a": 4.7,
+      "b": 4.2,
+      "c": 3.75
+    },
+    "item": "مساحة الأرض لكل طالب - طفولة مبكرة (أ / ب / ج)",
+    "clause": "4.2 - جدول 3",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=14",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-08",
+    "key": "edu.land.primary",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "a": 4.4,
+      "b": 4,
+      "c": 3.5
+    },
+    "item": "مساحة الأرض لكل طالب - ابتدائي (أ / ب / ج)",
+    "clause": "4.2 - جدول 3",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=14",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-09",
+    "key": "edu.land.middle",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "a": 4.7,
+      "b": 4.4,
+      "c": 4
+    },
+    "item": "مساحة الأرض لكل طالب - متوسط (أ / ب / ج)",
+    "clause": "4.2 - جدول 3",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=14",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-10",
+    "key": "edu.land.secondary",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "a": 5.25,
+      "b": 4.9,
+      "c": 4.55
+    },
+    "item": "مساحة الأرض لكل طالب - ثانوي (أ / ب / ج)",
+    "clause": "4.2 - جدول 3",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=14",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04) - فئة ج اتصححت من 4.00 لـ 4.55 حسب جدول 3 ص 14"
+  },
+  {
+    "id": "ED-SA-11",
+    "key": "edu.land.complex",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "avg": 1
+    },
+    "item": "مساحة الأرض - مجمع تعليمي",
+    "clause": "4.2 بند 2",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=14",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-12",
+    "key": "edu.floors.kg",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "max": 1
+    },
+    "item": "أقصى عدد أدوار - حضانة / رياض أطفال",
+    "clause": "4.3 - جدول 4",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=15",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-13",
+    "key": "edu.floors.early",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "max": 2
+    },
+    "item": "أقصى عدد أدوار - طفولة مبكرة",
+    "clause": "4.3 - جدول 4",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=15",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-14",
+    "key": "edu.floors.primary",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "max": 3
+    },
+    "item": "أقصى عدد أدوار - ابتدائي",
+    "clause": "4.3 - جدول 4",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=15",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-15",
+    "key": "edu.floors.middle",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "max": 3
+    },
+    "item": "أقصى عدد أدوار - متوسط",
+    "clause": "4.3 - جدول 4",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=15",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-16",
+    "key": "edu.floors.secondary",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "max": 3
+    },
+    "item": "أقصى عدد أدوار - ثانوي",
+    "clause": "4.3 - جدول 4",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=15",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-17",
+    "key": "edu.floors.complex",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "max": 3
+    },
+    "item": "أقصى عدد أدوار - مجمع تعليمي",
+    "clause": "4.3 - جدول 4",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=15",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-18",
+    "key": "edu.fence",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "min": 2400
+    },
+    "item": "ارتفاع السور",
+    "clause": "4.4 بند 6",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=16",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-19",
+    "key": "edu.guard",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "pct": 5
+    },
+    "item": "مسطح سكن الحارس",
+    "clause": "5.2 بند 7",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=18",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-20",
+    "key": "edu.store",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "max": 100
+    },
+    "item": "مساحة المخزن داخل المبنى التعليمي",
+    "clause": "5.2 بند 8",
+    "doc": "وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025)",
+    "url": "https://momah.gov.sa/sites/default/files/2025-12/alnskht%20alm%60tmdt%20lashtratat%20almbany%20alt%60lymyt.pdf#page=18",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04)"
+  },
+  {
+    "id": "ED-SA-21",
+    "key": "edu.class.students",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "max": 25
+    },
+    "item": "أقصى عدد طلاب في الفصل",
+    "clause": "معايير الطالب - الفصل",
+    "doc": "وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017)",
+    "url": "https://drive.google.com/file/d/17u75qzVuE8o4k4Pn1V-3ycVqEvtWOOoW/view",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04) (مش موجود في MOMAH 2025)"
+  },
+  {
+    "id": "ED-SA-22",
+    "key": "edu.class.area.kg",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "a": 2.5,
+      "b": 2.2,
+      "c": 2
+    },
+    "item": "مساحة الطالب في فصل رياض الأطفال (أ / ب / ج)",
+    "clause": "رياض الأطفال - الفصل",
+    "doc": "وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017)",
+    "url": "https://drive.google.com/file/d/17u75qzVuE8o4k4Pn1V-3ycVqEvtWOOoW/view",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04) (مش موجود في MOMAH 2025)"
+  },
+  {
+    "id": "ED-SA-23",
+    "key": "edu.class.area",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 1.3,
+      "front": 1800
+    },
+    "item": "مساحة الطالب في الفصل - ابتدائي / متوسط / ثانوي + 1.8 م قدام السبورة",
+    "clause": "معايير الطالب - الفصل",
+    "doc": "وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017)",
+    "url": "https://drive.google.com/file/d/17u75qzVuE8o4k4Pn1V-3ycVqEvtWOOoW/view",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04) (مش موجود في MOMAH 2025)"
+  },
+  {
+    "id": "ED-SA-24",
+    "key": "edu.class.ratio",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "max": 1.5
+    },
+    "item": "أقصى نسبة بين أبعاد الفصل",
+    "clause": "معايير الطالب - الفصل",
+    "doc": "وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017)",
+    "url": "https://drive.google.com/file/d/17u75qzVuE8o4k4Pn1V-3ycVqEvtWOOoW/view",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04) (مش موجود في MOMAH 2025)"
+  },
+  {
+    "id": "ED-SA-25",
+    "key": "edu.toilet.count",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "per": 20
+    },
+    "item": "عدد الحمامات",
+    "clause": "الحمامات",
+    "doc": "وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017)",
+    "url": "https://drive.google.com/file/d/17u75qzVuE8o4k4Pn1V-3ycVqEvtWOOoW/view",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04) (مش موجود في MOMAH 2025)"
+  },
+  {
+    "id": "ED-SA-26",
+    "key": "edu.toilet.area",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "min": 1.35
+    },
+    "item": "مساحة الحمام",
+    "clause": "الحمامات",
+    "doc": "وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017)",
+    "url": "https://drive.google.com/file/d/17u75qzVuE8o4k4Pn1V-3ycVqEvtWOOoW/view",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04) (مش موجود في MOMAH 2025)"
+  },
+  {
+    "id": "ED-SA-27",
+    "key": "edu.toilet.access",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "min": 3.15
+    },
+    "item": "مساحة حمام ذوي الإعاقة",
+    "clause": "الحمامات",
+    "doc": "وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017)",
+    "url": "https://drive.google.com/file/d/17u75qzVuE8o4k4Pn1V-3ycVqEvtWOOoW/view",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04) (مش موجود في MOMAH 2025)"
+  },
+  {
+    "id": "ED-SA-28",
+    "key": "edu.playground",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "min": 300
+    },
+    "item": "مساحة الملعب الخارجي",
+    "clause": "الملعب الخارجي",
+    "doc": "وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017)",
+    "url": "https://drive.google.com/file/d/17u75qzVuE8o4k4Pn1V-3ycVqEvtWOOoW/view",
+    "sheet": "المباني التعليمية",
+    "approved": true,
+    "source_status": "نص رسمي مقروء - اتراجع على الـ PDF (2026-12-04) (مش موجود في MOMAH 2025)"
+  },
+  {
+    "id": "HV-SA-01",
+    "key": "hv.oa.class58",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "rp": 4.72,
+      "ra": 0.61,
+      "dens": 0.269
+    },
+    "item": "هواء خارجي - فصل (أطفال 5-8 سنين): للشخص + للمساحة، والكثافة",
+    "clause": "جدول 403.3.1.1",
+    "doc": "كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "HV-INT-01",
+    "key": "hv.oa.class58",
+    "code": "INT",
+    "use": "edu",
+    "values": {
+      "rp": 4.72,
+      "ra": 0.61,
+      "dens": 0.269
+    },
+    "item": "هواء خارجي - فصل (أطفال 5-8 سنين): للشخص + للمساحة، والكثافة",
+    "clause": "جدول 403.3.1.1",
+    "doc": "International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1",
+    "url": "https://codes.iccsafe.org/content/IMC2021P1",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "HV-SA-02",
+    "key": "hv.oa.class9",
+    "code": "SA",
+    "use": "edu",
+    "values": {
+      "rp": 4.72,
+      "ra": 0.61,
+      "dens": 0.377
+    },
+    "item": "هواء خارجي - فصل (9 سنين فأكثر)",
+    "clause": "جدول 403.3.1.1",
+    "doc": "كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "HV-INT-02",
+    "key": "hv.oa.class9",
+    "code": "INT",
+    "use": "edu",
+    "values": {
+      "rp": 4.72,
+      "ra": 0.61,
+      "dens": 0.377
+    },
+    "item": "هواء خارجي - فصل (9 سنين فأكثر)",
+    "clause": "جدول 403.3.1.1",
+    "doc": "International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1",
+    "url": "https://codes.iccsafe.org/content/IMC2021P1",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "HV-SA-03",
+    "key": "hv.oa.office",
+    "code": "SA",
+    "use": "nonres",
+    "values": {
+      "rp": 2.36,
+      "ra": 0.3,
+      "dens": 0.054
+    },
+    "item": "هواء خارجي - مكاتب",
+    "clause": "جدول 403.3.1.1",
+    "doc": "كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "HV-INT-03",
+    "key": "hv.oa.office",
+    "code": "INT",
+    "use": "nonres",
+    "values": {
+      "rp": 2.36,
+      "ra": 0.3,
+      "dens": 0.054
+    },
+    "item": "هواء خارجي - مكاتب",
+    "clause": "جدول 403.3.1.1",
+    "doc": "International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1",
+    "url": "https://codes.iccsafe.org/content/IMC2021P1",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "HV-SA-04",
+    "key": "hv.oa.dining",
+    "code": "SA",
+    "use": "nonres",
+    "values": {
+      "rp": 3.54,
+      "ra": 0.91,
+      "dens": 0.753
+    },
+    "item": "هواء خارجي - صالة مطعم",
+    "clause": "جدول 403.3.1.1",
+    "doc": "كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "HV-INT-04",
+    "key": "hv.oa.dining",
+    "code": "INT",
+    "use": "nonres",
+    "values": {
+      "rp": 3.54,
+      "ra": 0.91,
+      "dens": 0.753
+    },
+    "item": "هواء خارجي - صالة مطعم",
+    "clause": "جدول 403.3.1.1",
+    "doc": "International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1",
+    "url": "https://codes.iccsafe.org/content/IMC2021P1",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "HV-SA-05",
+    "key": "hv.oa.retail",
+    "code": "SA",
+    "use": "nonres",
+    "values": {
+      "rp": 3.54,
+      "ra": 0.61,
+      "dens": 0.161
+    },
+    "item": "هواء خارجي - محلات بيع",
+    "clause": "جدول 403.3.1.1",
+    "doc": "كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "HV-INT-05",
+    "key": "hv.oa.retail",
+    "code": "INT",
+    "use": "nonres",
+    "values": {
+      "rp": 3.54,
+      "ra": 0.61,
+      "dens": 0.161
+    },
+    "item": "هواء خارجي - محلات بيع",
+    "clause": "جدول 403.3.1.1",
+    "doc": "International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1",
+    "url": "https://codes.iccsafe.org/content/IMC2021P1",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "HV-SA-07",
+    "key": "hv.exh.public",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "cont": 23.6,
+      "inter": 33
+    },
+    "item": "شفط حمامات عامة",
+    "clause": "جدول 403.3.1.1",
+    "doc": "كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "HV-INT-07",
+    "key": "hv.exh.public",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "cont": 23.6,
+      "inter": 33
+    },
+    "item": "شفط حمامات عامة",
+    "clause": "جدول 403.3.1.1",
+    "doc": "International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1",
+    "url": "https://codes.iccsafe.org/content/IMC2021P1",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "HV-SA-08",
+    "key": "hv.exh.private",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "res_cont": 9.4,
+      "res_inter": 23.6,
+      "cont": 11.8,
+      "inter": 23.6
+    },
+    "item": "شفط حمام خاص / حمام شقة",
+    "clause": "جدول 403.3.1.1",
+    "doc": "كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "HV-INT-08",
+    "key": "hv.exh.private",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "res_cont": 9.4,
+      "res_inter": 23.6,
+      "cont": 11.8,
+      "inter": 23.6
+    },
+    "item": "شفط حمام خاص / حمام شقة",
+    "clause": "جدول 403.3.1.1",
+    "doc": "International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1",
+    "url": "https://codes.iccsafe.org/content/IMC2021P1",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "HV-SA-09",
+    "key": "hv.exh.kitchen",
+    "code": "SA",
+    "use": "res",
+    "values": {
+      "cont": 11.8,
+      "inter": 47.2
+    },
+    "item": "شفط مطبخ الشقة",
+    "clause": "جدول 403.3.1.1",
+    "doc": "كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "HV-INT-09",
+    "key": "hv.exh.kitchen",
+    "code": "INT",
+    "use": "res",
+    "values": {
+      "cont": 11.8,
+      "inter": 47.2
+    },
+    "item": "شفط مطبخ الشقة",
+    "clause": "جدول 403.3.1.1",
+    "doc": "International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1",
+    "url": "https://codes.iccsafe.org/content/IMC2021P1",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "HV-SA-11",
+    "key": "hv.intake",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 3048,
+      "below": 914
+    },
+    "item": "بُعد مأخذ الهواء الخارجي عن مصادر التلوث (مواسير تهوية الصرف، المداخن، الشوارع، المواقف) وعن مخارج الشفط",
+    "clause": "401.4، 501.3.1",
+    "doc": "كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "HV-INT-11",
+    "key": "hv.intake",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 3048,
+      "below": 914
+    },
+    "item": "بُعد مأخذ الهواء الخارجي عن مصادر التلوث (مواسير تهوية الصرف، المداخن، الشوارع، المواقف) وعن مخارج الشفط",
+    "clause": "401.4، 501.3.1",
+    "doc": "International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1",
+    "url": "https://codes.iccsafe.org/content/IMC2021P1",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "HV-SA-12",
+    "key": "hv.service",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "depth": 762,
+      "width": 762
+    },
+    "item": "مساحة الخدمة قدام جانب التحكم في الأجهزة (عمق × عرض)",
+    "clause": "306.1",
+    "doc": "كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "HV-INT-12",
+    "key": "hv.service",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "depth": 762,
+      "width": 762
+    },
+    "item": "مساحة الخدمة قدام جانب التحكم في الأجهزة (عمق × عرض)",
+    "clause": "306.1",
+    "doc": "International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1",
+    "url": "https://codes.iccsafe.org/content/IMC2021P1",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "HV-SA-13",
+    "key": "hv.controls",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 380,
+      "max": 1220
+    },
+    "item": "ارتفاع الترموستات وأجهزة التحكم (مدى الوصول)",
+    "clause": "308.2 - 308.3، 309.3",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "قيمة ADA / ICC A117.1 المقابلة - لازم تتطابق مع SBC 201 الفصل 11"
+  },
+  {
+    "id": "HV-INT-13",
+    "key": "hv.controls",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 380,
+      "max": 1220
+    },
+    "item": "ارتفاع الترموستات وأجهزة التحكم (مدى الوصول)",
+    "clause": "308.2 - 308.3، 309.3",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "التكييف",
+    "approved": true,
+    "source_status": "نص رسمي مقروء (ada.gov 2026-12-02)"
+  },
+  {
+    "id": "PL-SA-01",
+    "key": "pl.slope.small",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "slope": 2
+    },
+    "item": "أقل ميل لمواسير الصرف الأفقية - قطر 65 مم (2.5 بوصة) أو أقل",
+    "clause": "704.1",
+    "doc": "كود البناء السعودي SBC 701 - كود التركيبات الصحية (مبني على IPC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "PL-INT-01",
+    "key": "pl.slope.small",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "slope": 2
+    },
+    "item": "أقل ميل لمواسير الصرف الأفقية - قطر 65 مم (2.5 بوصة) أو أقل",
+    "clause": "704.1",
+    "doc": "International Plumbing Code 2021 (ICC) + جدول أعداد الأدوات IBC 2902.1",
+    "url": "https://codes.iccsafe.org/content/IPC2021P2",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "PL-SA-02",
+    "key": "pl.slope.mid",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "slope": 1
+    },
+    "item": "أقل ميل لمواسير الصرف الأفقية - قطر 75 لـ 150 مم (3 - 6 بوصة)",
+    "clause": "704.1",
+    "doc": "كود البناء السعودي SBC 701 - كود التركيبات الصحية (مبني على IPC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "PL-INT-02",
+    "key": "pl.slope.mid",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "slope": 1
+    },
+    "item": "أقل ميل لمواسير الصرف الأفقية - قطر 75 لـ 150 مم (3 - 6 بوصة)",
+    "clause": "704.1",
+    "doc": "International Plumbing Code 2021 (ICC) + جدول أعداد الأدوات IBC 2902.1",
+    "url": "https://codes.iccsafe.org/content/IPC2021P2",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "PL-SA-03",
+    "key": "pl.slope.large",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "slope": 0.5
+    },
+    "item": "أقل ميل لمواسير الصرف الأفقية - قطر 200 مم (8 بوصة) أو أكتر",
+    "clause": "704.1",
+    "doc": "كود البناء السعودي SBC 701 - كود التركيبات الصحية (مبني على IPC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "PL-INT-03",
+    "key": "pl.slope.large",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "slope": 0.5
+    },
+    "item": "أقل ميل لمواسير الصرف الأفقية - قطر 200 مم (8 بوصة) أو أكتر",
+    "clause": "704.1",
+    "doc": "International Plumbing Code 2021 (ICC) + جدول أعداد الأدوات IBC 2902.1",
+    "url": "https://codes.iccsafe.org/content/IPC2021P2",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "PL-SA-04",
+    "key": "pl.cleanout",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "max": 30480,
+      "manhole": 121920
+    },
+    "item": "أقصى مسافة بين غرف التفتيش (Cleanouts) على خط الصرف الأفقي",
+    "clause": "708.1.1",
+    "doc": "كود البناء السعودي SBC 701 - كود التركيبات الصحية (مبني على IPC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "PL-INT-04",
+    "key": "pl.cleanout",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "max": 30480,
+      "manhole": 121920
+    },
+    "item": "أقصى مسافة بين غرف التفتيش (Cleanouts) على خط الصرف الأفقي",
+    "clause": "708.1.1",
+    "doc": "International Plumbing Code 2021 (ICC) + جدول أعداد الأدوات IBC 2902.1",
+    "url": "https://codes.iccsafe.org/content/IPC2021P2",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "PL-SA-05",
+    "key": "pl.clear.wc",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "side": 381,
+      "between": 762,
+      "front": 533
+    },
+    "item": "خلوص المرحاض: محوره من الحيطة الجانبية / بين محورين / قدامه",
+    "clause": "405.3.1",
+    "doc": "كود البناء السعودي SBC 701 - كود التركيبات الصحية (مبني على IPC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "PL-INT-05",
+    "key": "pl.clear.wc",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "side": 381,
+      "between": 762,
+      "front": 533
+    },
+    "item": "خلوص المرحاض: محوره من الحيطة الجانبية / بين محورين / قدامه",
+    "clause": "405.3.1",
+    "doc": "International Plumbing Code 2021 (ICC) + جدول أعداد الأدوات IBC 2902.1",
+    "url": "https://codes.iccsafe.org/content/IPC2021P2",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "PL-SA-06",
+    "key": "pl.clear.lav",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "front": 533
+    },
+    "item": "الفراغ قدام الحوض",
+    "clause": "405.3.1",
+    "doc": "كود البناء السعودي SBC 701 - كود التركيبات الصحية (مبني على IPC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع) - لازم تتطابق مع SBC"
+  },
+  {
+    "id": "PL-INT-06",
+    "key": "pl.clear.lav",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "front": 533
+    },
+    "item": "الفراغ قدام الحوض",
+    "clause": "405.3.1",
+    "doc": "International Plumbing Code 2021 (ICC) + جدول أعداد الأدوات IBC 2902.1",
+    "url": "https://codes.iccsafe.org/content/IPC2021P2",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "اتأكد من مصدر مقروء (شوف ملاحظات المراجع)"
+  },
+  {
+    "id": "PL-SA-15",
+    "key": "pl.acc.wc.side",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 405,
+      "max": 455
+    },
+    "item": "مرحاض ذوي الإعاقة: محوره من الحيطة الجانبية",
+    "clause": "604.2",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "قيمة ADA / ICC A117.1 المقابلة - لازم تتطابق مع SBC 201 الفصل 11"
+  },
+  {
+    "id": "PL-INT-15",
+    "key": "pl.acc.wc.side",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 405,
+      "max": 455
+    },
+    "item": "مرحاض ذوي الإعاقة: محوره من الحيطة الجانبية",
+    "clause": "604.2",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "نص رسمي مقروء (ada.gov 2026-12-02)"
+  },
+  {
+    "id": "PL-SA-16",
+    "key": "pl.acc.wc.clear",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "w": 1525,
+      "d": 1420
+    },
+    "item": "مرحاض ذوي الإعاقة: الخلوص حوله (من الحيطة الجانبية × من الحيطة الخلفية)",
+    "clause": "604.3.1",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "قيمة ADA / ICC A117.1 المقابلة - لازم تتطابق مع SBC 201 الفصل 11"
+  },
+  {
+    "id": "PL-INT-16",
+    "key": "pl.acc.wc.clear",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "w": 1525,
+      "d": 1420
+    },
+    "item": "مرحاض ذوي الإعاقة: الخلوص حوله (من الحيطة الجانبية × من الحيطة الخلفية)",
+    "clause": "604.3.1",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "نص رسمي مقروء (ada.gov 2026-12-02)"
+  },
+  {
+    "id": "PL-SA-17",
+    "key": "pl.acc.wc.seat",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "min": 430,
+      "max": 485
+    },
+    "item": "مرحاض ذوي الإعاقة: ارتفاع المقعد",
+    "clause": "604.4",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "قيمة ADA / ICC A117.1 المقابلة - لازم تتطابق مع SBC 201 الفصل 11"
+  },
+  {
+    "id": "PL-INT-17",
+    "key": "pl.acc.wc.seat",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "min": 430,
+      "max": 485
+    },
+    "item": "مرحاض ذوي الإعاقة: ارتفاع المقعد",
+    "clause": "604.4",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "نص رسمي مقروء (ada.gov 2026-12-02)"
+  },
+  {
+    "id": "PL-SA-18",
+    "key": "pl.acc.lav",
+    "code": "SA",
+    "use": "all",
+    "values": {
+      "rim": 865,
+      "knee": 685
+    },
+    "item": "حوض ذوي الإعاقة: ارتفاع الحافة / خلوص الركبة",
+    "clause": "606.3، 306.3.1",
+    "doc": "كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa",
+    "url": "https://sbc.gov.sa",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "قيمة ADA / ICC A117.1 المقابلة - لازم تتطابق مع SBC 201 الفصل 11"
+  },
+  {
+    "id": "PL-INT-18",
+    "key": "pl.acc.lav",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "rim": 865,
+      "knee": 685
+    },
+    "item": "حوض ذوي الإعاقة: ارتفاع الحافة / خلوص الركبة",
+    "clause": "606.3، 306.3.1",
+    "doc": "2010 ADA Standards for Accessible Design",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "sheet": "الصحي",
+    "approved": true,
+    "source_status": "نص رسمي مقروء (ada.gov 2026-12-02)"
+  },
+  {
+    "id": "SA2024-str.column.special",
+    "key": "str.column.special",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "ratio": 0.4,
+      "min": 300
+    },
+    "item": "str.column.special",
+    "clause": "18.7.2.1 (PDF p. 279)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "SA2024-str.opening.column",
+    "key": "str.opening.column",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "h": 4
+    },
+    "item": "str.opening.column",
+    "clause": "22.6.4.3 (PDF p. 376)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "SA2024-str.slab.oneway",
+    "key": "str.slab.oneway",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "cant": 10,
+      "simple": 20,
+      "one": 24,
+      "both": 28
+    },
+    "item": "str.slab.oneway",
+    "clause": "7.3.1.1–7.3.2 (PDF p. 87)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "SA2024-str.cover",
+    "key": "str.cover",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "int_slab": 20,
+      "ext_large_dia": 18,
+      "int_beam": 40,
+      "ext_small": 40,
+      "ext_large": 50,
+      "ext_small_dia": 16,
+      "soil": 75,
+      "int_slab_large": 40
+    },
+    "item": "str.cover",
+    "clause": "Table 20.5.1.3.1 (PDF p. 355)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "EG2025-str.column.min",
+    "key": "str.column.min",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "rect": 200,
+      "round": 200
+    },
+    "item": "str.column.min",
+    "clause": "6-4-7(e) (PDF p. 246)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "EG2025-str.column.steel",
+    "key": "str.column.steel",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "max_edge": 5,
+      "max": 4,
+      "min": 0.6,
+      "spiral_core": 1.2,
+      "required": 0.8,
+      "max_corner": 6,
+      "spiral": 1
+    },
+    "item": "str.column.steel",
+    "clause": "6-4-7(a–b) (PDF p. 246)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "EG2025-str.column.bars",
+    "key": "str.column.bars",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "corner_only": 300,
+      "spacing": 250,
+      "round": 6,
+      "rect": 4,
+      "dia": 12
+    },
+    "item": "str.column.bars",
+    "clause": "6-4-7(c–f) (PDF p. 246)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "EG2025-str.column.ties",
+    "key": "str.column.ties",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "spacing_cap": 200,
+      "dia_factor": 0.25,
+      "min_dia": 8,
+      "spacing_factor": 15
+    },
+    "item": "str.column.ties",
+    "clause": "6-4-7(g–h) (PDF p. 246)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "EG2025-str.slab.min",
+    "key": "str.slab.min",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "dynamic": 120,
+      "min": 80
+    },
+    "item": "str.slab.min",
+    "clause": "6-2-1-2-1(3) (PDF p. 195)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "EG2025-str.slab.oneway.eff",
+    "key": "str.slab.oneway.eff",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "simple": 30,
+      "one": 35,
+      "both": 40
+    },
+    "item": "str.slab.oneway.eff",
+    "clause": "6-2-1-2-1(2) (PDF p. 195)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "EG2025-str.cover.eg",
+    "key": "str.cover.eg",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "dry": 25,
+      "vdry": 20,
+      "moist": 35,
+      "wet": 35,
+      "cyclic": 40
+    },
+    "item": "str.cover.eg",
+    "clause": "Table 2-21 (PDF p. 60)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "EG2025-str.cover.cl",
+    "key": "str.cover.cl",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "c2": 50,
+      "c1": 45,
+      "c3": 60
+    },
+    "item": "str.cover.cl",
+    "clause": "Table 2-22 (PDF p. 61)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "EG2025-str.wall.bearing",
+    "key": "str.wall.bearing",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "ratio": 25,
+      "min": 120
+    },
+    "item": "str.wall.bearing",
+    "clause": "6-5-2-1-2(c) (PDF p. 251)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "EG2025-str.footing",
+    "key": "str.footing",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "cap": 400,
+      "min": 300
+    },
+    "item": "str.footing",
+    "clause": "6-7-1(5) (PDF p. 260)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "EG2025-str.footing.steel",
+    "key": "str.footing.steel",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "high40": 0.18,
+      "high30": 0.15,
+      "mild": 0.25,
+      "dia": 12,
+      "strip_dia": 10,
+      "count_per_m": 5
+    },
+    "item": "str.footing.steel",
+    "clause": "6-7-1(2) (PDF p. 260)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition; result depends on design inputs."
+  },
+  {
+    "id": "INT-str.analysis.combinations",
+    "key": "str.analysis.combinations",
+    "code": "INT",
+    "use": "all",
+    "values": {},
+    "item": "str.analysis.combinations",
+    "clause": "2.3.1 (PDF p. 62)",
+    "doc": "ASCE 7-16",
+    "url": "https://www.asce.org/publications-and-news/asce-7",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Compared only against recorded analysis data."
+  },
+  {
+    "id": "INT-str.analysis.drift",
+    "key": "str.analysis.drift",
+    "code": "INT",
+    "use": "all",
+    "values": {},
+    "item": "str.analysis.drift",
+    "clause": "12.12.1 (PDF p. 164)",
+    "doc": "ASCE 7-16",
+    "url": "https://www.asce.org/publications-and-news/asce-7",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Compared only against recorded analysis data."
+  },
+  {
+    "id": "INT-str.analysis.punching",
+    "key": "str.analysis.punching",
+    "code": "INT",
+    "use": "all",
+    "values": {},
+    "item": "str.analysis.punching",
+    "clause": "22.6 (PDF pp. 415–417)",
+    "doc": "ACI 318M-19",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Compared only against recorded analysis data."
+  },
+  {
+    "id": "SA2024-str.analysis.drift",
+    "key": "str.analysis.drift",
+    "code": "SA2024",
+    "use": "all",
+    "values": {},
+    "item": "str.analysis.drift",
+    "clause": "12.12.1",
+    "doc": "SBC 301-CC-2024",
+    "url": "https://sbc.gov.sa/en/BC/Pages/BuildingCode/BCDetails.aspx?codeId=301&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Compared only against recorded analysis data."
+  },
+  {
+    "id": "SA2024-str.analysis.combinations",
+    "key": "str.analysis.combinations",
+    "code": "SA2024",
+    "use": "all",
+    "values": {},
+    "item": "str.analysis.combinations",
+    "clause": "2.3.1 (PDF p. 55)",
+    "doc": "SBC 301-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=301&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Compared only against recorded analysis data."
+  },
+  {
+    "id": "SA2024-str.analysis.punching",
+    "key": "str.analysis.punching",
+    "code": "SA2024",
+    "use": "all",
+    "values": {},
+    "item": "str.analysis.punching",
+    "clause": "22.6 (PDF pp. 375–377)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Compared only against recorded analysis data."
+  },
+  {
+    "id": "SA2024-str.beam.depth",
+    "key": "str.beam.depth",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "both": 21,
+      "simple": 16,
+      "cant": 8,
+      "one": 18.5
+    },
+    "item": "str.beam.depth",
+    "clause": "Table 9.3.1.1 (PDF p. 145)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "SA2024-str.slab.flat",
+    "key": "str.slab.flat",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "int": 33,
+      "min": 125,
+      "ext": 30
+    },
+    "item": "str.slab.flat",
+    "clause": "8.3.1.1 (PDF pp. 97, 116)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "SA2024-str.slab.flatdrop",
+    "key": "str.slab.flatdrop",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "int": 36,
+      "min": 100,
+      "ext": 33
+    },
+    "item": "str.slab.flatdrop",
+    "clause": "8.2.4 and 8.3.1.1 (PDF pp. 97, 116)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "SA2024-str.slab.twoway.depth",
+    "key": "str.slab.twoway.depth",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "edge_factor": 1.1
+    },
+    "item": "str.slab.twoway.depth",
+    "clause": "8.3.1.2 (PDF pp. 97–98, 116)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "INT-str.slab.twoway.depth",
+    "key": "str.slab.twoway.depth",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "edge_factor": 1.1
+    },
+    "item": "str.slab.twoway.depth",
+    "clause": "8.3.1.2 (PDF pp. 103–104)",
+    "doc": "ACI 318M-19",
+    "url": "https://www.concrete.org/store/productdetail.aspx?ItemID=318U19",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "SA2024-str.wall.bearing",
+    "key": "str.wall.bearing",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "min": 100,
+      "ratio": 25
+    },
+    "item": "str.wall.bearing",
+    "clause": "Table 11.3.1.1 (PDF p. 167)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "SA2024-str.wall.basement",
+    "key": "str.wall.basement",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "min": 190
+    },
+    "item": "str.wall.basement",
+    "clause": "Table 11.3.1.1 (PDF p. 167)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "SA2024-str.column.steel",
+    "key": "str.column.steel",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "min": 1,
+      "max_special": 6,
+      "max": 8
+    },
+    "item": "str.column.steel",
+    "clause": "10.6.1.1 and 18.7.4.1 (PDF pp. 153, 280)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "SA2024-str.column.bars",
+    "key": "str.column.bars",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "round": 6,
+      "rect": 4
+    },
+    "item": "str.column.bars",
+    "clause": "10.7.3.1 and 18.7.4.2 (PDF pp. 154, 280)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "SA2024-str.bar.spacing",
+    "key": "str.bar.spacing",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "min": 25
+    },
+    "item": "str.bar.spacing",
+    "clause": "25.2.1–25.2.2 (PDF p. 432)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "SA2024-str.col.bar.spacing",
+    "key": "str.col.bar.spacing",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "min": 40
+    },
+    "item": "str.col.bar.spacing",
+    "clause": "25.2.3 (PDF p. 432)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "SA2024-str.slab.bar.spacing",
+    "key": "str.slab.bar.spacing",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "h": 3,
+      "max": 450
+    },
+    "item": "str.slab.bar.spacing",
+    "clause": "7.7.2.3 (PDF p. 90)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "SA2024-str.slab2.bar.spacing",
+    "key": "str.slab2.bar.spacing",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "other": 3,
+      "crit": 2,
+      "max": 450
+    },
+    "item": "str.slab2.bar.spacing",
+    "clause": "8.7.2.2 (PDF p. 104)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "SA2024-str.footing",
+    "key": "str.footing",
+    "code": "SA2024",
+    "use": "all",
+    "values": {
+      "d": 150
+    },
+    "item": "str.footing",
+    "clause": "13.3.1.2 (PDF p. 184)",
+    "doc": "SBC 304-CC-2024",
+    "url": "https://sbc.gov.sa/En/BC/Pages/BuildingCode/BCDetails.aspx?codeId=304&year=2024",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "EG2025-str.slab2.bar.spacing",
+    "key": "str.slab2.bar.spacing",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "max": 200
+    },
+    "item": "str.slab2.bar.spacing",
+    "clause": "6-2-1-3-4(a) (PDF p. 200)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "EG2025-str.durability",
+    "key": "str.durability",
+    "code": "EG2025",
+    "use": "all",
+    "values": {
+      "c1_strength": 30,
+      "c2_strength": 35,
+      "moist_strength": 30,
+      "wet_wc": 0.55,
+      "dry_wc": 0.6,
+      "c3_strength": 40,
+      "c2_cement": 375,
+      "wet_cement": 350,
+      "moist_wc": 0.5,
+      "c1_cement": 350,
+      "cyclic_cement": 375,
+      "c3_cement": 400,
+      "dry_cement": 325,
+      "wet_strength": 30,
+      "cyclic_strength": 35,
+      "c3_wc": 0.4,
+      "cyclic_wc": 0.45,
+      "c2_wc": 0.45,
+      "vdry_strength": 20,
+      "dry_strength": 25,
+      "c1_wc": 0.5,
+      "moist_cement": 350
+    },
+    "item": "str.durability",
+    "clause": "Tables 2-21 and 2-22 (PDF pp. 60–61)",
+    "doc": "ECP 203-2025",
+    "url": "https://www.hbrc.edu.eg",
+    "sheet": "Structural",
+    "approved": true,
+    "source_status": "Verified against the supplied edition."
+  },
+  {
+    "id": "EL-INT-SERVICE",
+    "key": "el.panel.service",
+    "code": "INT",
+    "use": "all",
+    "values": {
+      "distance": 7500
+    },
+    "item": "Electrical equipment service receptacle",
+    "clause": "210.63(B), 210.8(E)",
+    "doc": "NFPA 70 National Electrical Code (NEC) 2023",
+    "url": "https://www.nfpa.org/product/nfpa-70-national-electrical-code-nec/p0070code?edition=2023&format=PDF",
+    "sheet": "الكهرباء",
+    "approved": true
+  },
+  {
+    "id": "EL-INT-GFCI",
+    "key": "el.socket.gfci",
+    "code": "INT",
+    "use": "all",
+    "values": {},
+    "item": "GFCI protection",
+    "clause": "210.8",
+    "doc": "NFPA 70 National Electrical Code (NEC) 2023",
+    "url": "https://www.nfpa.org/product/nfpa-70-national-electrical-code-nec/p0070code?edition=2023&format=PDF",
+    "sheet": "الكهرباء",
+    "approved": true
+  },
+  {
+    "id": "EL-INT-AFCI",
+    "key": "el.socket.afci",
+    "code": "INT",
+    "use": "all",
+    "values": {},
+    "item": "AFCI protection",
+    "clause": "210.12",
+    "doc": "NFPA 70 National Electrical Code (NEC) 2023",
+    "url": "https://www.nfpa.org/product/nfpa-70-national-electrical-code-nec/p0070code?edition=2023&format=PDF",
+    "sheet": "الكهرباء",
+    "approved": true
+  },
+  {
+    "id": "EL-INT-INTERRUPT",
+    "key": "el.panel.interrupt",
+    "code": "INT",
+    "use": "all",
+    "values": {},
+    "item": "Interrupting rating at available fault current",
+    "clause": "110.9",
+    "doc": "NFPA 70 National Electrical Code (NEC) 2023",
+    "url": "https://www.nfpa.org/product/nfpa-70-national-electrical-code-nec/p0070code?edition=2023&format=PDF",
+    "sheet": "الكهرباء",
+    "approved": true
+  }
+]
