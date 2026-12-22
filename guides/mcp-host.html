@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<html lang="en"><head><link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1"><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>MCP Host Guide | A-M-T Revit Toolkit</title>
 <meta name="description" content="Visual guide to enabling the A-M-T local MCP bridge, choosing model-change permissions, and connecting an AI client to Revit."/>
 <meta name="robots" content="index, follow"/>
-<meta name="theme-color" content="#071824"/>
+<meta name="theme-color" content="#0d0c0b"/>
 <style>
-:root{--bg:#071824;--panel:#102838;--panel2:#0c2230;--cyan:#16cce0;--text:#f3f8fc;--muted:#a8bbc8;--line:#ffffff20}
+:root{--bg:#0d0c0b;--panel:#181613;--panel2:#141210;--cyan:#ffb541;--text:#fff6ec;--muted:#beb5ab;--line:#ffffff20}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,Helvetica,sans-serif}
-.container{width:min(1080px,92%);margin:auto}header{background:#071824ed;border-bottom:1px solid var(--line)}
+.container{width:min(1080px,92%);margin:auto}header{background:#0d0c0bed;border-bottom:1px solid var(--line)}
 nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .brand{font-size:22px;font-weight:bold;color:var(--text);text-decoration:none}.links{display:flex;gap:18px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-size:14px}
 .hero{padding:54px 0 28px;text-align:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
 h1{font-size:clamp(34px,5vw,48px);line-height:1.15;margin:10px 0}h2{font-size:28px;margin:0 0 8px}h3{color:var(--cyan)}p{color:var(--muted)}
-.pill{display:inline-block;padding:6px 12px;border-radius:24px;border:1px solid #16cce055;background:#0b3445;color:#b9f5fb;font-size:13px;margin:4px}
+.pill{display:inline-block;padding:6px 12px;border-radius:24px;border:1px solid #ffb54155;background:#1a1815;color:#e3dad0;font-size:13px;margin:4px}
 .section{padding:32px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
 .explain-row{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:center;margin:24px 0 34px}
 .explain-row.reverse{grid-template-columns:.92fr 1.08fr}.explain-row.reverse .visual{order:2}
@@ -21,11 +21,11 @@ h1{font-size:clamp(34px,5vw,48px);line-height:1.15;margin:10px 0}h2{font-size:28
 figcaption,.caption{color:var(--muted);font-size:14px;margin-top:9px}
 .screenshot-explanation{min-height:190px;display:flex;flex-direction:column;justify-content:center}
 .screenshot-explanation h3{margin:0 0 10px}.screenshot-explanation p{margin:0 0 10px}
-.notice{padding:16px;border:1px solid #16cce055;border-radius:10px;color:var(--muted);background:#0c3444}
-.btn{display:inline-block;background:var(--cyan);color:#061923;font-weight:bold;padding:11px 18px;border-radius:8px;text-decoration:none;margin:5px}
+.notice{padding:16px;border:1px solid #ffb54155;border-radius:10px;color:var(--muted);background:#1a1815}
+.btn{display:inline-block;background:var(--cyan);color:#0d0c0b;font-weight:bold;padding:11px 18px;border-radius:8px;text-decoration:none;margin:5px}
 .btn.secondary{background:transparent;color:var(--text);border:1px solid #ffffff45}
 footer{border-top:1px solid var(--line);margin-top:38px;padding:25px 0;text-align:center;color:var(--muted)}
-.lightbox{display:none;position:fixed;inset:0;background:#020b12ed;z-index:20;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox{display:none;position:fixed;inset:0;background:#060504ed;z-index:20;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .lightbox.open{display:flex}.lightbox img{max-width:95vw;max-height:90vh;object-fit:contain}.lightbox button{position:absolute;top:18px;right:20px;border-radius:50%;padding:8px 14px;font-size:24px}
 ul,ol{color:var(--muted)}li{margin:7px 0}strong{color:var(--text)}
 @media(max-width:760px){nav{padding:12px 0}.explain-row,.explain-row.reverse{grid-template-columns:1fr}.explain-row.reverse .visual{order:0}}
@@ -42,11 +42,11 @@ ul,ol{color:var(--muted)}li{margin:7px 0}strong{color:var(--text)}
 }
 </style>
 <style>
-header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.96)!important;backdrop-filter:blur(12px)}
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(13,12,11,.96)!important;backdrop-filter:blur(12px)}
 html{scroll-padding-top:90px}
 .language-switch{display:inline-flex;align-items:center;gap:7px;margin-inline-start:14px;white-space:nowrap}
-.language-switch button{background:transparent;border:1px solid #16cce055;color:#a8bbc8;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
-.language-switch button.active{background:#16cce0;color:#061923;border-color:#16cce0}
+.language-switch button{background:transparent;border:1px solid #ffb54155;color:#beb5ab;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
+.language-switch button.active{background:#ffb541;color:#0d0c0b;border-color:#ffb541}
 html[dir="rtl"] body{text-align:right}
 html[dir="rtl"] .navlinks,html[dir="rtl"] .links{direction:ltr!important}
 html[dir="rtl"] .navlinks,html[dir="rtl"] .links{flex-direction:row!important}
@@ -56,7 +56,7 @@ html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
 @media(max-width:760px){.language-switch{margin:4px 0 0}}
 
 /* Stable navigation: keep the header layout LTR in both site languages */
-header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.97)!important;backdrop-filter:blur(12px)}
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(13,12,11,.97)!important;backdrop-filter:blur(12px)}
 header nav{direction:ltr!important;flex-direction:row!important; text-align:left!important}
 header nav .brand{direction:ltr!important;order:0!important}
 header nav .navlinks,header nav .links{direction:ltr!important;flex-direction:row!important;order:1!important}
@@ -68,11 +68,11 @@ html{scroll-padding-top:90px}
 <link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/mcp-host.html">
 <link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/mcp-host.html">
 <link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/guides/mcp-host.html">
-<link rel="stylesheet" href="/amt-site.css">
-<link rel="stylesheet" href="/reference.css">
+<link rel="stylesheet" href="/amt-site.css?v=amber1">
+<link rel="stylesheet" href="/reference.css?v=amber1">
 <script defer src="/reference.js"></script>
 </head><body>
-<header><div class="container"><nav><a class="brand" href="/" aria-label="A-M-T Home"><img src="/Assets/A-M-T-LOGO.png" alt="A-M-T logo"/><span>A-M-T</span></a><div class="links"><a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a><a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/mcp-host.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/mcp-host.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
+<header><div class="container"><nav><a class="brand" href="/" aria-label="A-M-T Home"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" alt="A-M-T logo"/><span>A-M-T</span></a><div class="links"><a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a><a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/mcp-host.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/mcp-host.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
 <main class="container">
 <section class="hero"><div class="eyebrow">A-M-T Command Guide · 17</div><h1>MCP Host</h1><div class="ref container"><div class="ref-panel"><span class="ref-tag">A-M-T / 3.1.1</span><h2>Engineering tools in 3.1.1</h2><p class="ref-notice">Manual installation required for 3.1.1. Download the ZIP, extract it and run setup. Select A-M-T MCP separately from the Revit tools.</p><div class="ref-links"><a href="/mcp.html">Explore MCP</a><a href="/code-check.html">Explore CODE CHECK</a></div></div></div><p>Connect an AI client to A-M-T's local MCP bridge and control how Revit model changes are approved.</p><span class="pill">MCP Integration</span><span class="pill">Local bridge</span><span class="pill">Model-change permissions</span></section>
 <section class="section"><div class="panel"><h2>How the command works</h2><p>MCP Host starts or stops A-M-T's local MCP bridge. Once the bridge is running, a compatible AI client can connect to the Revit session and load the available A-M-T tools. You can choose the permission policy Revit uses before model changes are made.</p><ol><li>Enable the A-M-T MCP bridge.</li><li>Choose how creation, editing, and deletion actions are approved.</li><li>Use the displayed connection details and client configuration to connect an AI client.</li><li>Confirm that the client connects and loads the A-M-T tools before requesting work.</li></ol><div class="notice"><strong>Important:</strong> MCP access can expose tools that modify the active Revit model. Select a permission mode deliberately and review any proposed model changes.</div></div></section>

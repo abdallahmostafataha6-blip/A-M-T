@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Assets/A-M-T-LOGO.png" width="130" alt="A-M-T logo">
+  <img src="Assets/A-M-T-LOGO.png" width="112" alt="A-M-T logo">
 </p>
 
 <h1 align="center">A-M-T | Architectural Modeling Toolkit</h1>

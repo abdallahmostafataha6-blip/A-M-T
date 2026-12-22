@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="../Assets/A-M-T-LOGO.png" width="130">
+  <img src="../Assets/A-M-T-LOGO.png" width="112">
 </p>
 
 <h1 align="center">A-M-T Installation Guide</h1>

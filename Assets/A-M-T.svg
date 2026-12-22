@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512">
+  <title>A-M-T</title>
+  <rect x="1" y="1" width="98" height="98" rx="22" fill="#18191B" stroke="#65676A" stroke-width="2"/>
+  <path fill="#F8F9FA" d="M10 78 L40 22 H54 L64 41 L54 51 L47 37 L26 78 Z M36 65 L43 52 L54 63 L80 35 L88 46 L54 81 Z M69 71 L79 61 L88 78 H73 Z"/>
+</svg>

@@ -2,10 +2,10 @@
 
 /* language switch: EN | عربي (real links to the other language's page) */
 .language-switch{display:inline-flex;align-items:center;gap:7px;margin-inline-start:14px;white-space:nowrap;direction:ltr}
-.language-switch a{display:inline-block;border:1px solid #16cce055;color:#a8bbc8;border-radius:6px;padding:5px 10px;font-weight:700;text-decoration:none;line-height:1.2}
-.language-switch a:hover{color:#16cce0;border-color:#16cce0}
-.language-switch a.active{background:#16cce0;color:#061923;border-color:#16cce0}
-.language-switch span{color:#4d6575}
+.language-switch a{display:inline-block;border:1px solid #ffb54155;color:#beb5ab;border-radius:6px;padding:5px 10px;font-weight:700;text-decoration:none;line-height:1.2}
+.language-switch a:hover{color:#ffb541;border-color:#ffb541}
+.language-switch a.active{background:#ffb541;color:#0d0c0b;border-color:#ffb541}
+.language-switch span{color:#453f37}
 
 /* Arabic pages */
 html[dir="rtl"] body{font-family:"Segoe UI","Tahoma","Noto Kufi Arabic","Noto Sans Arabic",Arial,sans-serif;text-align:right;line-height:1.75}
@@ -19,23 +19,23 @@ html[dir="rtl"] .pill,html[dir="rtl"] .eyebrow{letter-spacing:0}
 .amt-release-notes ul{margin:.3em 0 .8em}
 .amt-release-notes li{margin:.25em 0}
 .amt-sha{font-family:Consolas,"Courier New",monospace;font-size:.82em;word-break:break-all;direction:ltr;unicode-bidi:isolate}
-.amt-changelog-item{border:1px solid #16cce033;border-radius:14px;padding:20px 22px;margin:0 0 18px;background:#0b2230aa}
+.amt-changelog-item{border:1px solid #ffb54133;border-radius:14px;padding:20px 22px;margin:0 0 18px;background:#141210aa}
 .amt-changelog-item header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin-bottom:8px;position:static!important;background:none!important;backdrop-filter:none!important}
 .amt-changelog-item h2{margin:0;font-size:1.35rem}
-.amt-changelog-item .meta{color:#8fa6b5;font-size:.92rem}
-.amt-badge{display:inline-block;background:#16cce0;color:#061923;border-radius:20px;padding:2px 10px;font-size:.78rem;font-weight:800}
+.amt-changelog-item .meta{color:#a79e94;font-size:.92rem}
+.amt-badge{display:inline-block;background:#ffb541;color:#0d0c0b;border-radius:20px;padding:2px 10px;font-size:.78rem;font-weight:800}
 
 /* simple content pages (FAQ, privacy, changelog) */
 .amt-doc{max-width:900px;margin:0 auto;padding:40px 0 70px}
 .amt-doc h1{font-size:clamp(2rem,4vw,2.8rem);margin:.2em 0 .3em}
 .amt-doc h2{margin:1.8em 0 .5em}
-.amt-doc p,.amt-doc li{color:#c3d2dc}
-.amt-doc details{border:1px solid #16cce033;border-radius:12px;padding:14px 18px;margin:0 0 12px;background:#0b2230aa}
-.amt-doc summary{cursor:pointer;font-weight:700;color:#e8f3f8}
+.amt-doc p,.amt-doc li{color:#d6cdc3}
+.amt-doc details{border:1px solid #ffb54133;border-radius:12px;padding:14px 18px;margin:0 0 12px;background:#141210aa}
+.amt-doc summary{cursor:pointer;font-weight:700;color:#f8efe5}
 .amt-doc details[open] summary{margin-bottom:8px}
-.amt-doc .lead{font-size:1.1rem;color:#a8bbc8}
+.amt-doc .lead{font-size:1.1rem;color:#beb5ab}
 footer .footer-links{margin-top:6px;font-size:.92em}
-footer .footer-links a{color:#7fdbe9;text-decoration:none}
+footer .footer-links a{color:#ffb541;text-decoration:none}
 footer .footer-links a:hover{text-decoration:underline}
 
 /* Header: the same in both languages (not mirrored): logo on the left, language switch at the far right,
@@ -46,11 +46,38 @@ header nav .navlinks,header nav .links{order:1!important;margin-left:auto!import
 header nav .language-switch{order:2!important;margin-left:22px!important;margin-right:0!important}
 html[dir="rtl"] header nav .navlinks,html[dir="rtl"] header nav .links{direction:rtl!important}
 html[dir="rtl"] .amt-doc .eyebrow,html[dir="rtl"] .amt-doc .lead{text-align:right}
-.amt-doc .eyebrow{display:inline-block;color:#16cce0;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}
-.amt-doc a{color:#16cce0}
+.amt-doc .eyebrow{display:inline-block;color:#ffb541;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}
+.amt-doc a{color:#ffb541}
 
 /* Room for the CODE CHECK nav link on mid-size screens */
 @media(max-width:1200px){header nav .navlinks,header nav .links{gap:14px!important}}
 
 /* The page-enter animation must not keep a transform on <body>: it would pin image previews to the page instead of the screen */
 body{animation-fill-mode:backwards!important}
+
+/* Amber engineering hub */
+body{background-color:#100f0e}
+header{background:#100f0ef5;border-bottom-color:#ffb54130}
+header nav a:is([href$="/mcp.html"],[href$="/code-check.html"]){color:#ffc46a;font-weight:700}
+header nav a:hover{color:#ffe3b4}
+.amt-hub{position:relative;direction:ltr;margin:0 auto 28px;overflow:hidden;border:1px solid #b2824366;border-radius:18px;background:#0d0c0b;box-shadow:0 15px 45px #0005}
+.amt-hub img.hero-banner{display:block;margin:0;width:100%;height:auto;aspect-ratio:2;border:0;border-radius:0}
+.amt-hub a{position:absolute;top:0;bottom:0;width:49%;border-radius:15px;transition:background .2s}
+.amt-hub a:first-of-type{left:0}
+.amt-hub a:last-of-type{right:0}
+.amt-hub a:hover{background:radial-gradient(ellipse,#ffb34112,transparent)}
+.amt-hub a:focus-visible{outline:3px solid #ffb541;outline-offset:-5px}
+.hero:has(.amt-hub){padding-top:clamp(16px,3vw,38px)}
+.hero:has(.amt-hub) h1{font-size:clamp(26px,3.2vw,44px);color:#faf5ec;line-height:1.2}
+.btn:not(.secondary){background:#ffb541;color:#1a1208;border-color:#ffbf5d}
+.btn.secondary{background:#211e19;border:1px solid #796141;color:#ffe7bb}
+.stat-card,.ref .ref-panel,.ref .ref-card{border-color:#584831}
+@media(max-width:600px){.amt-hub{margin-bottom:20px;border-radius:10px}}
+@media(max-width:780px){
+ header nav{display:grid!important;grid-template-columns:1fr auto;gap:10px!important;padding-block:10px!important}
+ header nav .language-switch{grid-area:1/2;justify-self:end;margin:0!important}
+ header nav .brand{grid-area:1/1}
+ header nav .brand img{width:35px;height:35px}
+ header nav .navlinks,header nav .links{grid-area:2/1/3/3;justify-content:center!important;gap:6px 14px!important;font-size:13px;margin:0!important;width:100%}
+}
+.amt-hub + h1 ~ .hero-actions .btn:not(.secondary){order:-1}

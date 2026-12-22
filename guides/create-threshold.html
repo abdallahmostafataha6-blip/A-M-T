@@ -1,34 +1,34 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
 <title>Create Threshold Guide | A-M-T Revit Toolkit</title>
 <meta content="Visual guide for the A-M-T Create Threshold Revit command, with screenshots and a practical walkthrough." name="description"/>
 <meta content="index, follow" name="robots"/>
 <meta content="#071824" name="theme-color"/>
 <style>
-:root{--bg:#071824;--panel:#102838;--panel2:#0c2230;--cyan:#16cce0;--text:#f3f8fc;--muted:#a8bbc8;--line:#ffffff20}
+:root{--bg:#0d0c0b;--panel:#181613;--panel2:#141210;--cyan:#ffb541;--text:#fff6ec;--muted:#beb5ab;--line:#ffffff20}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,sans-serif}
-.container{width:min(1080px,92%);margin:auto}header{background:#071824ed;border-bottom:1px solid var(--line)}
+.container{width:min(1080px,92%);margin:auto}header{background:#0d0c0bed;border-bottom:1px solid var(--line)}
 nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .brand{font-size:22px;font-weight:bold;color:var(--text);text-decoration:none}.links{display:flex;gap:18px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-size:14px}
 .hero{padding:54px 0 28px;text-align:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
 h1{font-size:clamp(34px,5vw,48px);line-height:1.15;margin:10px 0}h2{font-size:28px;margin:0 0 8px}p{color:var(--muted)}
-.pill{display:inline-block;padding:6px 12px;border-radius:24px;border:1px solid #16cce055;background:#0b3445;color:#b9f5fb;font-size:13px;margin:4px}
+.pill{display:inline-block;padding:6px 12px;border-radius:24px;border:1px solid #ffb54155;background:#1a1815;color:#e3dad0;font-size:13px;margin:4px}
 .section{padding:26px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:16px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
 figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
 figure img{width:100%;height:auto;display:block;border-radius:8px;cursor:zoom-in}figcaption{font-size:13px;color:var(--muted);padding:8px 2px 2px}
-.btn{display:inline-block;background:var(--cyan);color:#061923;font-weight:bold;padding:11px 18px;border-radius:8px;text-decoration:none;margin:5px}
-.btn.secondary{background:transparent;color:var(--text);border:1px solid #ffffff45}.notice{padding:16px;border:1px solid #16cce055;border-radius:10px;color:var(--muted);background:#0c3444}
+.btn{display:inline-block;background:var(--cyan);color:#0d0c0b;font-weight:bold;padding:11px 18px;border-radius:8px;text-decoration:none;margin:5px}
+.btn.secondary{background:transparent;color:var(--text);border:1px solid #ffffff45}.notice{padding:16px;border:1px solid #ffb54155;border-radius:10px;color:var(--muted);background:#1a1815}
 footer{border-top:1px solid var(--line);margin-top:38px;padding:25px 0;text-align:center;color:var(--muted)}
-.lightbox{display:none;position:fixed;inset:0;background:#020b12ed;z-index:20;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox{display:none;position:fixed;inset:0;background:#060504ed;z-index:20;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .lightbox.open{display:flex}.lightbox img{max-width:95vw;max-height:90vh;object-fit:contain}.lightbox button{position:absolute;top:18px;right:20px;border-radius:50%;padding:8px 14px;font-size:24px}
 @media(max-width:650px){nav{padding:12px 0}.gallery{grid-template-columns:1fr}}
 </style><style id="amt-consistent-guide-layout">
-:root{--bg:#071824;--panel:#102838;--panel2:#0c2230;--cyan:#16cce0;--text:#f3f8fc;--muted:#a8bbc8;--line:#ffffff20}
+:root{--bg:#0d0c0b;--panel:#181613;--panel2:#141210;--cyan:#ffb541;--text:#fff6ec;--muted:#beb5ab;--line:#ffffff20}
 body{background:var(--bg)!important;color:var(--text)!important;font:16px/1.65 Arial,Helvetica,sans-serif!important}
 .container{width:min(1080px,92%)!important;margin:auto!important}
 .panel{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:14px!important;padding:24px!important}
@@ -51,21 +51,21 @@ body{background:var(--bg)!important;color:var(--text)!important;font:16px/1.65 A
   <meta property="og:title" content="Create Threshold Guide | A-M-T Revit Toolkit">
   <meta property="og:description" content="Visual guide for the A-M-T Create Threshold Revit command, with screenshots and a practical walkthrough.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/guides/create-threshold.html">
-  <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
-  <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
+  <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
+  <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Create Threshold Guide | A-M-T Revit Toolkit">
   <meta name="twitter:description" content="Visual guide for the A-M-T Create Threshold Revit command, with screenshots and a practical walkthrough.">
-  <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
+  <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 
 <style>
-header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.96)!important;backdrop-filter:blur(12px)}
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(13,12,11,.96)!important;backdrop-filter:blur(12px)}
 html{scroll-padding-top:90px}
 .language-switch{display:inline-flex;align-items:center;gap:7px;margin-inline-start:14px;white-space:nowrap}
-.language-switch button{background:transparent;border:1px solid #16cce055;color:#a8bbc8;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
-.language-switch button.active{background:#16cce0;color:#061923;border-color:#16cce0}
+.language-switch button{background:transparent;border:1px solid #ffb54155;color:#beb5ab;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
+.language-switch button.active{background:#ffb541;color:#0d0c0b;border-color:#ffb541}
 html[dir="rtl"] body{text-align:right}
 html[dir="rtl"] .navlinks,html[dir="rtl"] .links{direction:ltr!important}
 html[dir="rtl"] .navlinks,html[dir="rtl"] .links{flex-direction:row!important}
@@ -75,7 +75,7 @@ html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
 @media(max-width:760px){.language-switch{margin:4px 0 0}}
 
 /* Stable navigation: keep the header layout LTR in both site languages */
-header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.97)!important;backdrop-filter:blur(12px)}
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(13,12,11,.97)!important;backdrop-filter:blur(12px)}
 header nav{direction:ltr!important;flex-direction:row!important; text-align:left!important}
 header nav .brand{direction:ltr!important;order:0!important}
 header nav .navlinks,header nav .links{direction:ltr!important;flex-direction:row!important;order:1!important}
@@ -87,9 +87,9 @@ html{scroll-padding-top:90px}
 <link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/guides/create-threshold.html">
 <link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/guides/create-threshold.html">
 <link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/guides/create-threshold.html">
-<link rel="stylesheet" href="/amt-site.css">
+<link rel="stylesheet" href="/amt-site.css?v=amber1">
 </head><body>
-<header><div class="container"><nav><a class="brand" href="/">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a><a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/create-threshold.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/create-threshold.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
+<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a><a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/create-threshold.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/create-threshold.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
 <main class="container">
 <section class="hero"><div class="eyebrow">A-M-T Command Guide · 14</div><h1>Create Threshold</h1><p>Automatically create threshold floors beneath qualifying doors.</p><span class="pill">Finishes</span><span class="pill">Automated floor creation</span></section>
 <section class="section"><div class="panel"><h2>How the command works</h2><p>Create Threshold checks doors in the selected scope and creates a floor beneath each qualifying door that does not already have a floor under it. You choose the floor type, minimum door width, and scope before running the command.</p><ol><li>Choose the floor type to use for thresholds.</li><li>Set the minimum door width in millimetres.</li><li>Choose Entire project, Active view, or Current selection.</li><li>Click <strong>Create</strong> and review the result report.</li></ol></div></section>

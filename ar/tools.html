@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>أدوات A-M-T | 24 أداة لـ Revit وخادم MCP للذكاء الاصطناعي</title>
 <meta name="description" content="تصفح أوامر A-M-T الـ24 حسب لوحات الشريط: الباراميترات والـ Sheets والأبعاد والحوائط والتشطيبات والتصدير وCODE CHECK وخادم MCP للذكاء الاصطناعي.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<meta name="theme-color" content="#071824">
+<meta name="theme-color" content="#0d0c0b">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1"}
 </script>
 <style>
 :root{
-  --bg:#071824;
-  --panel:#102838;
-  --cyan:#16cce0;
-  --text:#f3f8fc;
-  --muted:#a8bbc8;
+  --bg:#0d0c0b;
+  --panel:#181613;
+  --cyan:#ffb541;
+  --text:#fff6ec;
+  --muted:#beb5ab;
   --line:#ffffff18;
 }
 *{box-sizing:border-box;scroll-behavior:smooth}
@@ -36,7 +36,7 @@ header{
   position:sticky;
   top:0;
   z-index:10;
-  background:#071824ed;
+  background:#0d0c0bed;
   border-bottom:1px solid var(--line);
   backdrop-filter:blur(12px);
 }
@@ -85,12 +85,12 @@ nav{
   padding:13px 25px;
   border-radius:7px;
   background:var(--cyan);
-  color:#061923;
+  color:#0d0c0b;
   font-weight:bold;
   margin:6px;
   transition:transform .2s ease,box-shadow .2s ease;
 }
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #16cce044}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #ffb54144}
 .btn.secondary{
   background:transparent;
   color:var(--text);
@@ -140,7 +140,7 @@ nav{
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  background:linear-gradient(135deg,#102838 0%,#0b3548 55%,#07536a 100%);
+  background:linear-gradient(135deg,#181613 0%,#1c1916 55%,#27231f 100%);
   background-size:150% 150%;
   transition:background-position .45s ease,background-color .45s ease;
 }
@@ -157,7 +157,7 @@ nav{
 
 .tool-card:hover .tool-icon-panel img{
   animation: iconFloat .9s ease-in-out infinite alternate;
-  filter:drop-shadow(0 8px 12px #16cce055);
+  filter:drop-shadow(0 8px 12px #ffb54155);
 }
 
 @keyframes iconFloat{
@@ -211,7 +211,7 @@ nav{
 .doc p{color:var(--muted);margin-bottom:0}
 
 .cta{
-  background:linear-gradient(120deg,#103347,#07536a);
+  background:linear-gradient(120deg,#1e1b18,#27231f);
   padding:55px 25px;
   border-radius:15px;
   text-align:center;
@@ -278,7 +278,7 @@ body { animation: amt-page-enter .45s ease-out both; }
 .gallery-item:hover, .tool-card:hover, .feature-card:hover, .doc:hover, .contact-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 30px #00000030;
-  border-color: #16cce080;
+  border-color: #ffb54180;
 }
 .tool-icon-panel img, .tool-card img, .brand img, .btn {
   transition: transform .28s ease, filter .28s ease, box-shadow .28s ease;
@@ -302,17 +302,17 @@ body { animation: amt-page-enter .45s ease-out both; }
 
 
 /* Tool finder */
-.tool-finder{max-width:920px;margin:0 auto 28px;padding:20px;background:#102838;border:1px solid var(--line);border-radius:13px}
+.tool-finder{max-width:920px;margin:0 auto 28px;padding:20px;background:#181613;border:1px solid var(--line);border-radius:13px}
 .tool-search-wrap{display:block}
-.tool-search-wrap input{width:100%;padding:14px 16px;border-radius:8px;border:1px solid #ffffff30;background:#071824;color:var(--text);font:inherit;outline:none}
-.tool-search-wrap input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #16cce022}
-.tool-search-wrap input::placeholder{color:#8298a7}
+.tool-search-wrap input{width:100%;padding:14px 16px;border-radius:8px;border:1px solid #ffffff30;background:#0d0c0b;color:var(--text);font:inherit;outline:none}
+.tool-search-wrap input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #ffb54122}
+.tool-search-wrap input::placeholder{color:#9a9187}
 .tool-filters{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-.tool-filter{border:1px solid #ffffff2b;border-radius:999px;background:#0a202d;color:var(--muted);padding:8px 13px;font:600 13px Arial, sans-serif;cursor:pointer;transition:all .2s ease}
-.tool-filter:hover,.tool-filter.active{background:#0b5366;border-color:#16cce0;color:#f3f8fc}
+.tool-filter{border:1px solid #ffffff2b;border-radius:999px;background:#12100e;color:var(--muted);padding:8px 13px;font:600 13px Arial, sans-serif;cursor:pointer;transition:all .2s ease}
+.tool-filter:hover,.tool-filter.active{background:#282420;border-color:#ffb541;color:#fff6ec}
 .tool-filter span{display:inline-block;margin-left:5px;color:var(--cyan)}
 .tool-results{margin:12px 2px 0;color:var(--muted);font-size:13px}
-.tool-category{display:inline-block;margin:14px 18px 0;padding:4px 9px;border-radius:999px;background:#0b536633;border:1px solid #16cce044;color:#69e3ef;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.tool-category{display:inline-block;margin:14px 18px 0;padding:4px 9px;border-radius:999px;background:#28242033;border:1px solid #ffb54144;color:#ffb541;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
 .tool-info{padding-top:10px}
 .tool-card[hidden]{display:none!important}
 .tool-empty{grid-column:1/-1;text-align:center;padding:38px 20px;background:var(--panel);border:1px dashed #ffffff35;border-radius:12px;color:var(--muted)}
@@ -326,21 +326,21 @@ body { animation: amt-page-enter .45s ease-out both; }
   <meta property="og:title" content="أدوات A-M-T | 24 أداة لـ Revit وخادم MCP للذكاء الاصطناعي">
   <meta property="og:description" content="تصفح أوامر A-M-T الـ24 حسب لوحات الشريط: الباراميترات والـ Sheets والأبعاد والحوائط والتشطيبات والتصدير وCODE CHECK وخادم MCP للذكاء الاصطناعي.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/ar/tools.html">
-  <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
-  <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
+  <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
+  <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:alt" content="A-M-T — أدوات النمذجة المعمارية لبرنامج Autodesk Revit">
   <meta property="og:locale" content="ar_EG">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="أدوات A-M-T | 24 أداة لـ Revit وخادم MCP للذكاء الاصطناعي">
   <meta name="twitter:description" content="تصفح أوامر A-M-T الـ24 حسب لوحات الشريط: الباراميترات والـ Sheets والأبعاد والحوائط والتشطيبات والتصدير وCODE CHECK وخادم MCP للذكاء الاصطناعي.">
-  <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
+  <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 
 <style>
-header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.96)!important;backdrop-filter:blur(12px)}
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(13,12,11,.96)!important;backdrop-filter:blur(12px)}
 html{scroll-padding-top:90px}
 .language-switch{display:inline-flex;align-items:center;gap:7px;margin-inline-start:14px;white-space:nowrap}
-.language-switch button{background:transparent;border:1px solid #16cce055;color:#a8bbc8;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
-.language-switch button.active{background:#16cce0;color:#061923;border-color:#16cce0}
+.language-switch button{background:transparent;border:1px solid #ffb54155;color:#beb5ab;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
+.language-switch button.active{background:#ffb541;color:#0d0c0b;border-color:#ffb541}
 html[dir="rtl"] body{text-align:right}
 html[dir="rtl"] .navlinks,html[dir="rtl"] .links{direction:ltr!important}
 html[dir="rtl"] .navlinks,html[dir="rtl"] .links{flex-direction:row!important}
@@ -350,7 +350,7 @@ html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
 @media(max-width:760px){.language-switch{margin:4px 0 0}}
 
 /* Stable navigation: keep the header layout LTR in both site languages */
-header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.97)!important;backdrop-filter:blur(12px)}
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(13,12,11,.97)!important;backdrop-filter:blur(12px)}
 header nav{direction:ltr!important;flex-direction:row!important; text-align:left!important}
 header nav .brand{direction:ltr!important;order:0!important}
 header nav .navlinks,header nav .links{direction:ltr!important;flex-direction:row!important;order:1!important}
@@ -363,11 +363,11 @@ html{scroll-padding-top:90px}
 <link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/tools.html">
 <link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/tools.html">
 <link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/tools.html">
-<link rel="stylesheet" href="/amt-site.css">
-<link rel="stylesheet" href="/reference.css">
+<link rel="stylesheet" href="/amt-site.css?v=amber1">
+<link rel="stylesheet" href="/reference.css?v=amber1">
 <script defer src="/reference.js"></script>
 </head><body><header><div class="container"><nav>
-<a class="brand" href="/ar/"><img src="/Assets/A-M-T-LOGO.png" alt="شعار A-M-T"><span>A-M-T</span></a>
+<a class="brand" href="/ar/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" alt="شعار A-M-T"><span>A-M-T</span></a>
 <div class="navlinks">
 <a href="/ar/">الرئيسية</a><a href="/ar/features.html">المميزات</a><a href="/ar/tools.html">الأدوات</a><a href="/ar/mcp.html">MCP</a><a href="/ar/code-check.html">CODE CHECK</a>
 <a href="/ar/gallery.html">المعرض</a><a href="/ar/documentation.html">التوثيق</a><a href="/ar/download.html">تحميل</a><a href="/ar/contact.html">تواصل معنا</a>

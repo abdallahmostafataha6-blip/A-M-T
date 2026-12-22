@@ -1,31 +1,31 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A-M-T · Revit tools, MCP and CODE CHECK</title>
 <meta name="description" content="Explore A-M-T for Revit, the published installer and the 3.1.1 release covering nine MCP integrations and six CODE CHECK sections.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<meta name="theme-color" content="#071824">
+<meta name="theme-color" content="#0d0c0b">
 <meta property="og:type" content="website"><meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
 <meta property="og:title" content="A-M-T · Revit tools, MCP and CODE CHECK"><meta property="og:description" content="Explore A-M-T for Revit, the published installer and the 3.1.1 release covering nine MCP integrations and six CODE CHECK sections.">
 <meta property="og:url" content="https://a-m-t-tools.pages.dev/">
-<meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
+<meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A-M-T · Revit tools, MCP and CODE CHECK">
 <meta name="twitter:description" content="Explore A-M-T for Revit, the published installer and the 3.1.1 release covering nine MCP integrations and six CODE CHECK sections.">
-<meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png">
+<meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1"}
 </script>
 <style>
 :root{
-  --bg:#071824;
-  --panel:#102838;
-  --cyan:#16cce0;
-  --text:#f3f8fc;
-  --muted:#a8bbc8;
+  --bg:#0d0c0b;
+  --panel:#181613;
+  --cyan:#ffb541;
+  --text:#fff6ec;
+  --muted:#beb5ab;
   --line:#ffffff18;
 }
 *{box-sizing:border-box;scroll-behavior:smooth}
@@ -43,7 +43,7 @@ header{
   position:sticky;
   top:0;
   z-index:10;
-  background:#071824ed;
+  background:#0d0c0bed;
   border-bottom:1px solid var(--line);
   backdrop-filter:blur(12px);
 }
@@ -92,12 +92,12 @@ nav{
   padding:13px 25px;
   border-radius:7px;
   background:var(--cyan);
-  color:#061923;
+  color:#0d0c0b;
   font-weight:bold;
   margin:6px;
   transition:transform .2s ease,box-shadow .2s ease;
 }
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #16cce044}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #ffb54144}
 .btn.secondary{
   background:transparent;
   color:var(--text);
@@ -147,7 +147,7 @@ nav{
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  background:linear-gradient(135deg,#102838 0%,#0b3548 55%,#07536a 100%);
+  background:linear-gradient(135deg,#181613 0%,#1c1916 55%,#27231f 100%);
   background-size:150% 150%;
   transition:background-position .45s ease,background-color .45s ease;
 }
@@ -164,7 +164,7 @@ nav{
 
 .tool-card:hover .tool-icon-panel img{
   animation: iconFloat .9s ease-in-out infinite alternate;
-  filter:drop-shadow(0 8px 12px #16cce055);
+  filter:drop-shadow(0 8px 12px #ffb54155);
 }
 
 @keyframes iconFloat{
@@ -218,7 +218,7 @@ nav{
 .doc p{color:var(--muted);margin-bottom:0}
 
 .cta{
-  background:linear-gradient(120deg,#103347,#07536a);
+  background:linear-gradient(120deg,#1e1b18,#27231f);
   padding:55px 25px;
   border-radius:15px;
   text-align:center;
@@ -285,7 +285,7 @@ body { animation: amt-page-enter .45s ease-out both; }
 .gallery-item:hover, .tool-card:hover, .feature-card:hover, .doc:hover, .contact-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 30px #00000030;
-  border-color: #16cce080;
+  border-color: #ffb54180;
 }
 .tool-icon-panel img, .tool-card img, .brand img, .btn {
   transition: transform .28s ease, filter .28s ease, box-shadow .28s ease;
@@ -310,7 +310,7 @@ body { animation: amt-page-enter .45s ease-out both; }
 
 /* Homepage + feature refresh */
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px auto 0}
-.stat-card{background:linear-gradient(145deg,#102838,#0b2636);border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center}
+.stat-card{background:linear-gradient(145deg,#181613,#151311);border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center}
 .stat-card strong{display:block;color:var(--cyan);font-size:clamp(25px,3vw,34px);line-height:1.2}
 .stat-card span{color:var(--muted);font-size:14px}
 .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
@@ -339,8 +339,8 @@ body { animation: amt-page-enter .45s ease-out both; }
 .feature-copy h2{margin:0 0 10px;color:var(--cyan);font-size:24px}
 .feature-copy p{color:var(--muted)}
 .feature-copy .tool-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tool-tags span{font-size:12px;color:#d8faff;background:#0b4051;border:1px solid #16cce044;border-radius:20px;padding:5px 10px}
-.center-cta{text-align:center;background:linear-gradient(120deg,#103347,#07536a);border:1px solid #16cce044;border-radius:15px;padding:42px 22px}
+.tool-tags span{font-size:12px;color:#f4ebe1;background:#201d1a;border:1px solid #ffb54144;border-radius:20px;padding:5px 10px}
+.center-cta{text-align:center;background:linear-gradient(120deg,#1e1b18,#27231f);border:1px solid #ffb54144;border-radius:15px;padding:42px 22px}
 .center-cta p{color:var(--muted)}
 @media(max-width:850px){.showcase-grid{grid-template-columns:1fr 1fr}.intro-grid,.feature-showcase{grid-template-columns:1fr}.feature-showcase:nth-child(even) .feature-image{order:0}}
 @media(max-width:600px){.stats-grid,.showcase-grid{grid-template-columns:1fr}.showcase-card img{height:auto;max-height:240px}.stat-card{padding:17px}}
@@ -364,7 +364,7 @@ body { animation: amt-page-enter .45s ease-out both; }
 
 .language-switch{display:flex;align-items:center;gap:7px;flex-shrink:0;color:var(--muted);font-size:13px}
 .lang-btn{border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-weight:700;padding:7px 9px;border-radius:7px;cursor:pointer}
-.lang-btn:hover,.lang-btn.active{color:var(--cyan);border-color:#16cce055;background:#0b344533}
+.lang-btn:hover,.lang-btn.active{color:var(--cyan);border-color:#ffb54155;background:#1a181533}
 nav{flex-wrap:wrap}
 @media(max-width:700px){.language-switch{align-self:flex-end;margin-top:-4px}}
 html[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}
@@ -375,11 +375,11 @@ html[dir="rtl"] .navlinks,html[dir="rtl"] .hero-actions{direction:rtl}
 
 </style>
 <style>
-header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.96)!important;backdrop-filter:blur(12px)}
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(13,12,11,.96)!important;backdrop-filter:blur(12px)}
 html{scroll-padding-top:90px}
 .language-switch{display:inline-flex;align-items:center;gap:7px;margin-inline-start:14px;white-space:nowrap}
-.language-switch button{background:transparent;border:1px solid #16cce055;color:#a8bbc8;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
-.language-switch button.active{background:#16cce0;color:#061923;border-color:#16cce0}
+.language-switch button{background:transparent;border:1px solid #ffb54155;color:#beb5ab;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
+.language-switch button.active{background:#ffb541;color:#0d0c0b;border-color:#ffb541}
 html[dir="rtl"] body{text-align:right}
 html[dir="rtl"] .navlinks,html[dir="rtl"] .links{direction:ltr!important}
 html[dir="rtl"] .navlinks,html[dir="rtl"] .links{flex-direction:row!important}
@@ -389,35 +389,35 @@ html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
 @media(max-width:760px){.language-switch{margin:4px 0 0}}
 
 /* Stable navigation: keep the header layout LTR in both site languages */
-header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.97)!important;backdrop-filter:blur(12px)}
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(13,12,11,.97)!important;backdrop-filter:blur(12px)}
 header nav{direction:ltr!important;flex-direction:row!important; text-align:left!important}
 header nav .brand{direction:ltr!important;order:0!important}
 header nav .navlinks,header nav .links{direction:ltr!important;flex-direction:row!important;order:1!important}
 header nav .language-switch{direction:ltr!important;unicode-bidi:isolate!important;margin-inline-start:14px!important}
 html{scroll-padding-top:90px}
 @media(max-width:760px){header nav{align-items:center!important;flex-direction:row!important;flex-wrap:wrap!important}header nav .navlinks,header nav .links{flex-direction:row!important;flex-wrap:wrap!important}}
-.cc-spot{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center;background:linear-gradient(135deg,#0f3446,#0b2230);border:1px solid #16cce055;border-radius:18px;padding:32px;box-shadow:0 18px 50px #0006}
-.cc-spot h2{margin:10px 0 12px;font-size:clamp(24px,3vw,32px);line-height:1.25}.cc-spot p{color:#a8bbc8}
+.cc-spot{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center;background:linear-gradient(135deg,#1d1a17,#141210);border:1px solid #ffb54155;border-radius:18px;padding:32px;box-shadow:0 18px 50px #0006}
+.cc-spot h2{margin:10px 0 12px;font-size:clamp(24px,3vw,32px);line-height:1.25}.cc-spot p{color:#beb5ab}
 .cc-spot-img img{width:100%;display:block;border-radius:12px;border:1px solid #ffffff25}
-.cc-first{display:inline-block;padding:7px 14px;border-radius:30px;background:linear-gradient(90deg,#16cce0,#7ef0c8);color:#061923;font-weight:800;font-size:13px}
+.cc-first{display:inline-block;padding:7px 14px;border-radius:30px;background:linear-gradient(90deg,#ffb541,#7ef0c8);color:#0d0c0b;font-weight:800;font-size:13px}
 @media(max-width:860px){.cc-spot{grid-template-columns:1fr;padding:22px}}
 </style>
 <link rel="canonical" href="https://a-m-t-tools.pages.dev/">
 <link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/">
 <link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/">
 <link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/">
-<link rel="stylesheet" href="/amt-site.css">
-<link rel="stylesheet" href="/reference.css">
+<link rel="stylesheet" href="/amt-site.css?v=amber1">
+<link rel="stylesheet" href="/reference.css?v=amber1">
 <script defer src="/reference.js"></script>
 </head><body><header><div class="container"><nav>
-<a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png" alt="A-M-T Logo"><span>A-M-T</span></a>
+<a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" alt="A-M-T Logo"><span>A-M-T</span></a>
 <div class="navlinks">
 <a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a>
 <a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a>
 </div><div class="language-switch" role="group" aria-label="Language"><a href="/" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
 <main>
   <section class="hero container">
-    <img class="hero-banner" src="/Assets/A-M-T-Website-Hero.png" alt="A-M-T MCP and CODE CHECK for multidisciplinary BIM">
+    <div class="amt-hub"><img class="hero-banner" src="/Assets/A-M-T-Website-Hero.png?v=amt-mark-1" alt="A-M-T MCP and CODE CHECK for multidisciplinary BIM"><a href="/mcp.html" aria-label="MCP"></a><a href="/code-check.html" aria-label="CODE CHECK"></a></div>
     <h1>A-M-T · AI-powered engineering toolkit</h1>
     <p>A-M-T brings modeling, documentation, finishes and code checking tools together in one free Revit add-in, with a full MCP server that lets AI apps work inside your model — so BIM teams spend less time on repetitive tasks.</p>
     <div class="hero-actions">

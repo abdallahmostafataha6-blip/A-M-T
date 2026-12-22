@@ -1,43 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Download A-M-T | Architectural Modeling Toolkit</title>
   <meta name="description" content="Download the latest A-M-T release for Autodesk Revit. Explore version information, installation guidance and toolkit details.">
   <meta name="robots" content="index, follow">
   
-  <meta name="theme-color" content="#071824">
+  <meta name="theme-color" content="#0d0c0b">
   <style>
-    :root{--bg:#071824;--panel:#102838;--panel2:#0b2636;--cyan:#16cce0;--text:#f3f8fc;--muted:#a8bbc8;--line:#ffffff18}
+    :root{--bg:#0d0c0b;--panel:#181613;--panel2:#151311;--cyan:#ffb541;--text:#fff6ec;--muted:#beb5ab;--line:#ffffff18}
     *{box-sizing:border-box;scroll-behavior:smooth}
     body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
     a{text-decoration:none;color:inherit}
     .container{width:min(1120px,90%);margin:auto}
-    header{position:sticky;top:0;z-index:10;background:#071824ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    header{position:sticky;top:0;z-index:10;background:#0d0c0bed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
     nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:bold;flex-shrink:0}
     .brand img{width:45px;height:45px;object-fit:contain}
     .navlinks{display:flex;flex-wrap:wrap;gap:25px;color:var(--muted);font-size:14px}
     .navlinks a{white-space:nowrap}.navlinks a:hover,.navlinks a.active{color:var(--cyan)}
     .hero{padding:76px 0 48px;text-align:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #16cce044;border-radius:999px;background:#0b536633;color:#7beaf3;font-size:12px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #ffb54144;border-radius:999px;background:#28242033;color:#ffb541;font-size:12px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase}
     h1{font-size:clamp(34px,5vw,54px);line-height:1.12;margin:18px 0 14px}
     .hero p{max-width:720px;margin:0 auto;color:var(--muted);font-size:18px}
-    .download-panel{max-width:850px;margin:34px auto 0;padding:30px;background:linear-gradient(145deg,#102f40,#0b2636 70%);border:1px solid #16cce044;border-radius:18px;box-shadow:0 22px 60px #0004;text-align:left}
+    .download-panel{max-width:850px;margin:34px auto 0;padding:30px;background:linear-gradient(145deg,#1a1815,#151311 70%);border:1px solid #ffb54144;border-radius:18px;box-shadow:0 22px 60px #0004;text-align:left}
     .release-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
     .release-label{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase}
     .release-title{font-size:25px;font-weight:bold;margin:4px 0}
     .release-sub{color:var(--muted);font-size:14px}
-    .version-pill{white-space:nowrap;padding:7px 12px;border:1px solid #16cce055;background:#073747;border-radius:8px;color:#8af1f7;font-weight:bold}
+    .version-pill{white-space:nowrap;padding:7px 12px;border:1px solid #ffb54155;background:#1a1815;border-radius:8px;color:#ffb541;font-weight:bold}
     .download-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:25px auto 0;width:100%;text-align:center;}
-    .download-actions .btn{margin:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border-radius:8px;background:var(--cyan);color:#061923;font-weight:bold;transition:transform .2s,box-shadow .2s}
-    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #16cce044}
+    .download-actions .btn{margin:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border-radius:8px;background:var(--cyan);color:#0d0c0b;font-weight:bold;transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #ffb54144}
     .btn.secondary{background:transparent;color:var(--text);border:1px solid #ffffff45}
-    .release-note{margin:14px auto 0;color:#91a8b7;font-size:12px;text-align:center;max-width:620px;}
+    .release-note{margin:14px auto 0;color:#a9a096;font-size:12px;text-align:center;max-width:620px;}
     .meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px auto 0;max-width:850px}
     .meta-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:17px;text-align:center}
     .meta-card strong{display:block;color:var(--cyan);font-size:22px}
@@ -48,7 +48,7 @@
     .section-heading p{color:var(--muted);margin:0}
     .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:23px}
-    .card-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:#0b536633;color:var(--cyan);font-size:21px;margin-bottom:15px}
+    .card-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:#28242033;color:var(--cyan);font-size:21px;margin-bottom:15px}
     .card h3{margin:0 0 8px;font-size:18px}
     .card p{margin:0;color:var(--muted);font-size:14px}
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
@@ -56,8 +56,8 @@
     .step:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--cyan);font-size:13px;font-weight:bold;letter-spacing:1px;margin-bottom:12px}
     .step h3{margin:0 0 7px;font-size:17px}
     .step p{margin:0;color:var(--muted);font-size:14px}
-    .note{max-width:850px;margin:22px auto 0;padding:17px 19px;border-left:3px solid var(--cyan);background:#0b2b3a;border-radius:0 9px 9px 0;color:var(--muted);font-size:14px}
-    .final-cta{padding:38px 24px;text-align:center;border:1px solid #16cce044;border-radius:15px;background:linear-gradient(120deg,#103347,#07536a)}
+    .note{max-width:850px;margin:22px auto 0;padding:17px 19px;border-left:3px solid var(--cyan);background:#171512;border-radius:0 9px 9px 0;color:var(--muted);font-size:14px}
+    .final-cta{padding:38px 24px;text-align:center;border:1px solid #ffb54144;border-radius:15px;background:linear-gradient(120deg,#1e1b18,#27231f)}
     .final-cta h2{margin:0 0 8px}.final-cta p{color:var(--muted);margin:0 0 20px}
     footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);text-align:center;font-size:14px}
     footer p{margin:5px 0}
@@ -68,11 +68,11 @@
   </style>
 
 <style>
-header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.96)!important;backdrop-filter:blur(12px)}
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(13,12,11,.96)!important;backdrop-filter:blur(12px)}
 html{scroll-padding-top:90px}
 .language-switch{display:inline-flex;align-items:center;gap:7px;margin-inline-start:14px;white-space:nowrap}
-.language-switch button{background:transparent;border:1px solid #16cce055;color:#a8bbc8;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
-.language-switch button.active{background:#16cce0;color:#061923;border-color:#16cce0}
+.language-switch button{background:transparent;border:1px solid #ffb54155;color:#beb5ab;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
+.language-switch button.active{background:#ffb541;color:#0d0c0b;border-color:#ffb541}
 html[dir="rtl"] body{text-align:right}
 html[dir="rtl"] .navlinks,html[dir="rtl"] .links{direction:ltr!important}
 html[dir="rtl"] .navlinks,html[dir="rtl"] .links{flex-direction:row!important}
@@ -82,7 +82,7 @@ html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
 @media(max-width:760px){.language-switch{margin:4px 0 0}}
 
 /* Stable navigation: keep the header layout LTR in both site languages */
-header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(7,24,36,.97)!important;backdrop-filter:blur(12px)}
+header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(13,12,11,.97)!important;backdrop-filter:blur(12px)}
 header nav{direction:ltr!important;flex-direction:row!important; text-align:left!important}
 header nav .brand{direction:ltr!important;order:0!important}
 header nav .navlinks,header nav .links{direction:ltr!important;flex-direction:row!important;order:1!important}
@@ -94,13 +94,13 @@ html{scroll-padding-top:90px}
 <link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/download.html">
 <link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/download.html">
 <link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/download.html">
-<link rel="stylesheet" href="/amt-site.css">
-<link rel="stylesheet" href="/reference.css">
+<link rel="stylesheet" href="/amt-site.css?v=amber1">
+<link rel="stylesheet" href="/reference.css?v=amber1">
 <script defer src="/reference.js"></script>
 </head>
 <body>
 <header><div class="container"><nav>
-  <a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png" alt="A-M-T Logo"><span>A-M-T</span></a>
+  <a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" alt="A-M-T Logo"><span>A-M-T</span></a>
   <div class="navlinks">
     <a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a>
     <a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a>
