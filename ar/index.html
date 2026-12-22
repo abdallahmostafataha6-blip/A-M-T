@@ -409,6 +409,8 @@ html{scroll-padding-top:90px}
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 <link rel="stylesheet" href="/reference.css?v=amber1">
 <script defer src="/reference.js"></script>
+<link rel="stylesheet" href="/examples.css">
+<script defer src="/examples.js"></script>
 </head><body><header><div class="container"><nav>
 <a class="brand" href="/ar/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" alt="شعار A-M-T"><span>A-M-T</span></a>
 <div class="navlinks">
@@ -421,12 +423,78 @@ html{scroll-padding-top:90px}
     <h1>A-M-T · أدوات هندسية بالذكاء الاصطناعي</h1>
     <p>يجمع A-M-T أدوات النمذجة والتوثيق والتشطيبات ومراجعة الكود في إضافة مجانية واحدة لـ Revit، مع خادم MCP كامل يتيح لتطبيقات الذكاء الاصطناعي العمل داخل الموديل — ليقضي فريق الـ BIM وقتًا أقل في المهام المتكررة.</p>
     <div class="hero-actions">
+      <a class="btn secondary" href="#examples">جرّب الأمثلة السبعة</a>
       <a class="btn secondary" href="https://github.com/abdallahmostafataha6-blip/A-M-T" target="_blank" rel="noopener noreferrer">عرض المشروع على GitHub ↗</a>
       <a class="btn" href="/ar/download.html">تحميل ZIP لإصدار 3.1.2</a>
       <a class="btn secondary" href="/ar/tools.html">استكشف الأدوات الـ24</a>
     </div>
   </section>
 
+<section id="examples" class="container lab">
+<div class="lab-intro"><h2>سبع طرق لاستخدام A-M-T</h2><p>اختار مهمة وانسخ الطلب للمساعد المتصل بالبرنامج. نسخ الطلب لوحده مش بيشغّله.</p></div>
+<div class="lab-layout"><div class="lab-menu" role="group" aria-label="سبع طرق لاستخدام A-M-T"><a href="#teach-workflow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v14H3z M7 9h4M7 13h3 M16 16l4-4 2 2-4 4-3 1z"/></svg><span>علّم المساعد خطوات شغلك</span></a>
+<a href="#project-memory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6l2 2h8v13H4z M8 11h8M8 15h5"/></svg><span>ذاكرة المشروع</span></a>
+<a href="#saved-tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z M9 8h6M9 11h4"/></svg><span>الأدوات المحفوظة</span></a>
+<a href="#extract-style"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z M2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>استخراج أسلوب المكتب</span></a>
+<a href="#dry-run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>معاينة التغييرات</span></a>
+<a href="#ai-code-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 14l3 3 5-6"/></svg><span>فحص الكود بالذكاء الاصطناعي</span></a>
+<a href="#nine-apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6H9z M2 15h6v6H2z M16 15h6v6h-6z M12 9v3M5 15v-3h14v3"/></svg><span>9 برامج · 263 عملية</span></a></div><div class="lab-content"><article id="teach-workflow" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">01 / 07</span><strong>علّم المساعد خطوات شغلك</strong></div>
+<h3>علّم المساعد إزاي بتحط الأبعاد على البلان</h3><p>سجّل مهمة واحدة بتعملها يدويًا في Revit. المساعد بيشوف العناصر اللي اتغيّرت. اشرح له سبب اختيار المراجع عشان يضمّن قراراتك في مسودة الخطوة.</p>
+<ol><li>ابدأ التسجيل على نسخة تجريبية. حط سلسلة أبعاد واحدة بإيدك، وبعدها وقّف التسجيل وراجع التغييرات.</li><li>حدّد المحاور المستخدمة والفتحات اللي لازم يتخطّاها. اطلب مسودة فيها اختبار يمنع تكرار الأبعاد.</li><li>اختبر المسودة على مشهد تاني. لو الاختبار فشل، تغييرات الخطوة بترجع. راجع النتيجة قبل اعتمادها ليك أو للمكتب.</li></ol>
+<div class="lab-example"><strong>جرّب الطلب ده</strong><p>ابدأ تسجيل طريقة وضع الأبعاد في المشهد التجريبي ده. استنى لحد ما أخلص، وبعدها اسألني اخترت أنهي مراجع وليه. جهّز مسودة خطوة قابلة للتكرار فيها اختبار للأبعاد المكررة، من غير تشغيل أو اعتماد.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_teach_watch</code><code>amt_workflow_save</code><code>amt_workflow_plan</code><code>amt_workflow_run</code></div>
+<a class="lab-link" href="/ar/mcp.html#learn">افتح دليل MCP</a>
+</article>
+<article id="project-memory" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">02 / 07</span><strong>ذاكرة المشروع</strong></div>
+<h3>اعرف إيه اللي مأخّر تسليم اللوحات</h3><p>سجل المشروع بيجمع مرحلة التسليم ومستوى التطوير (LOD) والتخصصات واللوحات المطلوبة والقرارات. لو المشروع مقفول، هتشوف آخر فحص محفوظ وتاريخه.</p>
+<ol><li>افتح Project setup and progress من MCP Host. راجع بيانات المشروع واتفق على قائمة اللوحات قبل الحفظ.</li><li>اطلب اللوحات الناقصة والفحوصات المتبقية والخطوة الجاية. وصول اللوحة لـ90% معناه إنها اجتازت الفحوصات. اعتماد المهندس بيوصلها لـ100%.</li><li>راجع مين صاحب كل قرار. خلي اقتراحات المساعد مبدئية لحد ما المهندس يعتمدها.</li></ol>
+<div class="lab-example"><strong>جرّب الطلب ده</strong><p>اقرأ قائمة تسليم المشروع. لكل لوحة معمارية ناقصة، اعرض نسبة الإنجاز والفحص المتبقي والمهمة الجاية. افصل اللوحات المستنية اعتماد عن اللوحات اللي محتاجة شغل، من غير تعديل السجل.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_project_status</code><code>amt_project_setup</code></div>
+<a class="lab-link" href="/ar/mcp.html#learn">افتح دليل MCP</a>
+</article>
+<article id="saved-tools" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">03 / 07</span><strong>الأدوات المحفوظة</strong></div>
+<h3>استخدم أداة ترقيم الأبواب في دور جديد</h3><p>حوّل السكربت الناجح لأداة باسم واضح. بعد تلات مرات تشغيل ناجحة ممكن A-M-T يقترح حفظه، والقرار ليك.</p>
+<ol><li>راجع السكربت وخلي الدور وبادئة الترقيم مدخلات متغيرة عشان تعيد استخدام نفس المنطق.</li><li>بعد الموافقة، افتح Saved Tools في MCP Host لمراجعة الوصف وعدد مرات الاستخدام. السجلات المحمية مرتبطة بحساب ويندوز بتاعك.</li><li>راجع الأرقام الموجودة وعاين الترقيم المقترح. تقدر تعدّل الأداة المحفوظة أو تحذفها بشكل مستقل.</li></ol>
+<div class="lab-example"><strong>جرّب الطلب ده</strong><p>اعرض أدوات ترقيم الأبواب المحفوظة عندي. لو فيه أداة بتقبل الدور والبادئة، عاين الدور التاني بالبادئة D2-. اعرض الرقم القديم والمقترح وعلّم على التعارضات. توقف قبل التنفيذ.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_list_saved_tools</code><code>amt_save_tool</code><code>amt_run_saved_tool</code><code>amt_patch_tool</code><code>amt_delete_saved_tool</code></div>
+<a class="lab-link" href="/ar/mcp.html#save-tools">افتح دليل MCP</a>
+</article>
+<article id="extract-style" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">04 / 07</span><strong>استخراج أسلوب المكتب</strong></div>
+<h3>استخرج معايير الرسم من مشروع مكتمل</h3><p>افحص مشروع مرجعي عشان تعرف الاختيارات المتكررة. النتيجة بتعرض عدد مرات ظهور كل اختيار، فتقدر تفرّق بين أسلوب المكتب والحالات الاستثنائية.</p>
+<ol><li>اختار annotation لإطارات اللوحات وقوالب المشاهد والمقاييس والوسوم والأبعاد. اختار model لأنواع الحوائط والتشطيبات والمناسيب والخامات.</li><li>مثلًا، لو 18 من 20 بلان بنفس المقياس، راجع الاتنين الباقيين قبل اقتراح معيار موحّد.</li><li>الاستخراج بيقرأ المشروع فقط. راجع القواعد اللي عايز تحفظها وحدّد إذا كانت ليك أو للمكتب كله.</li></ol>
+<div class="lab-example"><strong>جرّب الطلب ده</strong><p>اقرأ أسلوب التوثيق في المشروع المكتمل ده. جمّع البلانات حسب المقياس وقالب المشهد، واحسب تكرار كل مجموعة واعرض الاستثناءات. اقترح معيار من غير حفظ.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_extract_style</code><code>amt_project_setup</code></div>
+<a class="lab-link" href="/ar/mcp.html#learn">افتح دليل MCP</a>
+</article>
+<article id="dry-run" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">05 / 07</span><strong>معاينة التغييرات</strong></div>
+<h3>عاين تعديل مجموعة عناصر قبل اعتماده</h3><p>في التعديلات المدعومة، Revit بيجرّب التغيير وبيرجعه. المعاينة منفصلة عن الصلاحيات. ابدأ بنسخة تجريبية وخلّي طلب الموافقة مفعّل.</p>
+<ol><li>اقرأ معرّفات العناصر والقيم الحالية. احصر التعديل المقترح في الأبواب اللي خانة Comments فيها فاضية.</li><li>اطلب معاينة وتأكد من ظهور preview_rolled_back. راجع العناصر المتأثرة والتحذيرات وأي حذف لعناصر مرتبطة.</li><li>بعد الموافقة، استخدم نفس المدخلات برمز الخطة لمرة واحدة خلال 30 دقيقة. لو الموديل اتغيّر اعمل معاينة جديدة. اقرأ القيم بعد التنفيذ.</li></ol>
+<div class="lab-example"><strong>جرّب الطلب ده</strong><p>عاين كتابة «مراجعة الإكسسوارات» في Comments لأبواب الدور الأول اللي الخانة فيها فاضية. اعرض المعرّفات والقيم قبل وبعد والتحذيرات. ارجع عن التجربة واستنى موافقتي.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_query_elements</code><code>amt_batch_set_parameter</code></div>
+<a class="lab-link" href="/ar/mcp.html#preview">افتح دليل MCP</a>
+</article>
+<article id="ai-code-check" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">06 / 07</span><strong>فحص الكود بالذكاء الاصطناعي</strong></div>
+<h3>اربط نتيجة الفحص بالعنصر وبند الكود</h3><p>شغّل فحص للقراءة في موديل التخصص. اختار المعماري أو الإنشائي أو الكهرباء أو التكييف والتهوية أو الصحي أو جودة الموديل. القواعد المتاحة بتعتمد على التخصص وإصدار الكود.</p>
+<ol><li>حدّد الكود واستخدام المبنى والأدوار والبنود. لو هتفحص عناصر خرسانية، اتأكد من إصدار الكود الإنشائي.</li><li>جمّع النتائج المتشابهة. قارن القيم الموجودة بالمطلوبة، وراجع معرّفات العناصر والبنود والمصادر وعلامات القواعد المبدئية.</li><li>افصل Review وNot checked عن Pass. اطلب البيانات الناقصة وحل مقترح، وخلي المهندس يراجع الأدلة قبل أي تعديل.</li></ol>
+<div class="lab-example"><strong>جرّب الطلب ده</strong><p>شغّل الفحص المعماري بالكود السعودي على الموديل السكني ده. جمّع النتائج حسب القاعدة واعرض المعرّفات والقيم المقاسة والمطلوبة والمصادر. افصل البنود اللي ما اتفحصتش واقترح خطوات المراجعة من غير تعديل الموديل.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_code_check</code><code>amt_get_job_result</code></div>
+<a class="lab-link" href="/ar/code-check.html#ai">استكشف CODE CHECK</a>
+</article>
+<article id="nine-apps" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">07 / 07</span><strong>9 برامج · 263 عملية</strong></div>
+<h3>قارن حصر Revit بجدول Excel</h3><p>الكتالوج فيه 263 عملية موزعة على تسعة برامج. كل برنامج محتاج اتصال مستقل. للمثال ده استخدم مساعد متصل بالبرنامجين.</p><div class="lab-apps" dir="ltr"><b>Revit · 70</b><b>AutoCAD · 48</b><b>3ds Max · 34</b><b>Navisworks · 40</b><b>ETABS · 30</b><b>SAFE · 30</b><b>Excel · 4</b><b>Word · 3</b><b>PowerPoint · 4</b></div>
+<ol><li>اتأكد من موديل Revit وملف Excel وورقة العمل المفتوحة. راجع تطابق أسماء الأدوار وأنواع الأبواب في القائمتين.</li><li>احصر أبواب Revit حسب الدور والنوع. اقرأ النطاق المقابل في Excel وراجع التكرارات وقارن الإجماليات بنفس التقسيم.</li><li>راجع الفروق في المحادثة قبل الكتابة. لو وافقت بعد كده على تعديل Excel، احتفظ بالقيم القديمة عشان تقدر ترجعها.</li></ol>
+<div class="lab-example"><strong>جرّب الطلب ده</strong><p>اتأكد من الملفين الأول. قارن عدد أبواب Revit بالنطاق A2:C100 في ورقة Doors في Excel. طابق الدور والنوع واعرض الفروق والصفوف غير المتطابقة. سيب الملفين من غير تعديل.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_query_elements</code><code>excel_status</code><code>excel_read</code></div>
+<a class="lab-link" href="/ar/mcp.html#tools">ابحث في الـ263 عملية</a>
+</article></div></div>
+</section>
   <section class="section container">
     <div class="stats-grid">
       <div class="stat-card"><strong>24</strong><span>أدوات Revit متكاملة</span></div>

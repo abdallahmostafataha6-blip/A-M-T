@@ -409,6 +409,8 @@ html{scroll-padding-top:90px}
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 <link rel="stylesheet" href="/reference.css?v=amber1">
 <script defer src="/reference.js"></script>
+<link rel="stylesheet" href="/examples.css">
+<script defer src="/examples.js"></script>
 </head><body><header><div class="container"><nav>
 <a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" alt="A-M-T Logo"><span>A-M-T</span></a>
 <div class="navlinks">
@@ -421,12 +423,78 @@ html{scroll-padding-top:90px}
     <h1>A-M-T · AI-powered engineering toolkit</h1>
     <p>A-M-T brings modeling, documentation, finishes and code checking tools together in one free Revit add-in, with a full MCP server that lets AI apps work inside your model — so BIM teams spend less time on repetitive tasks.</p>
     <div class="hero-actions">
+      <a class="btn secondary" href="#examples">Try the 7 examples</a>
       <a class="btn secondary" href="https://github.com/abdallahmostafataha6-blip/A-M-T" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
       <a class="btn" href="/download.html">Download 3.1.2 ZIP</a>
       <a class="btn secondary" href="/tools.html">Explore 24 Tools</a>
     </div>
   </section>
 
+<section id="examples" class="container lab">
+<div class="lab-intro"><h2>Seven ways to use A-M-T</h2><p>Choose a task and copy its prompt into your connected AI assistant. Copying a prompt does not run it.</p></div>
+<div class="lab-layout"><div class="lab-menu" role="group" aria-label="Seven ways to use A-M-T"><a href="#teach-workflow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v14H3z M7 9h4M7 13h3 M16 16l4-4 2 2-4 4-3 1z"/></svg><span>Teach AI Your Workflow</span></a>
+<a href="#project-memory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6l2 2h8v13H4z M8 11h8M8 15h5"/></svg><span>Project Memory</span></a>
+<a href="#saved-tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z M9 8h6M9 11h4"/></svg><span>Saved Tools</span></a>
+<a href="#extract-style"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z M2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>Extract Style</span></a>
+<a href="#dry-run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Dry Run</span></a>
+<a href="#ai-code-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 14l3 3 5-6"/></svg><span>CODE CHECK with AI</span></a>
+<a href="#nine-apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6H9z M2 15h6v6H2z M16 15h6v6h-6z M12 9v3M5 15v-3h14v3"/></svg><span>9 apps · 263 operations</span></a></div><div class="lab-content"><article id="teach-workflow" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">01 / 07</span><strong>Teach AI Your Workflow</strong></div>
+<h3>Teach the assistant how you dimension a plan</h3><p>Record one manual task in Revit. The assistant can see which elements changed. Explain why you picked those references so the draft includes your design decisions.</p>
+<ol><li>Start recording on a test copy. Place one dimension chain by hand, then stop and review the changes.</li><li>Specify which grids to use and which openings to skip. Ask for a draft with a check for duplicate dimensions.</li><li>Test the draft on a second view. A failed check rolls back that step. Confirm the result before saving it for yourself or the office.</li></ol>
+<div class="lab-example"><strong>Try this prompt</strong><p>Start watching my dimensioning in this test view. Wait for me to finish, then ask which references I used and why. Draft a reusable step with a duplicate check. Do not run or approve it yet.</p><button class="ref-copy" type="button" aria-live="polite">Copy</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_teach_watch</code><code>amt_workflow_save</code><code>amt_workflow_plan</code><code>amt_workflow_run</code></div>
+<a class="lab-link" href="/mcp.html#learn">Open the MCP guide</a>
+</article>
+<article id="project-memory" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">02 / 07</span><strong>Project Memory</strong></div>
+<h3>Find out what is holding up a drawing package</h3><p>The project record brings together the delivery stage, level of development (LOD), disciplines, required sheets and decisions. A closed project shows its last recorded scan.</p>
+<ol><li>Open Project setup and progress in MCP Host. Check the brief and agree on the sheet list before saving.</li><li>Ask for unfinished sheets, missing checks and the next step. A sheet at 90% has passed checks. Engineer approval brings it to 100%.</li><li>Review who made each decision. Keep assistant suggestions provisional until the engineer confirms them.</li></ol>
+<div class="lab-example"><strong>Try this prompt</strong><p>Read the delivery list for this project. For each unfinished architectural sheet, show its progress, the missing check and the next task. Separate pending approvals from missing work. Do not change the record.</p><button class="ref-copy" type="button" aria-live="polite">Copy</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_project_status</code><code>amt_project_setup</code></div>
+<a class="lab-link" href="/mcp.html#learn">Open the MCP guide</a>
+</article>
+<article id="saved-tools" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">03 / 07</span><strong>Saved Tools</strong></div>
+<h3>Reuse a door numbering routine on a new floor</h3><p>Turn a successful script into a named tool. After three successful runs A-M-T may suggest saving it. You decide whether to keep it.</p>
+<ol><li>Review the script and make the level and prefix inputs so you can reuse the logic without rewriting it.</li><li>After approval, open Saved Tools in MCP Host to see descriptions and use counts. Protected records stay under your Windows account.</li><li>Check for existing numbers and preview the proposed mapping. You can patch or remove the saved tool separately.</li></ol>
+<div class="lab-example"><strong>Try this prompt</strong><p>List my saved door numbering tools. If one accepts a level and prefix, preview Level 2 with prefix D2-. Show old and proposed numbers and flag conflicts. Stop before applying any changes.</p><button class="ref-copy" type="button" aria-live="polite">Copy</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_list_saved_tools</code><code>amt_save_tool</code><code>amt_run_saved_tool</code><code>amt_patch_tool</code><code>amt_delete_saved_tool</code></div>
+<a class="lab-link" href="/mcp.html#save-tools">Open the MCP guide</a>
+</article>
+<article id="extract-style" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">04 / 07</span><strong>Extract Style</strong></div>
+<h3>Read drawing standards from a finished project</h3><p>Scan a reference model for repeated conventions. The result shows how often each choice appears so you can distinguish common practice from an exception.</p>
+<ol><li>Choose annotation for title blocks, view templates, scales, tags and dimensions. Choose model for wall types, finishes, levels and materials.</li><li>For example, if 18 of 20 plans use the same scale, inspect the other two before proposing a standard.</li><li>Extraction only reads the project. Confirm the conventions you want to save and decide whether they apply to you or the whole office.</li></ol>
+<div class="lab-example"><strong>Try this prompt</strong><p>Read the annotation style in this completed project. Group plans by scale and view template, count each combination and list exceptions. Suggest a standard without saving it.</p><button class="ref-copy" type="button" aria-live="polite">Copy</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_extract_style</code><code>amt_project_setup</code></div>
+<a class="lab-link" href="/mcp.html#learn">Open the MCP guide</a>
+</article>
+<article id="dry-run" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">05 / 07</span><strong>Dry Run</strong></div>
+<h3>Preview a batch edit before it reaches the model</h3><p>For supported edits, Revit tries the change and rolls it back. Preview and permission settings are independent. Start on a test copy and keep approval enabled.</p>
+<ol><li>Read the target IDs and current values. Limit the proposed change to doors with an empty Comments field.</li><li>Request a dry run. Check for preview_rolled_back, affected elements, warnings and dependent deletions.</li><li>If approved, repeat the same inputs with the single-use plan token within 30 minutes. Preview again if the model changed. Read back the final values.</li></ol>
+<div class="lab-example"><strong>Try this prompt</strong><p>Preview setting Comments to “Check hardware” on Level 1 doors with blank comments. Show IDs, before and after values, and any warnings. Roll back the preview and wait for my approval.</p><button class="ref-copy" type="button" aria-live="polite">Copy</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_query_elements</code><code>amt_batch_set_parameter</code></div>
+<a class="lab-link" href="/mcp.html#preview">Open the MCP guide</a>
+</article>
+<article id="ai-code-check" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">06 / 07</span><strong>CODE CHECK with AI</strong></div>
+<h3>Trace a finding back to its element and rule</h3><p>Run a read-only check in the relevant model. Choose architecture, structure, electrical, HVAC, plumbing or model quality. The available rules depend on the section and code edition.</p>
+<ol><li>Select the code, building use, levels and topics. Confirm the structural edition when checking concrete elements.</li><li>Group similar findings. Compare the modeled and required values, then inspect IDs, clauses, sources and draft flags.</li><li>Keep Review and Not checked separate from Pass. Ask for missing inputs and a proposed fix. The engineer reviews the evidence before any edit.</li></ol>
+<div class="lab-example"><strong>Try this prompt</strong><p>Run the Saudi architectural check on this residential model. Group findings by rule and show affected IDs, measured values, requirements and sources. List unchecked items separately and suggest next steps without editing the model.</p><button class="ref-copy" type="button" aria-live="polite">Copy</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_code_check</code><code>amt_get_job_result</code></div>
+<a class="lab-link" href="/code-check.html#ai">Explore CODE CHECK</a>
+</article>
+<article id="nine-apps" tabindex="-1">
+<div class="lab-meta"><span dir="ltr">07 / 07</span><strong>9 apps · 263 operations</strong></div>
+<h3>Compare a Revit takeoff with an Excel schedule</h3><p>The catalog covers 263 operations across nine programs. Each program needs its own connection. Use a client with access to both programs for the example below.</p><div class="lab-apps" dir="ltr"><b>Revit · 70</b><b>AutoCAD · 48</b><b>3ds Max · 34</b><b>Navisworks · 40</b><b>ETABS · 30</b><b>SAFE · 30</b><b>Excel · 4</b><b>Word · 3</b><b>PowerPoint · 4</b></div>
+<ol><li>Confirm the open Revit model and the Excel workbook and sheet. Check that the two lists use the same level names and door types.</li><li>Count Revit doors by level and type. Read the matching Excel range, check duplicates and compare totals using the same grouping.</li><li>Review differences in chat before writing. Keep the previous cell values for recovery if you later approve a write to Excel.</li></ol>
+<div class="lab-example"><strong>Try this prompt</strong><p>Confirm both files first. Compare door counts in Revit with cells A2:C100 on the Doors sheet in Excel. Match level and type, report differences and unmatched rows, and leave both files unchanged.</p><button class="ref-copy" type="button" aria-live="polite">Copy</button></div>
+<div class="lab-ops" dir="ltr"><code>amt_query_elements</code><code>excel_status</code><code>excel_read</code></div>
+<a class="lab-link" href="/mcp.html#tools">Search all 263 operations</a>
+</article></div></div>
+</section>
   <section class="section container">
     <div class="stats-grid">
       <div class="stat-card"><strong>24</strong><span>Integrated Revit tools</span></div>
