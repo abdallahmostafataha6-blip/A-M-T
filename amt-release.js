@@ -1,6 +1,6 @@
 /*
   A-M-T site: release data, read live from GitHub Releases. Nothing to edit on the site for a new version:
-  publish a GitHub Release with the A-M-T-Setup-<version>.exe and its notes, and every page follows.
+  publish a GitHub Release with the A-M-T-Setup-<version>.zip or .exe and its notes, and every page follows.
 
   Add to a page:  <script src="/amt-release.js" defer></script>
   Then mark elements:
@@ -29,7 +29,7 @@
   var REPO = 'abdallahmostafataha6-blip/A-M-T';
   var API = 'https://api.github.com/repos/' + REPO + '/releases';
   var RELEASES = 'https://github.com/' + REPO + '/releases';
-  var CACHE_KEY = 'amt-github-releases-v3';
+  var CACHE_KEY = 'amt-github-releases-v311';
   var TTL = 30 * 60 * 1000;
 
   function isAr() { return (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0; }
@@ -118,6 +118,7 @@
     for (var i = 0; i < assets.length; i++) {
       var a = assets[i];
       if (a.state && a.state !== 'uploaded') continue;
+      if (/^A-M-T-Setup-[0-9.]+\.zip$/i.test(a.name || "")) return a;
       if (!/\.exe$/i.test(a.name || '')) continue;
       if (!best || /^A-M-T-Setup/i.test(a.name)) best = a;
     }
@@ -218,7 +219,7 @@
           total += r.count;
           all.push(r);
         }
-        if (!all.length) throw new Error('no release');
+        if (!all.length || !all.some(function (x) { return compareVersions(x.version, '3.1.1') >= 0; })) throw new Error('no release');
         all.sort(function (a, b) { return compareVersions(b.version, a.version) || String(b.date).localeCompare(String(a.date)); });
         data = { latest: all[0], all: all, total: total, counts: false };   // download counts are not shown to visitors
         saveCache();
@@ -235,7 +236,7 @@
       var en = (j.notes || []).map(function (s) { return '- ' + s; }).join('\n');
       var ar = (j.notes_ar || []).map(function (s) { return '- ' + s; }).join('\n');
       var latest = { version: j.version, title: 'A-M-T ' + j.version, body: en + (ar ? '\n\n---\n\n' + ar : ''), date: j.released,
-                     url: j.release_url || RELEASES, download: j.installer, size: j.size, count: 0, sha256: j.sha256 || '' };
+                     url: j.release_url || RELEASES, download: j.package_url || j.installer, size: j.size, count: 0, sha256: j.sha256 || '' };
       if (!data) { data = { latest: latest, all: [latest], total: 0, counts: false }; apply(); }
     });
   }

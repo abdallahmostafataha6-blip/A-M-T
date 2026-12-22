@@ -40,3 +40,5 @@
 html[dir=rtl] .ref h1,html[dir=rtl] .ref h2,html[dir=rtl] .ref h3{line-height:1.5}
 @media(max-width:600px){.ref{margin-block:24px}.ref .ref-grid{gap:10px}.ref .ref-card{padding:17px}.ref .ref-lead p{font-size:16px}.ref section{margin-block:32px}.ref .ref-links a{font-size:14px}.ref .ref-filters>*{flex-basis:100%}}
 @media(max-width:950px){body:has(.ref) header{position:static!important}.ref section,.ref [id]{scroll-margin-top:12px}}
+
+.amt-release-notes,.amt-sha,.release-note{overflow-wrap:anywhere}

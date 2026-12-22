@@ -23,11 +23,16 @@
 
 ---
 
-## A-M-T 3.1.1 documentation preview
+## A-M-T 3.1.1 · Manual ZIP installation
 
-The guides below describe the 3.1.1 build. [GitHub Releases](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest) determines which installer is available. Check the installed version before following the examples.
+[Download A-M-T-Setup-3.1.1.zip](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/download/V.3.1.1/A-M-T-Setup-3.1.1.zip) · [Release notes](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/tag/V.3.1.1)
 
-المراجع دي بتشرح نسخة 3.1.1. راجع رقم الإصدار المنشور قبل التحميل، لأن بعض الأدوات ممكن تختلف عن النسخة المثبتة عندك.
+**Manual installation required.** Download the ZIP under Assets, extract it, then run the included setup. Select A-M-T for Revit and A-M-T MCP separately. Choose “Add or change something” to review integrations when upgrading.
+
+**التثبيت اليدوي مطلوب.** نزّل الحزمة من الرابط وفك الضغط وشغّل المثبّت. اختار أدوات Revit ومكوّن MCP بشكل منفصل. للتحديث ومراجعة المكوّنات اختار Add or change something.
+
+ZIP SHA-256 · `376574f7d44ee3b0cd30c3c5183fef0b53dd4a614895b4c36d1a44357481a290`
+
 
 | Guide | English | العربية |
 |---|---|---|
@@ -59,9 +64,9 @@ Compare measured and required values and review missing model or analysis inputs
 
 ## Install
 
-1. Download **A-M-T-Setup** from the [latest release](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest).
-2. Verify the installer against the published release, close the target applications and run the setup.
-3. Open Revit and use the **A-M-T** tab. Later updates: **Settings → Check for Updates** inside Revit.
+1. Download the setup ZIP. The automatic Source code links are for the website.
+2. Verify its SHA-256, close the target apps, extract all files and run the included EXE. The publisher certificate is self-signed.
+3. Choose the components and programs you use. Reopen Revit and your AI client to verify the installation.
 
 Full steps: [installation guide](https://a-m-t-tools.pages.dev/guides/installation.html).
 
@@ -110,7 +115,7 @@ This repository holds the website (Cloudflare Pages deploys it from `main`) and 
 
 1. Build the setup (`build.ps1` in the add-in project).
 2. On GitHub: **Releases → Draft a new release**, tag `V.x.y.z`, title `A-M-T V x.y.z`.
-3. Attach `A-M-T-Setup-x.y.z.exe`.
+3. Attach the setup ZIP for manual releases or the EXE for automatic installation. Keep the manifest installer field null for a ZIP.
 4. Write the notes: English first, then a line with only `---`, then Arabic. The website and the updater show the part in the reader's language.
 5. Publish. The site, the changelog and `version.json` update by themselves.
 
