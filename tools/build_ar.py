@@ -25,7 +25,7 @@ DICT = json.load(open('i18n/ar.json', encoding='utf-8'))
 TEXT = DICT.get('text', {})
 JS = DICT.get('js', {})
 
-PAGES = sorted(p for p in glob.glob('*.html') + glob.glob('guides/*.html') if not os.path.basename(p).startswith('google'))
+PAGES = sorted(p for p in glob.glob('*.html') + glob.glob('guides/*.html') if not os.path.basename(p).startswith('google') and p != '404.html')
 PAGE_SET = set(PAGES)
 missing = {}
 
@@ -133,6 +133,8 @@ def translate_blocks(src, page, keep):
 
 def build(page):
     src = open(page, encoding='utf-8').read()
+    # the tool and rule lists are written into both languages by tools/build_static.mjs
+    src = re.sub(r'<!--catalog-->.*?<!--/catalog-->', '<!--catalog--><!--/catalog-->', src, flags=re.S)
     keep = []
     head_end = src.lower().find('<body')
     src = src[:head_end] + translate_blocks(src[head_end:], page, keep)
