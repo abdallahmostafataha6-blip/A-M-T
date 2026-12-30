@@ -148,9 +148,34 @@
     for (var i = 0; i < nodes.length; i++) fn(nodes[i]);
   }
 
+  /* Small download counter at the bottom right of every page. Shown only when GitHub gave real numbers. */
+  function footerDownloads() {
+    var foot = document.querySelector('footer');
+    if (!foot || !data.total) return;
+    var box = foot.querySelector('.amt-downloads');
+    if (!box) {
+      var css = document.createElement('style');
+      css.textContent = 'footer{position:relative}.amt-downloads{font-size:12px;line-height:1.7;color:#a79e94;margin-top:10px}.amt-downloads span{display:block}' +
+        '@media(min-width:900px){.amt-downloads{position:absolute;right:24px;bottom:22px;margin:0;text-align:right}}';
+      document.head.appendChild(css);
+      box = document.createElement('div');
+      box.className = 'amt-downloads';
+      foot.appendChild(box);
+    }
+    box.textContent = '';
+    function line(text, n) {
+      var s = document.createElement('span');
+      s.textContent = text + ': ' + Number(n).toLocaleString('en-US');
+      box.appendChild(s);
+    }
+    if (data.latest.count) line(t('Downloads of ', 'تنزيلات الإصدار ') + data.latest.version, data.latest.count);
+    line(t('Downloads of all versions', 'تنزيلات كل الإصدارات'), data.total);
+  }
+
   function apply() {
     if (!data || !data.latest) return;
     var r = data.latest, v = r.version;
+    footerDownloads();
     each('version', function (n) { n.textContent = v; });
     each('version-text', function (n) { n.textContent = t('Version ', 'الإصدار ') + v; });
     each('footer-version', function (n) { n.textContent = t('Version ', 'الإصدار ') + v; });
@@ -221,7 +246,7 @@
         }
         if (!all.length || !all.some(function (x) { return compareVersions(x.version, '3.1.2') >= 0; })) throw new Error('no release');
         all.sort(function (a, b) { return compareVersions(b.version, a.version) || String(b.date).localeCompare(String(a.date)); });
-        data = { latest: all[0], all: all, total: total, counts: false };   // download counts are not shown to visitors
+        data = { latest: all[0], all: all, total: total, counts: false };   // not repeated beside each release; the footer shows the totals
         saveCache();
         apply();
       });
