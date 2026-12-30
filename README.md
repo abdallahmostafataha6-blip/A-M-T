@@ -23,15 +23,15 @@
 
 ---
 
-## A-M-T 3.1.2 · Manual ZIP installation
+## A-M-T 3.1.4 · Manual ZIP installation
 
-[Download A-M-T-Setup-3.1.2.zip](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/download/V.3.1.2/A-M-T-Setup-3.1.2.zip) · [Release notes](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/tag/V.3.1.2)
+[Download A-M-T-Setup-3.1.4.zip](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/download/V.3.1.4/A-M-T-Setup-3.1.4.zip) · [Release notes](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/tag/V.3.1.4)
 
 **Manual installation required.** Download the ZIP under Assets, extract it, then run the included setup. Select A-M-T for Revit and A-M-T MCP separately. Choose “Add or change something” to review integrations when upgrading.
 
 **التثبيت اليدوي مطلوب.** نزّل الحزمة من الرابط وفك الضغط وشغّل المثبّت. اختار أدوات Revit ومكوّن MCP بشكل منفصل. للتحديث ومراجعة المكوّنات اختار Add or change something.
 
-ZIP SHA-256 · `22265159e56f374bcef983982b831039b13288c95e59afa0990ff3e3a8af3857`
+ZIP SHA-256 · `b534da5b84a06c7dcbb1d15983d7e0f4d5cfa0b9202d7663683e7a9efe1360ae`
 
 
 | Guide | English | العربية |

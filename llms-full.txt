@@ -1,0 +1,730 @@
+# A-M-T Revit MCP (Architectural Modeling Toolkit)
+
+> A free Revit add-in with a local MCP server. An architecture or engineering office teaches A-M-T its own workflow steps, saves its own tools, and lets an AI app run them inside the open model. It also has a read-only CODE CHECK for Saudi, Egyptian and international rules, in English and Arabic.
+
+- Version: 3.1.4 (2026-12-22)
+- System: Windows 10 and 11. Autodesk Revit 2023, 2024, 2025, 2026 and 2027
+- MCP integrations: Revit, AutoCAD, 3ds Max, Navisworks, ETABS, SAFE, Excel, Word, PowerPoint (263 operations, 70 of them for Revit)
+- CODE CHECK: 369 rule records. It helps a review and does not certify compliance
+- Price: free. Source code of the add-in is not published
+- Developer: Abdallah Mostafa
+
+## What makes it different
+
+- Workflow: teach a step by explaining it or by doing it while A-M-T watches. The step is saved as a function with its own check, for one engineer or the whole office, and runs again on the next project. The functions belong to the office that taught them.
+- Project setup: the stage, LOD, disciplines and required sheets of a project are recorded, with the progress of each sheet.
+- Saved tools: code that worked can be saved as a named tool with inputs, and used again without writing it again.
+- Compact tool list: by default the AI app sees a short list and finds the other operations when it needs them, which keeps tool descriptions out of the conversation.
+- Preview and approval: supported changes can be tried and rolled back first, and need the engineer's approval according to the settings.
+
+# MCP operations
+
+An asterisk marks a required input.
+
+## Revit (70)
+
+- amt_list_sessions [read]: Running Revit windows with A-M-T (session = port) and their open files. Use when several Revit windows may be open or a call says 'more than one Revit window'.
+- amt_list_documents [read]: Open files in a Revit session. Use to pick the 'document' argument. Not needed when only one file is open. Inputs: session, fresh
+- amt_get_active_context [read]: Open file, active view, selected elements. Use FIRST in every task. Cheap. Inputs: session, document, fresh
+- amt_get_views [read]: Views (id, name, type, scale, level). Use to find a view id/name; filter by type or name_contains. Paged (offset/limit). With geometry=true (automatic for 3 views or fewer) each view has 'frame': right/up/view_direction, origin, crop transform, crop min/max and the crop rectangle in view coordinates (x along right, y along up, mm from the view origin). Inputs: type, name_contains, offset, limit, geometry, session, document, fresh
+- amt_get_elements [read]: Full data of elements you already have ids for: type, level, location/box mm, parameters (all, or the ones named). Paged: offset/limit (default 50, context 25), has_more/next_offset. context=true adds host, room(s), group, pin; for 10 or fewer elements also inserts, joins and warnings (lighter automatically for more). Stops at ~20 s with partial=true. Use for a few known elements; NOT for searching (use amt_query_elements). Tags also get 'tag_head': head size without the leader (model and paper mm). Inputs: ids*, parameters, context, offset, limit, time_budget_s, session, document, fresh, param_format, result_format
+- amt_query_elements [read]: Find elements by category (Revit name, OST_..., or common Arabic names), level, view (view='active' = visible in it), parameter test (value "" or match=empty finds empty ones). links='all' or a link name also reads linked models (ids 'linkId:elementId'). group_by=['level','type','category','family','model','parameter:X'] and/or sum=['Area','Volume'] return counts / totals per group with NO rows (cheapest way to count or total). Rows: brief (default limit 25); detail='full' or parameters=[names] for more. Paged: offset/limit, has_more/next_offset. Stops at ~20 s with partial=true. Inputs: category, level, view, parameter, value, match, offset, limit, parameters, detail, time_budget_s, session, document, fresh, links, links_only, group_by, sum, param_format, result_format
+- amt_get_room_boundaries [read]: Rooms of a plan view or level (incl. links): boundary pieces with bounding elements, and the real outline. Or room_ids. Use for room geometry; paged. Large answer: for room AREAS only use amt_query_elements category=Rooms parameters=['Area'] (about 6 times smaller). Inputs: view, level, room_ids, include_links, include_outline, offset, limit, session, document, fresh
+- amt_get_view_dimensions [read]: Dimensions of a view. Default summary: counts + problems only (outside crop, unreadable/zero segments, duplicates). summary=false lists them (paged). Use to check dimensions; not for other annotation. Inputs: view, summary, only_amt, offset, limit, session, document, fresh
+- amt_get_warnings [read]: Model warnings: count per kind; summary=false lists them (paged). element_id = only that element's warnings. element_details=true gives category, name, level and type of each element in a warning. Start with the summary. Inputs: summary, offset, limit, element_id, element_details, session, document, fresh
+- amt_export_view_image [read]: PNG of a view, returned as an image (default 1000 px). Use to SEE a result; not for reading values (use the read tools). Zoom: element_id (+margin_mm; detail items, tags, text etc. open in their own view when no view is given) or region_mm [x0,y0,x1,y1] in mm. region_space='model' = model X,Y (default in plans); 'view' = x along the view's right, y along its up, from the view origin (default in sections/elevations/3D; same as get_views frame and Amt.ViewPoint). The result's image_frame maps pixels: (0,0) = top-left = (x0,y1). Inputs: view, pixel_size, element_id, margin_mm, region_mm, region_space, session, document, fresh
+- amt_run_dims [change]: Run DIMS EX&IN on a plan/section/elevation, or several ('views', max 30). DELETES the A-M-T dimensions already in each view, then makes new ones. Returns a summary per view; full log via amt_read_log. Use only when the user asks for automatic dimensions. dry_run=true previews. Inputs: view, views, interior, exterior, offset_mm, jog_mm, openings, ext_first_mm, ext_gap_mm, excluded_links, wait_seconds, dry_run, session, document, allow_revit_deletes, plan_token, idempotency_key
+- amt_read_log [read]: source='calls': the MCP call log (newest last): time of each call, and 'SLOW:' why a call took long, 'NOT RUN' why Revit refused it. Default: lines of the last DIMS EX&IN log (or path). Filter with 'contains' (e.g. 'SLOW'). Inputs: source, path, contains, from_line, max_lines, fresh
+- amt_set_parameter [change]: Set one parameter on one element. For several values use amt_batch_update_parameters. dry_run=true previews. Inputs: element_id*, parameter_name*, value*, dry_run, session, document, allow_revit_deletes, plan_token, idempotency_key
+- amt_batch_set_parameter [change]: Same parameter value on 2-100 elements, one transaction. dry_run=true previews. Inputs: element_ids*, parameter_name*, value*, dry_run, session, document, allow_revit_deletes, plan_token, idempotency_key
+- amt_batch_update_parameters [change]: Different values on 1-200 element parameters in one undo step. Give each change the value you read as 'expected': if any current value differs (or an element/parameter/value is invalid), NOTHING is changed and the problems are returned. Best tool for edits after reading. dry_run=true previews. Inputs: changes*, dry_run, session, document, allow_revit_deletes, plan_token, idempotency_key
+- amt_delete_element [change]: Delete one element (asks the user). dry_run=true shows what Revit would also delete. Inputs: element_id*, dry_run, session, document, plan_token, idempotency_key
+- amt_batch_delete_elements [change]: Delete 2-100 elements, one transaction (asks the user). dry_run=true shows what Revit would also delete. Inputs: element_ids*, dry_run, session, document, plan_token, idempotency_key
+- amt_create_wall [change]: Straight wall from mm coordinates, type, level, height. The wall gets the MCP mark (task_id in the result). For anything more complex use amt_execute_revit_code. dry_run=true previews. Inputs: x1_mm*, y1_mm*, x2_mm*, y2_mm*, height_mm*, wall_type*, level_name*, dry_run, session, document, allow_revit_deletes, plan_token, idempotency_key
+- amt_execute_revit_code [change]: Run a C# method body in Revit (uiapp, doc, uidoc; return a string; open your own Transaction to change the model). Helpers: Amt.MmToFt/FtToMm, Amt.Mm(x,y,z) -> XYZ, Amt.ToMm(xyz), Amt.ViewPoint(view,x,y[,depth]) / Amt.ToView(view,p) (mm from view.Origin along Right/Up), Amt.ViewFrame/CropFrame/CropCorners/CropRect(view), Amt.Describe(view), Amt.Raycast(doc,origin,dir,params BuiltInCategory[]) -> Hit (DistanceMm, Point, Reference, Element, Link, Id) or null, Amt.RaycastAll(doc,origin,dir,links,maxMm,cats). Use for complex or multi-step changes no other tool does; NOT for simple reads (use the read tools). Elements it adds get the MCP mark (task_id, added/modified/deleted counts in the result). dry_run=true runs it inside a TransactionGroup and rolls back (no doc.Save / EditFamily then). Cached; output cut at max_chars (4000). Returns job_id if still running: follow with amt_get_job_result, never resend. Successful runs return script_id. To run the same or a slightly changed script again in this Revit session, use amt_rerun with script_id (+ edits) instead of resending the code; amt_list_session_scripts shows the 20 most repeated. Inputs: code*, description*, wait_seconds, max_chars, dry_run, session, document, allow_revit_deletes, plan_token, idempotency_key, no_save_suggestion
+- amt_rerun [change]: Run a script of this Revit session again by its script_id (from an amt_execute_revit_code result or amt_list_session_scripts) instead of resending the code; edits=[{old_text, new_text}] change it first (each old_text must occur exactly once, else nothing runs). Same approval, dry run setting, plan_token, marks and undo as amt_execute_revit_code. An edited script that works gets its own script_id. Unknown id (e.g. after Revit restarted): send the code again. Inputs: script_id*, edits, description, wait_seconds, max_chars, dry_run, session, document, allow_revit_deletes, plan_token, idempotency_key, no_save_suggestion
+- amt_list_session_scripts [read]: Scripts that ran successfully in this Revit session for this file (memory only), the 20 most repeated: id (script_id for amt_rerun), description, count, last_run, changes_model. query = words to look for in the description. Inputs: query, session, document, fresh
+- amt_get_job_result [read]: Result of a call that returned job_id (the call is running in Revit or waiting for the user's approval; never send it again). Call again while status='running'. Inputs: job_id*, wait_seconds
+- amt_get_marked [read]: Elements made through MCP (hidden mark, not Comments), with their task_id and time. task_id = only that call's elements; empty = all, plus a list of tasks. Paged. Use to review or undo what the AI created. Inputs: task_id, offset, limit, session, document, fresh
+- amt_delete_marked [change]: Delete the elements one MCP call made (task_id from its result or amt_get_marked; 'all' = every MCP-made element). Asks the user like any delete. dry_run=true previews. Inputs: task_id*, dry_run, session, document, plan_token, idempotency_key
+- amt_changes_since [read]: Elements added, modified or deleted in the file since a time (ISO local time, unix seconds, or relative like '10m', '2h'), net per element, with who did it ('user' or 'mcp:task'). Kept in memory for this Revit session. Use to see what changed after a step or what the user edited. Paged; kind=added|modified|deleted filters. Inputs: timestamp*, kind, user_only, offset, limit, session, document, fresh
+- amt_raycast [read]: Shoot a ray from a point (origin_mm [x,y,z]) in a direction ([x,y,z]) and return what it hits first (max_hits for more): distance, point, element (linkId:id for links), face normal and the Reference (stable string). categories filters what counts; include_links (default true). Default: a temporary 3D view of the whole model (rolled back), so section boxes and hidden elements do not matter; view3d = use that view as it is. Use for clearances, heights to the ceiling, the wall behind a point. Inputs: origin_mm*, direction*, categories, include_links, max_distance_mm, max_hits, view3d, session, document, fresh
+- amt_get_face_pattern_refs [read]: A face's surface pattern (material foreground/background, grids: angle, offset, shift) and the references of its hatch lines with where each referenced line is (line_point_mm, line_direction), confirmed in the given view. The view must see the face face-on (plan for floors/ceilings, elevation/section for walls); only MODEL patterns have line references. Pick the face with face_ref, point_mm (nearest face) or default (largest face facing the view); list_faces=true lists faces. Inputs: element_id*, view, face_ref, point_mm, list_faces, max_index, session, document, fresh
+- amt_align_face_pattern [change]: Move a face's model surface pattern so one of its lines lines up with a target: target_grid (name), target_element_id (grid, reference plane, level, or wall + target_side exterior|interior|center, as the wall itself defines its sides) or target_point_mm. Moves the shortest distance (the pattern repeats); exact_line=true moves that very line onto the target. hatch_ref picks the pattern line (from amt_get_face_pattern_refs), default = the one parallel to the target. lock=true keeps the alignment locked. Same view rule as amt_get_face_pattern_refs. Returns before/after line positions. dry_run=true previews. Inputs: element_id*, view, face_ref, point_mm, hatch_ref, target_grid, target_element_id, target_side, target_point_mm, lock, exact_line, dry_run, session, document, allow_revit_deletes, plan_token, idempotency_key
+- amt_get_family_references [read]: Named references of a family instance (Left, Center (Left/Right), Front, Top, strong/weak, named reference planes): name, types, kind (plane/line), position (point_mm, normal, offset from the family origin) and the Reference (stable string) for dimensions or alignment. Weak references only with include_weak=true. Inputs: element_id*, include_weak, session, document, fresh
+- amt_find_clashes [read]: Clashes between two categories (category_a in this file against category_b in this file, or in a link: link = link instance id / name / 'all'). Optional level or view to limit A. Returns pairs with overlap volume (cm3) and center. Paged over A elements (offset/limit, next_offset); stops at ~20 s with partial=true. Filter by level/view on big models. Checks up to 2000 elements per call by default (limit up to 20000, time limited). mode='duplicates' finds exact copies on top of each other (category_a or category, optional level/view) with a keep suggestion. Inputs: category_a, category_b, link, level, view, offset, limit, max_pairs, volume, time_budget_s, session, document, fresh, mode, tolerance_mm, category, parameter, value, match
+- amt_rehost [change]: Re-host family instances (doors, windows, face-based, hosted fixtures) on a new host: creates them again on new_host_id at the same place, copies their parameters, deletes the old ones (delete_old=false keeps them). Returns a table old_id -> new_id with parameters copied / not copied. New elements get the MCP mark. Asks the user. dry_run=true previews. Inputs: element_ids*, new_host_id*, delete_old, copy_parameters, dry_run, session, document, allow_revit_deletes, plan_token, idempotency_key
+- amt_get_view_crop [read]: A view's crop: the crop region element (id), crop box (transform, min/max, rectangle in view coordinates, model corners), crop shape loops, annotation crop and offsets, scope box, and the view frame (right/up/view direction, origin). Inputs: view, session, document, fresh
+- amt_save_tool [change]: Save C# code as a named tool, ONLY after the user agreed (A-M-T suggests it when the same code ran successfully 3 times: suggest_saving_as_tool). The code is a method body like amt_execute_revit_code; the changing values become arguments read with args.Str("name") / args.Num / args.Int / args.Bool / args.List / args.Ids. It is compiled first (not run); kept on this computer in %APPDATA%\A-M-T\mcp-tools, also after updates. Same name = replaced (the old version is kept). To change a few lines of a saved tool use amt_patch_tool instead of resending the whole code. Inputs: name*, description*, code*, parameters, from_code, session, document
+- amt_list_saved_tools [read]: Saved tools on this computer: name, description, parameters, uses, last error. Inputs: session, fresh
+- amt_run_saved_tool [change]: Run a saved tool: {name, args:{...}}. Same approval, marks and revit_messages as amt_execute_revit_code. dry_run=true previews. Inputs: name*, args, dry_run, session, document, allow_revit_deletes, plan_token, idempotency_key
+- amt_patch_tool [change]: Change a few lines of a saved tool instead of resending its whole code: edits=[{old_text, new_text}] (each old_text must occur exactly once). Compiled before saving (a broken result changes nothing); the previous version is kept in mcp-tools\_versions. Inputs: name*, edits*, description, session
+- amt_delete_saved_tool [change]: Remove a saved tool (moved to mcp-tools\_deleted, so it can be brought back). Only when the user asks. Inputs: name*, session
+- amt_get_sheets [read]: Sheets (number, name, title block, size) and the title block types; viewports=true adds each viewport's view, center and box (paper mm). Filter with name_contains (number or name). Paged. viewports=true also lists schedules on the sheet; positions are paper mm from the title block's lower-left corner. Inputs: name_contains, viewports, offset, limit, session, document, fresh
+- amt_create_sheets [change]: Create 1-100 sheets: [{number, name, title_block?}] (title_block = 'Family : Type', type or family name; default: the first one, or the top-level title_block). All are checked first (numbers must be new): if any is wrong nothing is made. New sheets get the MCP mark. dry_run=true previews. Inputs: sheets*, title_block, dry_run, session, document, allow_revit_deletes, plan_token, idempotency_key
+- amt_place_views [change]: Place 1-30 views or schedules on a sheet: views=[{view, x_mm?, y_mm?}] (center on the sheet, paper mm; without x/y they are laid out left to right, top to bottom inside the title block, biggest first; sheet_used_percent tells how full it is). A view already on a sheet can't be placed again. dry_run=true previews. Inputs: sheet*, views*, dry_run, session, document, allow_revit_deletes, pack, plan_token, idempotency_key
+- amt_edit_sheets [change]: Renumber / rename 1-200 sheets: changes=[{sheet, number?, name?}] (sheet = id, number or name). Sheets may swap numbers. Checked first: a number used twice changes nothing. dry_run=true previews. Inputs: changes*, dry_run, session, document, allow_revit_deletes, plan_token, idempotency_key
+- amt_export_pdf [read]: Export sheets and/or views to PDF (paper size = sheet size). combine=true (default for several) makes one file. Default folder: Documents\A-M-T PDF. Does not change the model. dry_run=true lists the planned files without exporting. Inputs: sheets, views, folder, file_name, combine, session, document, fresh, dry_run
+- amt_get_schedules [read]: Schedules: name, category, columns (name, heading, hidden), filters, sort/group. details=true (automatic for 5 or fewer). Paged. Inputs: name_contains, details, offset, limit, session, document, fresh
+- amt_get_schedule_data [read]: The cells of a schedule as Revit shows them, each row with kind = header / data / group / grand_total / blank: add up only data rows (the others are Revit's own totals). Paged by rows (default 50). Inputs: schedule*, offset, limit, session, document, fresh
+- amt_create_schedule [change]: New schedule: category (name / OST_... / 'multi'), fields = column parameter names in order, optional filters [{field, op, value}] (lengths in mm), sort [{field, descending, group}], itemize, name. A wrong field name makes nothing and lists similar names. dry_run=true previews. include_links=true adds linked models' elements; totals=true adds the grand total and column totals. Inputs: category*, name, fields*, filters, sort, itemize, dry_run, allow_revit_deletes, session, document, plan_token, idempotency_key, include_links, totals
+- amt_edit_schedule [change]: Change a schedule: add_fields, remove_fields, hide_fields, show_fields, order (column names; the rest follow), headings {field: heading}, filters / sort (replace all), itemize, name. All or nothing. dry_run=true previews. include_links=true adds linked models' elements; totals=true adds the grand total and column totals. Inputs: schedule*, add_fields, remove_fields, hide_fields, show_fields, order, headings, filters, sort, itemize, name, dry_run, allow_revit_deletes, session, document, plan_token, idempotency_key, include_links, totals
+- amt_find_untagged [read]: Elements of a category (or ids) in a view that have no tag there. Use before amt_tag_elements. Inputs: view*, category, ids, limit, session, document, fresh
+- amt_tag_elements [change]: Tag elements in a view (by ids or category; rooms get room tags): the loaded tag of the category, or tag_type; leader; position center|above|below (+offset_mm); skip_tagged (default true); max 300. Tags that land on other tags / text are moved to the nearest free spot (avoid_overlap, default true). Tags get the MCP mark. dry_run=true previews. Inputs: view*, ids, category, tag_type, leader, position, offset_mm, skip_tagged, max, dry_run, allow_revit_deletes, session, document, avoid_overlap, max_move_mm, plan_token, idempotency_key
+- amt_create_views [change]: Create 1-50 views: [{type, name?, scale?, template?, detail_level?, view_type?}]. type floor_plan / ceiling_plan / structural_plan (+level, crop_mm [x0,y0,x1,y1]); section (start_mm [x,y], end_mm [x,y] = cut line; it looks to the RIGHT of start->end, flip=true for the left; bottom_mm, top_mm, depth_mm); elevation (point_mm [x,y], plan_view, direction north/east/south/west); 3d; drafting. Returns each view_direction. All or nothing. dry_run=true previews. Inputs: views*, dry_run, allow_revit_deletes, session, document, plan_token, idempotency_key
+- amt_duplicate_views [change]: Duplicate 1-50 views: mode duplicate | with_detailing | dependent, optional name suffix. dry_run=true previews. Inputs: views*, mode, suffix, dry_run, allow_revit_deletes, session, document, plan_token, idempotency_key
+- amt_set_by_filter [change]: Set ONE parameter on every element a filter picks (category / level / view / parameter test), any number of elements (max 5000 by default) in one undo step, read back after. only_if_empty=true skips elements that already have a value. Needs at least category, view or parameter. This file only (links are read-only). Recorded for amt_undo. dry_run=true previews (then plan_token applies exactly that). Inputs: category, level, view, parameter, value, match, set_parameter*, set_value*, only_if_empty, max, best_effort, dry_run, plan_token, idempotency_key, allow_revit_deletes, session, document
+- amt_undo [change]: Undo one MCP change (default: the last one in this file): restores the parameter values A-M-T tools recorded and deletes the elements that task created, after checking nobody changed them since (force=true goes on anyway). Deleted elements cannot be brought back (Ctrl+Z in Revit). Scripts that modify existing elements require Revit Undo. Check undoable and why_not before undoing. amt_list_undo lists tasks. Inputs: task_id, force, dry_run, idempotency_key, session, document, plan_token
+- amt_list_undo [read]: MCP changes this session: task_id, tool, time, recorded parameters, undone, undoable and why_not. Inputs: session, document
+- amt_audit_model [read]: Model health in sections (each says ok or failed): warnings (grouped, with element ids), rooms / areas (unplaced, not enclosed, no name), categories (counts), levels (and grids), views (not on sheets, no template, unused templates), sheets (no title block, empty), cad (imported vs linked), families (in-place), links (loaded?), unused (purgeable, Revit 2024+), groups. Only when named in sections: naming (copies, default names, spaces), coordinates (base / survey points, true north, far elements), phases, pinning (links, grids, levels), worksharing, structural (columns with nothing under them, beam ends on nothing, columns off the one below, concrete overlaps not joined). sections=[...] for some; top = list length (default 10). Inputs: sections, top, session, document
+- amt_code_check [read]: Run A-M-T CODE CHECK on the open model (nothing changes): checks it against the Saudi, Egyptian or international code rules, opens the results window on the user's screen (show_window, default true) and returns the problems grouped by kind (status, check, actual vs required, count, element ids, rule, clause, source). Each discipline runs in its own model: section arch (architectural, incl. educational buildings with use=edu), str, elec, qa (model quality), hvac, plumb. After the result: explain the main problems and propose a fix per group; change the model only after the user agrees (dry_run first). Can take a minute on big models: follow job_id with amt_get_job_result. Inputs: section*, code, structural_edition, use, topics, levels, city, students, sprinklered, status, max_groups, show_window, session, document
+- amt_color_by_parameter [change]: Colour a category in a view by the values of one parameter (one view filter + solid colour per value, up to 24 values) and return the legend (value, count, colour). duplicate=true (default) works on a copy of the view without its template. Elements without a value keep their look. dry_run=true previews. Inputs: view, category*, parameter*, duplicate, name, max_values, dry_run, plan_token, idempotency_key, session, document
+- amt_create_structural [change]: Structure in one call (mm). kind=columns: points_mm [[x,y]] or at_grids=true (grids=[names] to limit), base_level + top_level or height_mm, type, rotation_deg; skips places that already have a column. kind=beams: level, segments_mm [[[x1,y1],[x2,y2]]] or along_grids=true (one beam between neighbouring columns on each grid that reach the level). kind=walls: segments_mm, base_level, top_level or height_mm, type (structural walls). kind=floors: level, boundary_mm corners in order, type (structural). kind=footings: isolated footing under each column (column_ids, or level = columns starting there; default: lowest columns), skips columns that have one. kind=wall_footings: under wall_ids or the structural walls (level optional). Types: name or 'Family : Type' (default: the most used). dry_run=true previews. Inputs: kind*, type, level, base_level, top_level, height_mm, points_mm, at_grids, grids, rotation_deg, segments_mm, along_grids, boundary_mm, column_ids, wall_ids, dry_run, plan_token, idempotency_key, session, document
+- amt_split_by_level [change]: Split columns AND walls at levels: at_levels=[level names] or ["all"] (every level they pass). kinds=[columns, walls] (default both). Which: element_ids, or level (those starting there), or all; architectural=false keeps architectural columns out. Each original keeps its lowest piece; doors / windows go to the piece that holds them. Skipped: rebar hosts (split before rebar), curtain / stacked walls, edited profiles, attached tops. Undo with amt_undo. dry_run=true previews. Inputs: at_levels*, level, architectural, dry_run, plan_token, idempotency_key, session, document, kinds, element_ids
+- amt_rebar [change]: Add rebar to element_ids (bars: diameter in mm like "16" or a bar type name; cover_mm default 40). Columns: bars (count, default 8) + bar, tie_bar + tie_spacing_mm (closed ties, 135 hooks when loaded). Beams (straight): top_bars + top_bar, bottom_bars + bottom_bar, stirrup_bar + stirrup_spacing_mm; end_spacing_mm + end_zone_ratio (default 0.25) make denser stirrups at both ends. Floors: area reinforcement, bar + spacing_mm, layers both | top | bottom. dry_run=true previews. Inputs: element_ids*, cover_mm, bars, bar, tie_bar, tie_spacing_mm, top_bars, top_bar, bottom_bars, bottom_bar, stirrup_bar, stirrup_spacing_mm, end_spacing_mm, end_zone_ratio, spacing_mm, layers, dry_run, plan_token, idempotency_key, session, document
+- amt_rebar_takeoff [read]: Rebar quantities: bars, length (m) and weight (kg = length x d^2/162) per group: group_by diameter (default) | bar_type | host_category | level | host. Includes bars of area / path reinforcement. Inputs: group_by, limit, session, document
+- amt_batch_read [read]: 1-12 reads in order, one document. Use query_elements, get_elements, get_views, get_sheets, get_schedules or get_warnings with normal args. ids_from reuses an earlier nonempty elements page (zero based). profile=true adds timings. Inputs: calls*, profile, session, document, fresh
+- amt_batch_transform [change]: Atomic geometry, 1-100 steps. move/copy use delta_mm, join/unjoin/change_type use target_id, align point locations uses target_id and axis x/y/z, wall opening uses corner1_mm and corner2_mm. XYZ arrays. Revit Undo. Inputs: steps*, session, document, dry_run, allow_revit_deletes, plan_token, idempotency_key
+- amt_edit_wall_profile [change]: Edit an unpinned wall outline in Revit 2022+. Ordered XYZ vertices in mm on the wall plane, closed automatically. Revit Undo. Inputs: element_id*, points_mm*, session, document, dry_run, allow_revit_deletes, plan_token, idempotency_key
+- amt_project_status [read]: What this project has to deliver and what is left: setup (stage, LOD, disciplines), every required sheet with its percent and next step, and the model checked against its LOD. project: a project name gives the last scan of a project whose file is closed (saved at every Save and Sync), with when it was scanned. If the project was never set up, returns what the file shows and what to ask. what: summary (default: only what is left), sheets, model, sheet_list (every item and its id), setup, decisions, history, style (the agreed office / engineer drawing style). 90% = checks pass, 100% = the engineer approved it. Inputs: what, project, offset, limit, time_budget_s, session, document
+- amt_project_setup [change]: Set up the project or note something in its memory. Never invent answers: only what the user said. action: window (opens the setup / progress / approval window in Revit, the easiest) | save {stage, lod, disciplines, packages, lod_exceptions {OST_Walls:200, 0 = not in this project}, sheets (exact ids) or sheets_add / sheets_remove, project_name, same_project_as, copy} | add_item {title, discipline, kind, words, always: engineer or office} | decide {key, value, reason, by: engineer only if the user said it, else ai = provisional} | link_sheets {item, sheets:[numbers]} | ignore_check {item, checks} | save_list {scope} (this list for next projects) | save_style {scope, style:{key:value}, style_remove}. Approval is only possible in the window. Inputs: action*, stage, lod, disciplines, packages, lod_exceptions, building, deadline, notes, country, sheets, sheets_add, sheets_remove, project_name, same_project_as, copy, title, discipline, kind, words, always, key, value, reason, by, item, checks, scope, style, style_remove, idempotency_key, session, document
+- amt_extract_style [read]: Read how an office or engineer draws and models from this (finished) project. Annotation: sheet numbering and series, title block, scales, view templates and names, dimension types and rows, text and tag types. Model: wall and floor types, finishes, wall heights, ceilings, structure, levels, grids, doors, windows, rooms, worksets, materials. part: model or annotation (default both). Each finding says how often it was seen (18 of 20). Saves nothing: agree on them with the user, then amt_project_setup save_style. Inputs: part, offset, limit, session, document
+- amt_workflow_plan [read]: The ordered steps of this project (CAD review, model, views, dimensions, tags, sheets, review, issue), the state of each, which taught function does it (office before engineer) and which step is next. step = one step: its functions; with_code=true also their code. Inputs: step, with_code, session, document
+- amt_workflow_run [change]: Run the taught function of one step. Its own check runs after it; if that fails everything is rolled back. The answer names the next step. Settings = the function's, then this project's exceptions, then args. use_draft=true tries the function being taught. mark: done / skipped / open sets the state of a step without running (done only after the user agreed). Inputs: step*, args, use_draft, mark, ignore_order, dry_run, allow_revit_deletes, plan_token, idempotency_key, session, document
+- amt_workflow_save [change]: Teach a workflow function (not a saved tool). action: rule {step, rule} the moment the engineer corrects something or states how they work (kept for every later draft; remove: n asks them in Revit) | draft {step, description, code, check, sources, rules_met, rules, settings, needs, when, not_when, example, stop_for_review} | fix {step, scope} when the user says this is the result they want (Revit asks them; the draft must have run successfully) | restore {step, scope, version} | exception {step, settings} for this project only. code = a method body like amt_execute_revit_code; every number the office may change is a setting read with args. check = a body that only reads and returns 'ok' or what is wrong. Write it general (by geometry and category), never for one file's names or ids. ACCURACY: read every plan on its own and never copy one level's data to another because they look alike (top floors, roofs and closed or open parts differ); read every section and find its cut line in the plan, and take from it what plans do not show (sunken or raised floors, double heights, what is closed above); elements that stand on each other stay one continuous element. sources is required: what was read and from which plan or section. LEARNING: every correction of the engineer becomes a rule (action rule) before the code is changed; a draft is refused unless rules_met says, for each rule in order, how the code follows it; the check tests the rules, not only counts. The check compares each level with its own input, not only counts. Before showing the result, look at every level and at the sections against the drawing. A fixed function is changed only after the user agreed. Inputs: action*, step*, title, description, code, check, settings, needs, when, not_when, example, rule, remove, rules, rules_met, sources, stop_for_review, scope, version, idempotency_key, session, document
+- amt_teach_watch [read]: Learn a step from the user working by hand: action start, then the user works in Revit, then stop returns what they added, changed and deleted (peek = without stopping). Then ask why before writing the function. Inputs: action*, offset, limit, session, document
+
+## AutoCAD (48)
+
+- cad_status [read]: Active drawing: name, units, layouts, extents, object counts.
+- cad_layers [read]: All layers with colour, linetype, on/frozen/locked.
+- cad_blocks [read]: Block definitions: times inserted, attribute tags, xref/dynamic.
+- cad_query [read]: Find objects with their geometry, text, length and area; or totals with group_by. Filters combine (AND). Page with next_offset. inside_blocks: also the objects inside blocks and bound xrefs (room names, areas, doors in a plan that is one block), at their place in the drawing.
+- cad_image [read]: Picture of the current view, or of a window [x1,y1,x2,y2]; the user's view is put back.
+- cad_draw [change]: Draw entities in the active drawing using its own units.
+- cad_edit [change]: Change objects: move, rotate, scale, copy (changes apply to the copies), layer, color, linetype, lineweight, text, block attributes. Give handles, or filter (the cad_query filters) for many at once.
+- cad_layer_set [change]: Create a layer, or change one that exists.
+- cad_delete [change]: Delete objects by handle.
+- cad_command [change]: Send a command sequence to AutoCAD. Review all prompts first.
+- cad_replace_text [change]: Find and replace in texts, dimension texts and block attributes. The filters limit where.
+- cad_block_create [change]: Make a block from objects and put it in their place (keep_objects: leave them as they are).
+- cad_layouts [read]: Paper layouts: paper size, plotter, plot style, viewports with scale.
+- cad_layout_set [change]: Create (copy_from = keep its title block and page setup), rename, delete a layout, or make it current.
+- cad_viewport [change]: Add a viewport on a layout showing a model window. Give scale (paper units per model unit: 10 = 1:100 for metres on an mm sheet), or width and height.
+- cad_pdf [change]: Plot the requested layouts to PDF.
+- cad_audit [read]: Drawing check: objects on layer 0 / Defpoints, exact duplicates, zero length, empty text, typed-over dimensions, colours not by layer, unused layers and blocks, missing xrefs.
+- cad_xrefs [read]: External references: path and whether they are loaded.
+- cad_selection [read]: Handles of what the user has selected now.
+- cad_select [read]: Select objects for the user and zoom to them. Changes nothing.
+- cad_documents [read]: Open drawings, and which one is active.
+- cad_activate [read]: Make another open drawing the active one.
+- cad_log [read]: The last requests in this AutoCAD and their errors.
+- cad_run_code [change]: Run custom code in AutoCAD. Inspect it before authorizing.
+- cad_rerun [change]: Run code of this AutoCAD session again by its script_id, changed by edits if given.
+- cad_scripts [read]: Code that ran in this AutoCAD session, most used first, with its script_id.
+- cad_saved_tools [read]: Saved C# tools of this user; give name to see the code.
+- cad_run_tool [change]: Run a saved tool.
+- cad_save_tool [change]: Save C# code (as for cad_run_code) as a tool, or replace one. Only with the user's yes.
+- cad_patch_tool [change]: Change a few lines of a saved tool. It must compile; the version before is kept.
+- cad_delete_tool [change]: Delete a saved tool.
+- cad_undo [change]: Undo the last change the AI made, or go back to before a task_id (with_later: also undo the changes after it). Refused if the user worked in between.
+- cad_list_undo [read]: The AI's changes that cad_undo can still take back.
+- cad_marked [read]: Objects the AI made (hidden mark, saved in the drawing): per task, or the handles of one task.
+- cad_delete_marked [change]: Delete what one AI task made ('all' = everything the AI made). Objects the user drew are never touched.
+- cad_changes_since [read]: Objects added, modified or deleted since a time, and by whom (user or AI task). Followed since the drawing was opened.
+- cad_job_result [read]: Result of a call that returned a job_id.
+- cad_sessions [read]: List the open AutoCAD windows that A-M-T can reach.
+- cad_review_start [read]: Start a folder review and load the saved review rules.
+- cad_open [read]: Open a drawing read-only (never saved) and make it the active one.
+- cad_close [read]: Close a drawing that cad_open opened, without saving.
+- cad_code_rules [read]: List code rules available for the drawing review.
+- cad_review_notes [read]: The notes of this review, with the engineer's decisions.
+- cad_review_note [change]: Record an issue for the drawing review.
+- cad_review_remove [change]: Remove a review note and its picture.
+- cad_review_decide [change]: Record a decision on a finding.
+- cad_review_forget [change]: Remove a saved review rule.
+- cad_review_report [change]: Produce a report from the review notes.
+
+## 3ds Max (34)
+
+- max_status [read]: Open scene: file, units, extents, object counts, cameras, renderer, frames.
+- max_layers [read]: All layers: objects, on, frozen, renderable, colour.
+- max_materials [read]: Materials of the scene: class, colour, maps, how many objects use each.
+- max_query [read]: Find objects with type, layer, material, position, size and modifiers; or totals with group_by. Filters combine (AND). Page with next_offset.
+- max_object [read]: All parameters of up to 10 objects and of their modifiers.
+- max_image [read]: Picture of the viewport. view: top, front, left, right, back, bottom, perspective or a camera name; filters zoom to those objects. The user's view is put back.
+- max_create [change]: Create objects from geometric definitions in the scene.
+- max_edit [change]: Change objects: move, turn, scale, copy (changes apply to the copies), name, layer, material, parameters, modifiers, hide, freeze, parent, group. Give handles, or filter for many at once. at_frame: move/rotate/scale as an animation key.
+- max_material_set [change]: Make a material (fitting the renderer: Physical, V-Ray or Corona) or change one, and give it to objects.
+- max_layer_set [change]: Create a layer, or change one that exists.
+- max_rename [change]: Find and replace in object names. The filters limit where.
+- max_delete [change]: Delete objects by handle.
+- max_import [change]: Bring a file into the scene: .max (merge), .fbx, .obj, .dwg, .skp, .3ds... Not undoable; the new objects are marked.
+- max_export [change]: Write the scene or some objects to .fbx, .obj, .dwg, or .max (a copy). Never overwrites a file.
+- max_render [change]: Render the current view or a camera with the scene's own renderer and settings. 3ds Max is busy until it is done. Never overwrites a file.
+- max_audit [read]: Scene check: doubled names and objects, no material, empty, very heavy, scaled or mirrored objects, far from the origin, hidden, empty layers, missing files.
+- max_files [read]: Pictures and xref scenes the scene uses, and whether they are found.
+- max_selection [read]: What the user has selected now.
+- max_select [read]: Select objects for the user and zoom to them. Changes nothing.
+- max_log [read]: The last requests in this 3ds Max and their errors.
+- max_run_code [change]: Run Python in 3ds Max: the body of a function with rt (pymxs.runtime), pymxs and args; end with return <plain data>. MAXScript: rt.execute('...'). The whole run is one undo step already: do not use pymxs.undo, and do not save, reset or open a scene.
+- max_rerun [change]: Run code of this 3ds Max session again by its script_id, changed by edits if given.
+- max_scripts [read]: Code that ran in this 3ds Max session, most used first, with its script_id.
+- max_saved_tools [read]: Saved Python tools of this user; give name to see the code.
+- max_run_tool [change]: Run a saved tool.
+- max_save_tool [change]: Save Python code (as for max_run_code) as a tool, or replace one. Only with the user's yes.
+- max_patch_tool [change]: Change a few lines of a saved tool. It must compile; the version before is kept.
+- max_delete_tool [change]: Delete a saved tool.
+- max_undo [change]: Undo the last change the AI made, or go back to before a task_id (with_later: also undo the changes after it). Refused if the user worked in between.
+- max_list_undo [read]: The AI's changes that max_undo can still take back.
+- max_marked [read]: Objects the AI made (hidden mark, saved in the scene): per task, or the handles of one task.
+- max_delete_marked [change]: Delete what one AI task made ('all' = everything the AI made). Objects the user made are never touched.
+- max_changes_since [read]: Objects added, modified or deleted since a time, and by whom (user or AI task). Followed since the AI's first call in this scene.
+- max_job_result [read]: Result of a call that returned a job_id.
+
+## Navisworks (40)
+
+- nav_status [read]: Open model: program, clash_detective yes/no, files in it, units, extents, levels, counts.
+- nav_tree [read]: Selection tree: the models, or what is under one item.
+- nav_property_names [read]: Which property categories and properties the items have, with an example value.
+- nav_query [read]: Find items by name, type or any property, with columns; or counts and totals with group_by (file, type, name or 'Category.Property') and sum. Filters combine (AND). Page with next_offset.
+- nav_item [read]: All properties of up to 10 items, their box and place in the tree.
+- nav_export_csv [read]: Write items or totals (as nav_query) to a new CSV file for Excel.
+- nav_sets [read]: Saved selection and search sets.
+- nav_viewpoints [read]: Saved viewpoints.
+- nav_selection [read]: What the user has selected now.
+- nav_select [read]: Select items for the user.
+- nav_view [read]: Show something on the user's screen: a saved viewpoint, a zoom to items, a section box around them (margin mm) or section planes (below: 3000 keeps what is under z = 3000).
+- nav_image [read]: Picture of the screen, a saved viewpoint, some items (highlight colours them) or one clash (test + clash). The user's view is put back.
+- nav_clash_tests [read]: All clash tests: sides, type, tolerance, up to date or not, results by status.
+- nav_clashes [read]: Read clash results and totals for a test.
+- nav_clash_compare [read]: What came, went and stayed since an earlier run (kept automatically at each run).
+- nav_clash_report [read]: Write a report of clashes to a new file: html with pictures (opens in a browser, prints to PDF) or csv for Excel.
+- nav_clash_test [change]: Create a clash test, or change the one with this name. a and b: {set:'name'} or the filters of nav_query; a search stays up to date.
+- nav_clash_run [change]: Run clash tests; default all. Status, comments and groups of known clashes stay.
+- nav_clash_edit [change]: Set status, assign, comment or describe clashes: by name, by the filters of nav_clashes, or all=true.
+- nav_clash_group [change]: Organize clash results into groups.
+- nav_appearance [change]: Colour, transparency, hide, show, isolate or reset items. reset and show without items = the whole model.
+- nav_set_save [change]: Save items as a set. From name/type/where/revit_ids it is a search set that stays up to date (live=false: fixed items).
+- nav_viewpoint_save [change]: Save what the screen shows (camera, section, colours, hidden) as a viewpoint; with filters it zooms there first.
+- nav_rename [change]: Rename a set, viewpoint, clash test or clash group.
+- nav_delete_saved [change]: Delete sets, viewpoints or clash tests (with their results).
+- nav_files [change]: append files to the model, refresh the ones that changed on the disk, or remove one from the model (2023 and newer). Cannot be undone.
+- nav_export_nwd [change]: Write everything into a new NWD file. Never overwrites a file.
+- nav_audit [read]: Model check: units, missing or doubled files, models far away, empty sets, clash tests out of date or empty, open clashes nobody has.
+- nav_log [read]: The last requests in this Navisworks and their errors.
+- nav_run_code [change]: Run C# 5 in Navisworks: the body of a method with Document doc and Dictionary<string, object> args (Autodesk.Navisworks.Api, .DocumentParts and .Clash are imported); end with return <plain data>. The whole run is one undo step already: do not begin a transaction, and do not save or open a file. Values are in document units.
+- nav_rerun [change]: Run code of this Navisworks session again by its script_id, changed by edits if given.
+- nav_scripts [read]: Code that ran in this Navisworks session, most used first, with its script_id.
+- nav_saved_tools [read]: Saved C# tools of this user; give name to see the code.
+- nav_run_tool [change]: Run a saved tool.
+- nav_save_tool [change]: Save C# code (as for nav_run_code) as a tool, or replace one. Only with the user's yes.
+- nav_patch_tool [change]: Change a few lines of a saved tool. It must compile; the version before is kept.
+- nav_delete_tool [change]: Delete a saved tool.
+- nav_undo [change]: Undo the last change the AI made, or go back to before a task_id (with_later: also undo the changes after it). Refused if the user worked in between.
+- nav_list_undo [read]: The AI's changes that nav_undo can still take back.
+- nav_job_result [read]: Result of a call that returned a job_id.
+
+## ETABS (30)
+
+- etabs_sessions [read]: List open application sessions.
+- etabs_overview [read]: Stories, load patterns, cases, combos, materials, sections and object counts in one call.
+- etabs_check [read]: Quick model check: never saved, locked, load cases not run, frames and areas without a section. It is not a design check.
+- etabs_image [read]: Get a picture of the model.
+- etabs_selection [read]: Objects the user has selected now.
+- etabs_select [read]: Select objects by name for the user (clears the old selection). Changes nothing in the model.
+- etabs_export_table [read]: Write a whole table to a new CSV file (for Excel) in the folder 'A-M-T export' next to the model.
+- etabs_backups [read]: Backup copies that A-M-T made of this model, newest first.
+- etabs_open_backup [change]: Open a copy of a saved backup.
+- etabs_run_code [change]: Run custom C# through the application API. Review the code first.
+- etabs_rerun [change]: Run code of this session again by its script_id, changed by edits if given.
+- etabs_scripts [read]: Code that ran in this session, most used first, with its script_id.
+- etabs_patch_tool [change]: Change a few lines of a saved tool. It must compile; the version before is kept.
+- etabs_changes [read]: What the AI changed in models through A-M-T: time, new and deleted objects, backup. Changes the user made are not in it.
+- etabs_job_result [read]: Result of a call that returned a job_id.
+- etabs_saved_tools [read]: Saved C# tools of this user; give name to see the code.
+- etabs_run_tool [change]: Run a saved tool.
+- etabs_save_tool [change]: Save C# code (as for run_code) as a tool, or replace one. Only with the user's yes.
+- etabs_delete_tool [change]: Delete a saved tool.
+- etabs_log [read]: The last requests and their errors.
+- etabs_host_window [read]: Open the A-M-T MCP Host window on the user's screen, where only the user can change the permissions.
+- etabs_status [read]: Connection, version, model file, units, locked or not, running analysis.
+- etabs_list_tables [read]: Names of the model and result tables that have data now.
+- etabs_read_table [read]: Read a table, in the model's units. where = {field: value} exact match.
+- etabs_select_results [change]: Choose which load cases and combos the result tables show. Does not change the structure.
+- etabs_edit_table [change]: Change rows of an editable table, or add rows. update = [{where:{field:value}, set:{field:value}}]; add = [{field:value}]. A copy of the saved model file is made first.
+- etabs_run_analysis [change]: Run the analysis. It saves nothing by itself and needs a model that was saved once. A long run returns a job_id.
+- etabs_api_search [read]: Find functions of the installed CSI API with their exact arguments, e.g. 'FrameObj section' or 'eUnits'.
+- etabs_api_read [read]: Call a Get.../Count function: path like 'FrameObj.GetSection', args = {argument: value}; ref arguments can be left out and come back in the answer.
+- etabs_api_change [change]: Call a function that changes the model, e.g. 'FrameObj.SetSection'. Enum arguments take their name. A copy of the saved model file is made first.
+
+## SAFE (30)
+
+- safe_sessions [read]: List open application sessions.
+- safe_overview [read]: Stories, load patterns, cases, combos, materials, sections and object counts in one call.
+- safe_check [read]: Quick model check: never saved, locked, load cases not run, frames and areas without a section. It is not a design check.
+- safe_image [read]: Get a picture of the model.
+- safe_selection [read]: Objects the user has selected now.
+- safe_select [read]: Select objects by name for the user (clears the old selection). Changes nothing in the model.
+- safe_export_table [read]: Write a whole table to a new CSV file (for Excel) in the folder 'A-M-T export' next to the model.
+- safe_backups [read]: Backup copies that A-M-T made of this model, newest first.
+- safe_open_backup [change]: Open a copy of a saved backup.
+- safe_run_code [change]: Run custom C# through the application API. Review the code first.
+- safe_rerun [change]: Run code of this session again by its script_id, changed by edits if given.
+- safe_scripts [read]: Code that ran in this session, most used first, with its script_id.
+- safe_patch_tool [change]: Change a few lines of a saved tool. It must compile; the version before is kept.
+- safe_changes [read]: What the AI changed in models through A-M-T: time, new and deleted objects, backup. Changes the user made are not in it.
+- safe_job_result [read]: Result of a call that returned a job_id.
+- safe_saved_tools [read]: Saved C# tools of this user; give name to see the code.
+- safe_run_tool [change]: Run a saved tool.
+- safe_save_tool [change]: Save C# code (as for run_code) as a tool, or replace one. Only with the user's yes.
+- safe_delete_tool [change]: Delete a saved tool.
+- safe_log [read]: The last requests and their errors.
+- safe_host_window [read]: Open the A-M-T MCP Host window on the user's screen, where only the user can change the permissions.
+- safe_status [read]: Connection, version, model file, units, locked or not, running analysis.
+- safe_list_tables [read]: Names of the model and result tables that have data now.
+- safe_read_table [read]: Read a table, in the model's units. where = {field: value} exact match.
+- safe_select_results [change]: Choose which load cases and combos the result tables show. Does not change the structure.
+- safe_edit_table [change]: Change rows of an editable table, or add rows. update = [{where:{field:value}, set:{field:value}}]; add = [{field:value}]. A copy of the saved model file is made first.
+- safe_run_analysis [change]: Run the analysis. It saves nothing by itself and needs a model that was saved once. A long run returns a job_id.
+- safe_api_search [read]: Find functions of the installed CSI API with their exact arguments, e.g. 'FrameObj section' or 'eUnits'.
+- safe_api_read [read]: Call a Get.../Count function: path like 'FrameObj.GetSection', args = {argument: value}; ref arguments can be left out and come back in the answer.
+- safe_api_change [change]: Call a function that changes the model, e.g. 'FrameObj.SetSection'. Enum arguments take their name. A copy of the saved model file is made first.
+
+## Excel (4)
+
+- excel_status [read]: Open workbooks, their sheets, the active sheet, the selection and the used range. Start here.
+- excel_read [read]: Read cell values and optionally formulas in a range. Specify the range to limit the response.
+- excel_write [change]: Writes values (rows of cells) starting at a cell; text starting with = is a formula. Returns the previous values: Excel cannot undo this with Ctrl+Z.
+- excel_add_sheet [change]: Adds a sheet after the last one.
+
+## Word (3)
+
+- word_status [read]: Open documents, the active one (pages, words) and the selected text. Start here.
+- word_read [read]: Paragraphs of a document with their number and style, from a paragraph on, up to max_chars.
+- word_write [change]: Writes text. mode: replace_selection, after_selection, append (end of document) or replace_all (every 'find' becomes 'text'). One Ctrl+Z step in Word.
+
+## PowerPoint (4)
+
+- powerpoint_status [read]: Open presentations, the active one, its slide count and the slide shown. Start here.
+- powerpoint_read [read]: Text of slides (each shape by name) and their notes.
+- powerpoint_add_slide [change]: Adds a title and text slide.
+- powerpoint_set_text [change]: Replaces the text of one shape on a slide.
+
+# CODE CHECK rules
+
+Lengths are in mm unless the rule says otherwise. Confirm every value with the responsible engineer and the original source.
+
+## Parking (49)
+
+- PK-SA-01 [SA, all] parking.stall.perp: عرض الموقف العمودي والمائل. w = 2800. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-02 [SA, all] parking.stall.perp: طول الموقف العمودي والمائل. l = 5500. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-03 [SA, all] parking.stall.parallel: عرض الموقف الموازي. w = 2500. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-04 [SA, all] parking.stall.parallel: طول الموقف الموازي. l = 6500. وزارة البلديات والإسكان - دليل المعايير التخطيطية والتصميمية لمواقف السيارات: المعايير التصميمية العامة, أبعاد المواقف - بند 1 (شكل 3)
+- PK-SA-07 [SA, all] parking.aisle.90: عرض الممر - موقف 90°: اتجاه واحد / اتجاهين. one = 7500, two = 7500. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-08 [SA, all] parking.aisle.60: عرض الممر - موقف 60°: اتجاه واحد / اتجاهين. one = 5000, two = 7200. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-09 [SA, all] parking.aisle.45: عرض الممر - موقف 45°: اتجاه واحد / اتجاهين. one = 5000, two = 7200. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-10 [SA, all] parking.aisle.30: عرض الممر - موقف 30°: اتجاه واحد / اتجاهين. one = 5000, two = 7200. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-11 [SA, all] parking.aisle.parallel: عرض الممر - موقف موازي: اتجاه واحد / اتجاهين. one = 4000, two = 7000. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-12 [SA, all] parking.ramp.slope.straight: أقصى ميل للرامب المستقيم. max = 18. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-13 [SA, all] parking.ramp.slope.curved: أقصى ميل للرامب المنحني أحادي الاتجاه. max = 12. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-14 [SA, all] parking.ramp.width.straight: عرض الرامب المستقيم: اتجاه واحد / اتجاهين. one = 3500, two = 7000. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-15 [SA, all] parking.ramp.width.curved.cw: عرض الرامب المنحني مع عقارب الساعة: اتجاه واحد / اتجاهين. one = 6100, two = 12200. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-16 [SA, all] parking.ramp.width.curved.ccw: عرض الرامب المنحني عكس عقارب الساعة: اتجاه واحد / اتجاهين. one = 4570, two = 9140. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-17 [SA, all] parking.ramp.radius.inner: نصف القطر الداخلي للرامب المنحني. min = 5180. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-18 [SA, all] parking.ramp.radius.outer.cw: نصف القطر الخارجي - مع عقارب الساعة: اتجاه واحد / اتجاهين. one = 11280, two = 17280. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-19 [SA, all] parking.ramp.radius.outer.ccw: نصف القطر الخارجي - عكس عقارب الساعة: اتجاه واحد / اتجاهين. one = 9570, two = 14230. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-20 [SA, all] parking.ramp.transition.slope: ميل الانتقال في أول الرامب وآخره. max = 10. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-21 [SA, all] parking.ramp.transition.length: طول الانتقال لكل طرف. min = 5000. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-22 [SA, all] parking.clearheight: الارتفاع الصافي للجراج. min = 2500. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-23 [SA, all] parking.ramp.clearheight: الارتفاع الصافي للرامب. min = 2500. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-24 [SA, all] parking.turn.inner: نصف قطر الدوران الداخلي للممر. min = 2600. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-SA-25 [SA, all] parking.turn.outer: نصف قطر الدوران الخارجي: اتجاه واحد / اتجاهين. one = 6100, two = 10600. دليل تصميم مواقف السيارات - وزارة البلديات والإسكان (1441هـ / 2019) - القيم من المستخدم
+- PK-EG-01 [EG, all] parking.stall.perp: مقاس الموقف العمودي: العرض × الطول. w = 2200, l = 4700. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-02 [EG, res] parking.stall.angled: مقاس الموقف المائل (سكني / إداري): العرض × الطول. w = 2300, l = 5000. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-02B [EG, nonres] parking.stall.angled: مقاس الموقف المائل (تجاري / انتظار قصير): العرض × الطول. w = 2500, l = 5000. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-03 [EG, all] parking.stall.parallel: مقاس الموقف الموازي: العرض × الطول. w = 2500, l = 6500. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-04 [EG, all] parking.aisle.90: عرض الممر - موقف 90°: اتجاه واحد / اتجاهين. one = 6000, two = 7000. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-05 [EG, all] parking.aisle.60: عرض الممر - موقف 60°: اتجاه واحد / اتجاهين. one = 5000, two = 7920. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-06 [EG, all] parking.aisle.45: عرض الممر - موقف 45°: اتجاه واحد / اتجاهين. one = 4500, two = 6710. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-07 [EG, all] parking.aisle.30: عرض الممر - موقف 30°: اتجاه واحد / اتجاهين. one = 4250, two = 6710. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-08 [EG, all] parking.aisle.parallel: عرض الممر - موقف موازي: اتجاه واحد / اتجاهين. one = 5500, two = 6710. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-09 [EG, all] parking.aisle.nomaneuver: ممر حركة بدون مناورات: اتجاه واحد / اتجاهين. one = 3000, two = 6000. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-10 [EG, all] parking.ramp.slope.straight: أقصى ميل للرامب المستقيم. max = 15. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-11 [EG, all] parking.ramp.slope.curved: أقصى ميل للرامب المنحني. max = 12. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-12 [EG, all] parking.ramp.crossslope: أقصى ميل عرضي للرامب المنحني. max = 4. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-13 [EG, all] parking.ramp.width.straight: عرض الرامب المستقيم: اتجاه واحد / اتجاهين. one = 3000, two = 6000. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-14 [EG, all] parking.ramp.width.curved: عرض الرامب المنحني: اتجاه واحد / اتجاهين. one = 4500, two = 9600. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-15 [EG, all] parking.ramp.radius.inner: نصف القطر الداخلي للرامب المنحني. min = 5300. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-16 [EG, all] parking.ramp.radius.outer: نصف القطر الخارجي: اتجاه واحد / اتجاهين. one = 9800, two = 14900. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-17 [EG, all] parking.ramp.transition.slope: ميل الانتقال في أول الرامب وآخره. half = 1. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-18 [EG, all] parking.ramp.transition.length: طول الانتقال لكل طرف. min = 3000. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-19 [EG, all] parking.ramp.transition.required: الانتقال مطلوب لما ميل الرامب يزيد عن. above = 10. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-20 [EG, all] parking.clearheight: الارتفاع الصافي للجراج. min = 2200. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-21 [EG, all] parking.ramp.clearheight: الارتفاع الصافي للرامب. min = 2200. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-22 [EG, all] parking.turn.inner: نصف قطر الدوران الداخلي في الملفات. min = 5300. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-22B [EG, all] parking.turn.outer: نصف قطر الدوران الخارجي: اتجاه واحد / اتجاهين. one = 9800, two = 14900. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- PK-EG-23 [EG, all] door.garage: عرض باب الجراج. min = 2800. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 97
+- PK-INT-02 [INT, all] parking.clearheight: الارتفاع الصافي في الجراج (كل دور). min = 2134. International Building Code 2021 (ICC), 406.2.2
+
+## Stairs (19)
+
+- ST-SA-01 [SA, all] stairs.riser: ارتفاع القائمة. max = 178. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1011.5.2
+- ST-SA-02 [SA, all] stairs.riser: ارتفاع القائمة. min = 102. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1011.5.2
+- ST-SA-03 [SA, all] stairs.tread: عمق النائمة. min = 279. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1011.5.2
+- ST-SA-05 [SA, all] stairs.width: عرض السلم: عام / سلالم سكنية محدودة الاستخدام. min = 1118, min_small = 914. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1011.2
+- ST-SA-06 [SA, all] stairs.headroom: الارتفاع الصافي فوق السلم. min = 2032. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1011.3
+- ST-SA-07 [SA, all] stairs.flight.rise: أقصى ارتفاع للقلبة الواحدة. max = 3658. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1011.8
+- ST-EG-01 [EG, all] stairs.riser: ارتفاع القائمة. max = 170. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 100
+- ST-EG-02 [EG, all] stairs.tread: عمق النائمة. min = 270. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 100
+- ST-EG-03 [EG, all] stairs.flight.risers: عدد القوائم المتتالية قبل البسطة. max = 14. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 100
+- ST-EG-04 [EG, all] stairs.landing: عمق البسطة. treads = 4. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 100
+- ST-EG-05 [EG, all] stairs.headroom: الارتفاع الصافي فوق السلم. min = 2100. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 100
+- ST-EG-06 [EG, all] stairs.width: عرض السلم (الطول الظاهر للدرجة): 4 وحدات أو أقل في الدور / أكتر من 4 (السلم الرئيسي). min = 1100, min_large = 1300. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 100
+- ST-INT-01 [INT, all] stairs.riser: ارتفاع القائمة. max = 178, min = 102. International Building Code 2021 (ICC), 1011.5.2
+- ST-INT-02 [INT, all] stairs.tread: عمق النائمة. min = 279. International Building Code 2021 (ICC), 1011.5.2
+- ST-INT-03 [INT, res] stairs.dwelling: استثناء داخل الوحدة السكنية: قائمة / نائمة. riser_max = 197, tread_min = 254. International Building Code 2021 (ICC), 1011.5.2 استثناء
+- ST-INT-04 [INT, all] stairs.width: عرض السلم. min = 1118, min_small = 914. International Building Code 2021 (ICC), 1011.2
+- ST-INT-05 [INT, all] stairs.headroom: الارتفاع الصافي فوق السلم. min = 2032. International Building Code 2021 (ICC), 1011.3
+- ST-INT-06 [INT, all] stairs.landing: عمق البسطة. cap = 1219. International Building Code 2021 (ICC), 1011.6
+- ST-INT-07 [INT, all] stairs.flight.rise: أقصى ارتفاع للقلبة الواحدة. max = 3658. International Building Code 2021 (ICC), 1011.8
+
+## Guards and handrails (11)
+
+- GR-SA-01 [SA, all] guard.height: ارتفاع الحاجز (Guard). min = 1067. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1015.3
+- GR-SA-04 [SA, all] guard.required.drop: الحاجز مطلوب لما فرق المنسوب أكبر من. min = 762. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1015.2
+- GR-SA-02 [SA, all] guard.opening: فتحات الحاجز (كرة لا تعدي). max = 102. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1015.4
+- GR-SA-03 [SA, all] handrail.height: ارتفاع الهاندريل. min = 864, max = 965. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1014.2
+- GR-EG-01 [EG, all] guard.height.stair: ارتفاع درابزين السلم. min = 900. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 100
+- GR-EG-02 [EG, all] guard.height.balcony: ارتفاع درابزين البلكونات والتراسات. min = 900, floors = 5, step = 50, cap = 1200. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 103
+- GR-EG-03 [EG, all] guard.opening: فتحات الدرابزين. max = 100. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 103
+- GR-INT-01 [INT, all] guard.height: ارتفاع الحاجز. min = 1067, min_dwelling = 914. International Building Code 2021 (ICC), 1015.3
+- GR-INT-02 [INT, all] guard.opening: فتحات الحاجز. max = 102. International Building Code 2021 (ICC), 1015.4
+- GR-INT-03 [INT, all] guard.required.drop: الحاجز مطلوب لما فرق المنسوب أكبر من. min = 762. International Building Code 2021 (ICC), 1015.2
+- GR-INT-04 [INT, all] handrail.height: ارتفاع الهاندريل. min = 864, max = 965. International Building Code 2021 (ICC), 1014.2
+
+## Rooms (18)
+
+- RM-SA-01 [SA, res] room.bedroom: غرفة نوم: المساحة / أقل عرض. area = 6.5, width = 2100. الكود السعودي للمباني السكنية SBC 1101 (2018) - الاشتراطات المعمارية - القيم من المستخدم (الرابط فهرس المحتويات، النص الكامل يحتاج حساب على sbc.gov.sa), 304 - الحد الأدنى لمساحات الغرف (ص 75)
+- RM-SA-01B [SA, res] room.living: معيشة / صالة / مجلس / طعام: المساحة / أقل عرض. area = 11.2, width = 2800. الكود السعودي للمباني السكنية SBC 1101 (2018) - الاشتراطات المعمارية - القيم من المستخدم (الرابط فهرس المحتويات، النص الكامل يحتاج حساب على sbc.gov.sa), 304 - الحد الأدنى لمساحات الغرف (ص 75)
+- RM-SA-01C [SA, res] room.kitchen: مطبخ: المساحة / أقل عرض. area = 5, width = 1800. الكود السعودي للمباني السكنية SBC 1101 (2018) - الاشتراطات المعمارية - القيم من المستخدم (الرابط فهرس المحتويات، النص الكامل يحتاج حساب على sbc.gov.sa), 304 - الحد الأدنى لمساحات الغرف (ص 75)
+- RM-SA-01D [SA, res] room.bath: حمام: المساحة / أقل عرض. area = 2.8, width = 1400. الكود السعودي للمباني السكنية SBC 1101 (2018) - الاشتراطات المعمارية - القيم من المستخدم (الرابط فهرس المحتويات، النص الكامل يحتاج حساب على sbc.gov.sa), 304 - الحد الأدنى لمساحات الغرف (ص 75)
+- RM-SA-01E [SA, res] room.wc: دورة مياه: المساحة / أقل عرض. area = 2, width = 1200. الكود السعودي للمباني السكنية SBC 1101 (2018) - الاشتراطات المعمارية - القيم من المستخدم (الرابط فهرس المحتويات، النص الكامل يحتاج حساب على sbc.gov.sa), 304 - الحد الأدنى لمساحات الغرف (ص 75)
+- RM-SA-02 [SA, all] room.height: الارتفاع الصافي للأدوار. min = 2286. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1208.2
+- RM-EG-01 [EG, all] room.height: الارتفاع الصافي للدور. min = 2700. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 93
+- RM-EG-02 [EG, all] room.height.service: الارتفاع الصافي للمداخل والممرات والحمامات والغسيل وغرف الحراس. min = 2300. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 93
+- RM-EG-03 [EG, res] room.habitable: غرفة سكنية (نوم / معيشة): المساحة. area = 7.5. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 94
+- RM-EG-04 [EG, res] room.habitable: غرفة سكنية: أقل ضلع. width = 2500. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 94
+- RM-EG-05 [EG, res] room.kitchen: مطبخ: المساحة / أقل ضلع. area = 3, width = 1500. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 94
+- RM-EG-06 [EG, all] room.bath: حمام: المساحة / أقل ضلع. area = 1.5, width = 1200. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 94
+- RM-EG-07 [EG, all] room.wc: دورة مياه: المساحة / أقل ضلع. area = 0.8, width = 800. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 94
+- RM-EG-08 [EG, all] room.guard: غرفة حارس: المساحة / أقل ضلع. area = 5, width = 2000. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 94
+- RM-INT-01 [INT, all] room.height: الارتفاع الصافي للغرف المشغولة. min = 2286. International Building Code 2021 (ICC), 1208.2
+- RM-INT-02 [INT, res] room.habitable: أقل بُعد للغرفة السكنية المشغولة. width = 2134. International Building Code 2021 (ICC), 1208.1
+- RM-INT-03 [INT, res] room.largest: غرفة واحدة على الأقل في الوحدة السكنية. area = 11.1. International Building Code 2021 (ICC), 1208.3
+- RM-INT-04 [INT, res] room.habitable: باقي الغرف المشغولة (غير المطبخ). area = 6.5. International Building Code 2021 (ICC), 1208.3
+
+## Lighting and ventilation (8)
+
+- LV-SA-01 [SA, all] light.glazing: مساحة الزجاج للإضاءة الطبيعية. pct = 8. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1204.2
+- LV-SA-02 [SA, all] vent.open: المساحة القابلة للفتح للتهوية الطبيعية. pct = 4. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1202.5.1
+- LV-EG-01 [EG, res] light.glazing: فتحات غرف النوم والمعيشة. pct = 8. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 96
+- LV-EG-02 [EG, all] light.glazing.service: فتحات الخدمات (حمام، مطبخ، دورة مياه، سلم). pct = 10. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 96
+- LV-EG-03 [EG, all] window.minarea: أقل مساحة للفتحة الواحدة: غرف ومكاتب وسلالم / خدمات. habitable = 0.5, service = 0.25. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 96
+- LV-EG-04 [EG, all] window.sill: جلسة الشباك (لو مفيش بلكونة أو درابزين 0.9). min = 900. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 96
+- LV-INT-01 [INT, all] light.glazing: الإضاءة الطبيعية: مساحة الزجاج. pct = 8. International Building Code 2021 (ICC), 1204.2
+- LV-INT-02 [INT, all] vent.open: التهوية الطبيعية: المساحة القابلة للفتح. pct = 4. International Building Code 2021 (ICC), 1202.5.1
+
+## Corridors (6)
+
+- CO-SA-01 [SA, all] corridor.width: عرض الطرقة (عام). min = 1118. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1020.3
+- CO-SA-02 [SA, all] corridor.width: عرض الطرقة لإشغال أقل من 50. small = 914. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1020.3
+- CO-EG-01 [EG, res] corridor.width: عرض الطرقة / اللوبي (الطرقات الداخلية في السكني). min = 1200. الكود المصري - قيم بعتها المستخدم
+- CO-EG-02 [EG, all] elevator.required: المصعد مطلوب لو منسوب آخر دور أعلى من. res = 17, nonres = 10. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 147
+- CO-INT-01 [INT, all] corridor.width: عرض الطرقة (عام). min = 1118. International Building Code 2021 (ICC), 1020.3
+- CO-INT-02 [INT, all] corridor.width: عرض الطرقة: إشغال أقل من 50 / داخل الوحدة السكنية. small = 914. International Building Code 2021 (ICC), 1020.3
+
+## Doors (7)
+
+- DR-SA-01 [SA, all] door.width: العرض الصافي للباب. min = 813. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1010.1.1
+- DR-SA-02 [SA, all] door.height: ارتفاع الباب. min = 2032. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1010.1.1
+- DR-EG-01 [EG, all] door.width: أبواب الغرف والمكاتب. min = 800. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 97
+- DR-EG-02 [EG, all] door.width.service: أبواب المطابخ والحمامات ودورات المياه. min = 700. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 97
+- DR-EG-03 [EG, nonres] door.width.shop: أبواب المحلات. min = 1000. اللائحة التنفيذية لقانون البناء الموحد 119 لسنة 2008 (قرار 144 لسنة 2009), المادة 97
+- DR-INT-01 [INT, all] door.width: العرض الصافي للباب. min = 813. International Building Code 2021 (ICC), 1010.1.1
+- DR-INT-02 [INT, all] door.height: ارتفاع الباب. min = 2032. International Building Code 2021 (ICC), 1010.1.1
+
+## Accessibility (22)
+
+- AC-SA-01 [SA, all] access.stall.parallel: موقف ذوي الإعاقة الموازي. w = 3900, l = 5400. كود الوصول الشامل لمدينة الرياض - الهيئة الملكية لمدينة الرياض - القيم من المستخدم
+- AC-SA-02 [SA, all] access.stall.perp: موقف ذوي الإعاقة العمودي. w = 2400, l = 6100. كود الوصول الشامل لمدينة الرياض - الهيئة الملكية لمدينة الرياض - القيم من المستخدم
+- AC-SA-03 [SA, all] access.stall.angled: موقف ذوي الإعاقة المائل. w = 2900, l = 6350. كود الوصول الشامل لمدينة الرياض - الهيئة الملكية لمدينة الرياض - القيم من المستخدم
+- AC-SA-03B [SA, all] access.aisle: ممر الوصول جنب موقف ذوي الإعاقة. min = 1200. كود الوصول الشامل لمدينة الرياض - الهيئة الملكية لمدينة الرياض - القيم من المستخدم
+- AC-SA-04 [SA, all] access.count: عدد مواقف ذوي الإعاقة. pct = 5, min = 2. وزارة البلديات والإسكان - دليل المعايير التخطيطية والتصميمية لمواقف السيارات: المعايير التصميمية العامة, مواقف ذوي الإعاقة - بند 4
+- AC-EG-01 [EG, all] access.door.width: العرض الصافي للأبواب. min = 850. اللائحة التنفيذية لقانون 10 لسنة 2018 / الكود المصري لذوي الإعاقة - مصدر صحفي
+- AC-EG-03 [EG, all] access.stall.perp: مقاس موقف ذوي الإعاقة: العرض × الطول. w = 3600, l = 5500. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- AC-EG-04 [EG, all] access.aisle: ممر الوصول جنب موقف ذوي الإعاقة. min = 1200. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- AC-EG-05 [EG, all] access.count: عدد مواقف ذوي الإعاقة: نسبة من الإجمالي / أقل عدد. pct = 5, min = 2. الكود المصري لاشتراطات الأمان للمنشآت متعددة الأغراض - الجزء الأول الجراجات (قرار 139 لسنة 2024) - المركز القومي لبحوث الإسكان والبناء
+- AC-EG-06 [EG, all] access.ramp.slope: أقصى ميل لمنحدر المشاة لذوي الإعاقة. max = 8.333. الكود المصري لتصميم الفراغات الخارجية والمباني لاستخدام المعاقين - كود 601 (2003) - نسخة منشورة على موقع جمعية iHelp, 3-3-2 نسبة الانحدار - جدول (3-1)
+- AC-EG-07 [EG, res] access.ramp.width: أقل عرض لمنحدر ذوي الإعاقة (سكني). min = 1000. الكود المصري لتصميم الفراغات الخارجية والمباني لاستخدام المعاقين - كود 601 (2003) - نسخة منشورة على موقع جمعية iHelp, 3-3-1 عرض المنحدر
+- AC-EG-08 [EG, nonres] access.ramp.width: أقل عرض لمنحدر ذوي الإعاقة (مباني عامة). min = 1500. الكود المصري لتصميم الفراغات الخارجية والمباني لاستخدام المعاقين - كود 601 (2003) - نسخة منشورة على موقع جمعية iHelp, 3-3-1 عرض المنحدر
+- AC-INT-01 [INT, all] access.turn: دائرة الدوران للكرسي المتحرك. min = 1524. 2010 ADA Standards for Accessible Design, 304.3.1
+- AC-INT-03 [INT, all] access.route.width: عرض مسار الحركة. min = 914. 2010 ADA Standards for Accessible Design, 403.5.1
+- AC-INT-04 [INT, all] access.door.width: العرض الصافي للباب. min = 813. 2010 ADA Standards for Accessible Design, 404.2.3
+- AC-INT-07 [INT, all] access.ramp.slope: ميل المنحدر. max = 8.333. 2010 ADA Standards for Accessible Design, 405.2
+- AC-INT-08 [INT, all] access.ramp.rise: أقصى ارتفاع للقلبة الواحدة من المنحدر. max = 762. 2010 ADA Standards for Accessible Design, 405.6
+- AC-INT-09 [INT, all] access.ramp.width: عرض المنحدر الصافي. min = 914. 2010 ADA Standards for Accessible Design, 405.5
+- AC-INT-10 [INT, all] access.ramp.landing: طول بسطة المنحدر. min = 1524. 2010 ADA Standards for Accessible Design, 405.7.3
+- AC-INT-11 [INT, all] access.stall.perp: موقف ذوي الإعاقة: سيارة / فان. w = 2438, w_van = 3353. 2010 ADA Standards for Accessible Design, 502.2
+- AC-INT-12 [INT, all] access.aisle: ممر الانتقال جنب الموقف. min = 1524. 2010 ADA Standards for Accessible Design, 502.3.1
+- AC-INT-14 [INT, all] access.count: عدد مواقف ذوي الإعاقة (1-25:1 / 26-50:2 / 51-75:3 / 76-100:4 / 101-150:5 / 151-200:6 / 201-300:7 / 301-400:8 / 401-500:9 / 501-1000: 2% / فوق 1000: 20 + 1 لكل 100). ada_table = 1. 2010 ADA Standards for Accessible Design, 208.2
+
+## Safety (16)
+
+- LS-SA-01 [SA, res] egress.travel: أقصى مسافة هروب لباب السلم - سكني: بدون رشاشات / مع رشاشات. plain = 61, sprinklered = 76. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1017.2
+- LS-SA-02 [SA, nonres] egress.travel: أقصى مسافة هروب - إداري: بدون / مع رشاشات. plain = 61, sprinklered = 91. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1017.2
+- LS-SA-03 [SA, all] fire.stair.high: مقاومة حريق بيت السلم - 4 أدوار أو أكتر: الحيطة / الباب. wall = 120, door = 90. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1023.2 / 716.1
+- LS-SA-04 [SA, all] fire.stair.low: مقاومة حريق بيت السلم - أقل من 4 أدوار: الحيطة / الباب. wall = 60, door = 60. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 1023.2 / 716.1
+- LS-SA-05 [SA, all] fire.shaft.high: مقاومة حريق الشافت - 4 أدوار أو أكتر: الحيطة / الباب. wall = 120, door = 90. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 713.4 / 716.1
+- LS-SA-06 [SA, all] fire.shaft.low: مقاومة حريق الشافت - أقل من 4 أدوار: الحيطة / الباب. wall = 60, door = 60. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 713.4 / 716.1
+- LS-EG-01 [EG, res] egress.travel: أقصى مسافة هروب لباب السلم - سكني وإداري: بدون رشاشات / مع رشاشات. plain = 30, sprinklered = 45. الكود المصري - قيم بعتها المستخدم
+- LS-EG-02 [EG, nonres] egress.travel: أقصى مسافة هروب - تجاري: بدون / مع رشاشات. plain = 30, sprinklered = 60. الكود المصري - قيم بعتها المستخدم
+- LS-EG-03 [EG, all] fire.stair.high: مقاومة حريق بيت السلم: الحيطة / الباب. wall = 120, door = 90. الكود المصري - قيم بعتها المستخدم
+- LS-EG-04 [EG, all] fire.shaft.high: مقاومة حريق الشافت: الحيطة / الباب. wall = 120, door = 90. الكود المصري - قيم بعتها المستخدم
+- LS-INT-01 [INT, res] egress.travel: أقصى مسافة هروب - سكني R: بدون / مع رشاشات. plain = 61, sprinklered = 76. International Building Code 2021 (ICC), 1017.2
+- LS-INT-02 [INT, nonres] egress.travel: أقصى مسافة هروب - إداري B: بدون / مع رشاشات. plain = 61, sprinklered = 91. International Building Code 2021 (ICC), 1017.2
+- LS-INT-03 [INT, all] fire.stair.high: مقاومة حريق بيت السلم - 4 أدوار أو أكتر: الحيطة / الباب. wall = 120, door = 90. International Building Code 2021 (ICC), 1023.2 / 716.1
+- LS-INT-04 [INT, all] fire.stair.low: مقاومة حريق بيت السلم - أقل من 4 أدوار: الحيطة / الباب. wall = 60, door = 60. International Building Code 2021 (ICC), 1023.2 / 716.1
+- LS-INT-05 [INT, all] fire.shaft.high: مقاومة حريق الشافت - 4 أدوار أو أكتر: الحيطة / الباب. wall = 120, door = 90. International Building Code 2021 (ICC), 713.4 / 716.1
+- LS-INT-06 [INT, all] fire.shaft.low: مقاومة حريق الشافت - أقل من 4 أدوار: الحيطة / الباب. wall = 60, door = 60. International Building Code 2021 (ICC), 713.4 / 716.1
+
+## Structure (63)
+
+- SR-SA-01 [SA, all] str.column.special: أقل بُعد للعمود في إطار مقاوم للعزوم خاص (مقاوم للزلازل). min = 300. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 18.7.2.1(a)
+- SR-SA-02 [SA, all] str.column.special: نسبة البُعد الصغير للبُعد العمودي عليه في العمود (إطار خاص). ratio = 0.4. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 18.7.2.1(b)
+- SR-SA-03 [SA, all] str.wall.bearing: سُمك الحائط الخرساني الحامل (طريقة التصميم المبسطة). min = 100, ratio = 25. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), جدول 11.3.1.1 حاشية 1، 11.5.3
+- SR-SA-04 [SA, all] str.wall.basement: سُمك حائط البدروم الخارجي وحائط الأساس (طريقة التصميم المبسطة). min = 190. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), جدول 11.3.1.1 حاشية 1
+- SR-SA-05 [SA, all] str.slab.oneway: سُمك البلاطة المصمتة اتجاه واحد من غير حساب ترخيم: بسيطة / طرف مستمر / طرفين مستمرين / كابولي. simple = 20, one = 24, both = 28, cant = 10. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), جدول 7.3.1.1، 7.3.2
+- SR-SA-06 [SA, all] str.beam.depth: عمق الكمرة الكلي من غير حساب ترخيم: بسيطة / طرف مستمر / طرفين مستمرين / كابولي. simple = 16, one = 18.5, both = 21, cant = 8. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), جدول 9.3.1.1، 9.3.2
+- SR-SA-07 [SA, all] str.slab.flat: سُمك البلاطة المسطحة من غير Drop: طرفية من غير كمرة حافة / داخلية أو بكمرة حافة / أقل سُمك. ext = 30, int = 33, min = 125. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 8.3.1.1 وجدوله
+- SR-SA-08 [SA, all] str.slab.flatdrop: سُمك البلاطة المسطحة مع Drop panel: طرفية من غير كمرة حافة / داخلية أو بكمرة حافة / أقل سُمك. ext = 33, int = 36, min = 100. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 8.2.4، 8.3.1.1 وجدوله
+- SR-SA-09 [SA, all] str.opening.column: فتحة في بلاطة قريبة من العمود (بتقلل محيط مقاومة الاختراق). h = 10, strip = 1. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 22.6.4.3
+- SR-SA-10 [SA, all] str.cover: الغطاء الخرساني: صب على التربة / معرض للجو أو للتربة 18 مم فأكبر / معرض 16 مم فأقل / داخلي بلاطات وحوائط / داخلي كمرات وأعمدة. soil = 75, ext_large = 50, ext_small = 40, int_slab = 20, int_beam = 40. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), جدول 20.6.1.3.1
+- SR-SA-11 [SA, all] str.bar.spacing: أقل مسافة صافية بين أسياخ الطبقة الواحدة (كمرات وبلاطات). min = 25. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 25.2.1، 25.2.2
+- SR-SA-12 [SA, all] str.col.bar.spacing: أقل مسافة صافية بين أسياخ العمود الطولية. min = 40. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 25.2.3
+- SR-SA-13 [SA, all] str.slab.bar.spacing: أقصى تباعد (محور لمحور) لحديد البلاطة الرئيسي اتجاه واحد. h = 3, max = 450. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 7.7.2.2 - 7.7.2.3
+- SR-SA-14 [SA, all] str.slab2.bar.spacing: أقصى تباعد لحديد البلاطة ذات الاتجاهين: عند القطاع الحرج / باقي القطاعات. crit = 2, other = 3, max = 450. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 8.7.2.2
+- SR-SA-15 [SA, all] str.column.steel: نسبة حديد العمود الطولي: أدنى / أقصى عادي / أقصى إطار خاص. min = 1, max = 8, max_special = 6. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 10.6.1.1، 18.7.4.1
+- SR-SA-16 [SA, all] str.column.bars: أقل عدد أسياخ طولية في العمود: بكانات مستطيلة أو دائرية / بحلزون أو أطواق إطار خاص. rect = 4, round = 6. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 10.7.3.1، 18.7.4.2
+- SR-SA-17 [SA, all] str.footing: العمق الفعّال للقاعدة المسلحة (من وش الضغط لمركز الحديد السفلي). d = 150. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 13.3.1.2
+- SR-EG-01 [EG, all] str.column.min: أقل بُعد للعمود المستطيل / قطر العمود الدائري. rect = 200, round = 200. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 6-4-7 هـ
+- SR-EG-02 [EG, all] str.column.special: أقل بُعد للعمود في الإطارات ذات الممطولية الكافية / نسبته للبُعد الأكبر. min = 300, ratio = 0.4. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 6-8-2-3-2 أ
+- SR-EG-03 [EG, all] str.slab.min: أقل سُمك للبلاطة المصمتة المصبوبة في الموقع: أحمال استاتيكية / أحمال ديناميكية أو متحركة. min = 80, dynamic = 120. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 6-2-1-2-1 فقرة 3
+- SR-EG-04 [EG, all] str.slab.oneway: سُمك البلاطة المصمتة اتجاه واحد من غير حساب ترخيم (البحر الخالص): بسيطة / طرف مستمر / طرفين مستمرين / كابولي. simple = 25, one = 28, both = 31, cant = 10. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, جدول 4-10
+- SR-EG-04B [EG, all] str.slab.oneway.eff: حد البلاطة المصمتة اتجاه واحد على البحر الفعّال: بسيطة / طرف مستمر / طرفين مستمرين. simple = 30, one = 35, both = 40. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 6-2-1-2-1
+- SR-EG-05 [EG, all] str.beam.depth: عمق الكمرة المستطيلة الجاسئة من غير حساب ترخيم (البحر الخالص): بسيطة / طرف مستمر / طرفين مستمرين / كابولي. simple = 12, one = 14, both = 16, cant = 5. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, جدول 4-10، شكل 4-32
+- SR-EG-05B [EG, all] str.beam.hidden: عمق الكمرة المدفونة من غير حساب ترخيم: بسيطة / طرف مستمر / طرفين مستمرين / كابولي. simple = 20, one = 23, both = 24, cant = 8. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, جدول 4-10
+- SR-EG-06 [EG, all] str.slab.flat: سُمك البلاطة اللاكمرية من غير Drop (حديد 420): طرفية من غير كمرة طرفية / طرفية بكمرة مؤهلة أو داخلية. ext = 30, int = 33. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 6-2-5-2 أ، جدول 6-3
+- SR-EG-07 [EG, all] str.cover.eg: الغطاء الخرساني حسب بيئة التعرض (كربنة): جاف جدًا / جاف أو مبلول دائمًا / مبلول نادر الجفاف / رطوبة معتدلة / بلل وجفاف دوري. vdry = 20, dry = 25, wet = 35, moist = 35, cyclic = 40. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 2-3-4-2-7، جداول 2-21 إلى 2-23
+- SR-EG-08 [EG, all] str.cover.cl: الغطاء الخرساني مع الكلوريدات حسب البيئة (ماء البحر جدول منفصل). c1 = 45, c2 = 50, c3 = 60. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 2-3-4-2-7، جداول 2-21 إلى 2-23
+- SR-EG-09 [EG, all] str.column.steel: نسبة حديد العمود الطولي: أدنى من القطاع الفعلي / أقصى داخلي / طرفي / ركني. min = 0.6, max = 4, max_edge = 5, max_corner = 6. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 6-4-7 أ، ب
+- SR-EG-10 [EG, all] str.column.bars: أقل قطر سيخ طولي في العمود / أقل عدد: مستطيل / دائري / أقصى تباعد. dia = 12, rect = 4, round = 6, spacing = 250. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 6-4-7 ج - و
+- SR-EG-11 [EG, all] str.slab.bars: حديد البلاطة المصمتة الرئيسي: أقصى تباعد / أقل قطر مستقيم / مكسّح. max_spacing = 200, dia = 6, dia_bent = 8. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 6-2-1-2-3 فقرتا 4 و8
+- SR-EG-12 [EG, all] str.bar.spacing: أقل مسافة صافية بين أسياخ الكمرة: أفقي / رأسي. agg = 1.5. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 7-3-3-1، شكل 7-2
+- SR-EG-13 [EG, all] str.wall.bearing: سُمك الحائط الخرساني المسلح الحامل (الطريقة المبسطة). min = 120, ratio = 25. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 6-5-1، 6-5-2-1-2 ج
+- SR-EG-14 [EG, all] str.footing: السُمك الكلي للقاعدة المسلحة / لهامة الخوازيق. min = 300, cap = 400. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 6-7-1 فقرة 5
+- SR-EG-15 [EG, all] str.opening.column: فتحات عند تقاطع شريحتي العمود في البلاطة اللاكمرية: مجموع أطوالها في كل اتجاه. pct = 10. الكود المصري لتصميم وتنفيذ المنشآت الخرسانية ECP 203-2020 (التحديث الخامس) - المركز القومي لبحوث الإسكان والبناء, 6-2-5-10، شكلا 6-17 و6-18
+- SR-INT-01 [INT, all] str.column.special: أقل بُعد للعمود في إطار مقاوم للعزوم خاص. min = 300. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 18.7.2.1(a)
+- SR-INT-02 [INT, all] str.column.special: نسبة البُعد الصغير للبُعد العمودي عليه (إطار خاص). ratio = 0.4. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 18.7.2.1(b)
+- SR-INT-03 [INT, all] str.wall.bearing: سُمك الحائط الخرساني الحامل (طريقة التصميم المبسطة). min = 100, ratio = 25, ratio_nb = 30. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), جدول 11.3.1.1 حاشية 1، 11.5.3
+- SR-INT-04 [INT, all] str.wall.basement: سُمك حائط البدروم الخارجي وحائط الأساس (طريقة التصميم المبسطة). min = 190. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), جدول 11.3.1.1 حاشية 1
+- SR-INT-05 [INT, all] str.slab.oneway: سُمك البلاطة المصمتة اتجاه واحد: بسيطة / طرف مستمر / طرفين مستمرين / كابولي. simple = 20, one = 24, both = 28, cant = 10. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), جدول 7.3.1.1، 7.3.2
+- SR-INT-06 [INT, all] str.beam.depth: عمق الكمرة الكلي: بسيطة / طرف مستمر / طرفين مستمرين / كابولي. simple = 16, one = 18.5, both = 21, cant = 8. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), جدول 9.3.1.1، 9.3.2
+- SR-INT-07 [INT, all] str.slab.flat: سُمك البلاطة المسطحة من غير Drop: طرفية من غير كمرة حافة / داخلية أو بكمرة حافة / أقل سُمك. ext = 30, int = 33, min = 125. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 8.3.1.1 وجدوله
+- SR-INT-08 [INT, all] str.slab.flatdrop: سُمك البلاطة المسطحة مع Drop panel: طرفية / داخلية أو بكمرة حافة / أقل سُمك. ext = 33, int = 36, min = 100. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 8.2.4، 8.3.1.1 وجدوله
+- SR-INT-09 [INT, all] str.opening.column: فتحة في بلاطة قريبة من العمود (بتقلل محيط مقاومة الاختراق). h = 4. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 8.5.4.2(d)، 22.6.4.3
+- SR-INT-10 [INT, all] str.cover: الغطاء الخرساني: صب على التربة / معرض للجو أو للتربة 19 مم فأكبر / معرض 16 مم فأقل / داخلي بلاطات وحوائط / داخلي كمرات وأعمدة. soil = 75, ext_large = 50, ext_small = 40, int_slab = 20, int_beam = 40. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), جدول 20.5.1.3.1
+- SR-INT-11 [INT, all] str.bar.spacing: أقل مسافة صافية بين أسياخ الطبقة الواحدة. min = 25. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 25.2.1، 25.2.2
+- SR-INT-12 [INT, all] str.col.bar.spacing: أقل مسافة صافية بين أسياخ العمود. min = 40. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 25.2.3
+- SR-INT-13 [INT, all] str.slab.bar.spacing: أقصى تباعد (محور لمحور) لحديد البلاطة الرئيسي اتجاه واحد. h = 3, max = 450. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 7.7.2.2 - 7.7.2.3
+- SR-INT-14 [INT, all] str.slab2.bar.spacing: أقصى تباعد لحديد البلاطة ذات الاتجاهين: عند القطاع الحرج / باقي القطاعات. crit = 2, other = 3, max = 450. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 8.7.2.2
+- SR-INT-15 [INT, all] str.column.steel: نسبة حديد العمود الطولي: أدنى / أقصى عادي / أقصى إطار خاص. min = 1, max = 8, max_special = 6. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 10.6.1.1، 18.7.4.1
+- SR-INT-16 [INT, all] str.column.bars: أقل عدد أسياخ طولية في العمود: بكانات / بحلزون أو أطواق إطار خاص. rect = 4, round = 6. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 10.7.3.1، 18.7.4.2
+- SR-INT-17 [INT, all] str.footing: العمق الفعّال للقاعدة المسلحة (لمركز الحديد السفلي). d = 150. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 13.3.1.2
+- SR-INT-18 [INT, all] str.column.slender: نحافة العمود kℓu/r (ارتفاع حر بين البلاطات والكمرات، k = 1). sway = 22, braced = 40, second = 100, r_rect = 0.3, r_round = 0.25. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 6.2.5.1، 6.2.5.2، 6.2.6
+- SR-INT-19 [INT, all] str.slab.minsteel: أقل حديد للبلاطة في كل اتجاه (نسبة من Ag). low = 0.002, high = 0.0018, floor = 0.0014. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 7.6.1.1، 8.6.1.1، 24.4.3.2
+- SR-INT-20 [INT, all] str.beam.minsteel: أقل حديد سفلي للكمرة As,min. a = 0.25, b = 1.4, d_off = 60. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 9.6.1.2
+- SR-INT-21 [INT, all] str.wall.minsteel: أقل حديد للحائط الخرساني رأسي وأفقي. long_small = 0.0012, long_large = 0.0015, trans_small = 0.002, trans_large = 0.0025, dia = 16. ACI 318M-19 Building Code Requirements for Structural Concrete (SI), 11.6.1 جدول 11.6.1
+- SR-SA-SL-01 [SA, all] str.column.slender: نحافة العمود kℓu/r. sway = 22, braced = 40, second = 100, r_rect = 0.3, r_round = 0.25. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 6.2.5.1، 6.2.5.2، 6.2.6. Pending review
+- SR-SA-SL-02 [SA, all] str.slab.minsteel: أقل حديد للبلاطة في كل اتجاه. low = 0.002, high = 0.0018, floor = 0.0014. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 7.6.1.1، 8.6.1.1، 24.4.3.2. Pending review
+- SR-SA-SL-03 [SA, all] str.beam.minsteel: أقل حديد سفلي للكمرة As,min. a = 0.25, b = 1.4, d_off = 60. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 9.6.1.2. Pending review
+- SR-SA-SL-04 [SA, all] str.wall.minsteel: أقل حديد للحائط رأسي وأفقي. long_small = 0.0012, long_large = 0.0015, trans_small = 0.002, trans_large = 0.0025, dia = 16. كود البناء السعودي SBC 304-CR-2018 - المنشآت الخرسانية (مبني على ACI 318-14), 11.6.1. Pending review
+- SR-SA2024-SL-05 [SA2024, all] str.column.slender: نحافة العمود kℓu/r. sway = 22, braced = 40, second = 100, r_rect = 0.3, r_round = 0.25. SBC 304-CC-2024, 6.2.5.1، 6.2.5.2، 6.2.6. Pending review
+- SR-SA2024-SL-06 [SA2024, all] str.slab.minsteel: أقل حديد للبلاطة في كل اتجاه. low = 0.002, high = 0.0018, floor = 0.0014. SBC 304-CC-2024, 7.6.1.1، 8.6.1.1، 24.4.3.2. Pending review
+- SR-SA2024-SL-07 [SA2024, all] str.beam.minsteel: أقل حديد سفلي للكمرة As,min. a = 0.25, b = 1.4, d_off = 60. SBC 304-CC-2024, 9.6.1.2. Pending review
+- SR-SA2024-SL-08 [SA2024, all] str.wall.minsteel: أقل حديد للحائط رأسي وأفقي. long_small = 0.0012, long_large = 0.0015, trans_small = 0.002, trans_large = 0.0025, dia = 16. SBC 304-CC-2024, 11.6.1. Pending review
+
+## Electrical (43)
+
+- EL-SA-01 [SA, all] el.smoke.spacing: كاشف الدخان النقطي على سقف أملس مستوي: التباعد الاسمي في طريقة الشبكة. s = 9100. كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013), NFPA 72-2013: 17.7.3.2.3.1(1)
+- EL-SA-02 [SA, all] el.smoke.point: كاشف الدخان (طريقة التغطية البديلة): أقصى بُعد لأي نقطة في السقف عن أقرب كاشف = 0.7 × التباعد. max = 6370. كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013), NFPA 72-2013: 17.7.3.2.3.1(2)
+- EL-SA-03 [SA, all] el.smoke.wall: كاشف الدخان (طريقة الشبكة): أقصى بُعد عمودي عن الحائط أو القاطع = نص التباعد. max = 4550. كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013), NFPA 72-2013: 17.7.3.2.1، 17.7.3.2.3.1(1)
+- EL-SA-04 [SA, res] el.smoke.res: إنذار الدخان في السكني (R-2 / R-3 / R-4 / I-1): جوه كل غرفة نوم، وبره كل منطقة نوم، وفي كل دور من الوحدة. bedroom = 1. كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013), SBC 801-2018: 907.2.11.2
+- EL-SA-05 [SA, res] el.smoke.res.dist: إنذار الدخان: أقل بُعد أفقي عن باب حمام فيه دش أو بانيو / عن جهاز الطبخ (تأيني / تأيني بإسكات / كهروضوئي). bath = 900, cook_ion = 6000, cook_hush = 3000, cook_photo = 1800. كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013), SBC 801-2018: 907.2.11.3 - 907.2.11.4
+- EL-SA-06 [SA, all] el.callpoint: ضاغط الإنذار اليدوي: أقصى بُعد عن مدخل كل مخرج / أقصى مسافة مشي لأقرب ضاغط (مبنى مش متغطي كله برشاشات). door = 1500, travel = 60000. كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013), SBC 801-2018: 907.4.2.1
+- EL-SA-07 [SA, all] el.callpoint.height: ضاغط الإنذار اليدوي: ارتفاع مقبض التشغيل من الأرضية النهائية. min = 1000, max = 1200. كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013), SBC 801-2018: 907.4.2.2
+- EL-SA-08 [SA, all] el.strobe.height: الإنذار الضوئي على الحائط (Strobe): العدسة كلها في المدى ده من الأرض. min = 2030, max = 2440. كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013), NFPA 72-2013: 18.5.5.1 - 18.5.5.2
+- EL-SA-09 [SA, all] el.exit.sign: علامة الخروج: أقصى بُعد لأي نقطة في الممر عن أقرب علامة ظاهرة (أو مدى رؤيتها لو أقل). max = 30000. كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013), SBC 801-2018: 1013.1
+- EL-SA-10 [SA, all] el.emergency: إضاءة الطوارئ على مسار الهروب: المتوسط / الأقل في البداية / المتوسط / الأقل في النهاية / المدة. avg = 11, min = 1, minutes = 90. كود البناء السعودي SBC 801-2018 - الحماية من الحريق (الفصل 80 بيرجع لـ NFPA 72-2013), SBC 801-2018: 1008.3.4 - 1008.3.5
+- EL-SA-11 [SA, all] el.panel.clear: الفراغ قدّام لوحة الكهرباء (220 - 600 فولت للأرض): العمق حالة 1 / 2 / 3 - العرض - الارتفاع. depth = 900, depth2 = 1000, depth3 = 1200, width = 750, height = 2000. كود البناء السعودي SBC 401-2018 - المتطلبات الكهربائية (بنية IEC 60364 + ملاحق سعودية), SBC 401-2018: الملحق F.51، جدول F.51-1
+- EL-SA-12 [SA, all] el.panel.above: مواسير أو دكت في الحيز المخصص للوحة الكهرباء. any = 1. كود البناء السعودي SBC 401-2018 - المتطلبات الكهربائية (بنية IEC 60364 + ملاحق سعودية), SBC 401-2018: F.51، 52-8.3
+- EL-SA-13 [SA, all] el.panel.bath: لوحة توزيع في منطقتي الحمام 0 و1 (وفي منطقة 2 الأنواع المسموحة بس). zone = 1. كود البناء السعودي SBC 401-2018 - المتطلبات الكهربائية (بنية IEC 60364 + ملاحق سعودية), SBC 401-2018: 701:51-2.4، F.51
+- EL-SA-14 [SA, all] el.socket.bath: البرايز العادية في الحمام: خارج المنطقة 2 (600 مم بعد المنطقة 1) / للدش من غير حوض: خارج المنطقة 1 (1200 مم من مخرج المية). zone2 = 600, shower = 1200. كود البناء السعودي SBC 401-2018 - المتطلبات الكهربائية (بنية IEC 60364 + ملاحق سعودية), SBC 401-2018: 701:3-03/04، 701:51-2.4، 701:41-5.1
+- EL-EG-01 [EG, all] el.smoke.spacing: كاشف الدخان على سقف أفقي مستوي: أقصى تباعد / أقصى بُعد لأبعد نقطة. s = 9000, point = 7500. الكود المصري لحماية المنشآت من الحريق - الجزء الثالث: أنظمة الإنذار (1999), 3-1-5-9 (أ، ب)
+- EL-EG-02 [EG, all] el.smoke.wall: كاشف الدخان السقفي: أقل بُعد عن الحائط. min = 100. الكود المصري لحماية المنشآت من الحريق - الجزء الثالث: أنظمة الإنذار (1999), 3-1-5-4، 3-1-5-9
+- EL-EG-03 [EG, all] el.smoke.area: كاشف الدخان: المساحة التقريبية للكاشف حسب تجدد الهوا 6 / 10 / 30 مرة في الساعة. ach6 = 84, ach10 = 70, ach30 = 23. الكود المصري لحماية المنشآت من الحريق - الجزء الثالث: أنظمة الإنذار (1999), 3-1-5-5، جدول 3-ب
+- EL-EG-04 [EG, all] el.callpoint: ضاغط الإنذار اليدوي: أقصى مسافة مشي لأقرب ضاغط. travel = 30000. الكود المصري لحماية المنشآت من الحريق - الجزء الثالث: أنظمة الإنذار (1999), 3-2-2-3، 3-2-2-4
+- EL-EG-05 [EG, all] el.callpoint.height: ضاغط الإنذار اليدوي: الارتفاع من الأرض. min = 1100, max = 1400. الكود المصري لحماية المنشآت من الحريق - الجزء الثالث: أنظمة الإنذار (1999), 3-2-2-5
+- EL-EG-06 [EG, all] el.exit.sign: علامة خروج ظاهرة عند المخرج، وعلامات اتجاه بسهم على مسار الوصول. door = 1. الكود المصري لحماية المنشآت من الحريق - الجزء الأول، الطبعة الرابعة (2007), 4-3-6-1 إلى 4-3-6-10
+- EL-EG-07 [EG, all] el.emergency: إضاءة الطوارئ عند الأرض: أقل شدة / المدة: مباني مرتفعة / إشغالات مؤسسية / الباقي. min = 10, high = 120, inst = 90, other = 60. الكود المصري لحماية المنشآت من الحريق - الجزء الأول، الطبعة الرابعة (2007), 4-3-8-1، 4-3-8-2
+- EL-INT-01 [INT, all] el.smoke.spacing: كاشف الدخان النقطي على سقف أملس مستوي: التباعد الاسمي في طريقة الشبكة. s = 9100. NFPA 72 National Fire Alarm and Signaling Code 2022, 17.7.4.2.3.1(1) - (3)
+- EL-INT-02 [INT, all] el.smoke.point: كاشف الدخان (طريقة التغطية البديلة): أقصى بُعد لأي نقطة = 0.7 × التباعد. max = 6370. NFPA 72 National Fire Alarm and Signaling Code 2022, 17.7.4.2.3.1(2)
+- EL-INT-03 [INT, all] el.smoke.wall: كاشف الدخان (طريقة الشبكة): أقصى بُعد عمودي عن الحائط أو القاطع = نص التباعد. max = 4550. NFPA 72 National Fire Alarm and Signaling Code 2022, 17.7.4.2.1، 17.7.4.2.3.1(1)
+- EL-INT-04 [INT, res] el.smoke.res: إنذار الدخان في السكني: جوه كل غرفة نوم، وبره كل منطقة نوم، وفي كل دور من الوحدة. bedroom = 1. International Building Code 2021 (ICC), 907.2.11.2
+- EL-INT-05 [INT, res] el.smoke.res.dist: إنذار الدخان: أقل مسار أفقي عن باب حمام فيه دش أو بانيو / منطقة استبعاد جهاز الطبخ الثابت. bath = 910, cook = 3000. NFPA 72 National Fire Alarm and Signaling Code 2022, 29.11.3.4(4) - (6)
+- EL-INT-06 [INT, all] el.callpoint: ضاغط الإنذار اليدوي: أقصى بُعد عن باب كل مخرج / أقصى مسافة مشي أفقية لأقرب ضاغط. door = 1500, travel = 61000. NFPA 72 National Fire Alarm and Signaling Code 2022, 17.15.9.4 - 17.15.9.5
+- EL-INT-07 [INT, all] el.callpoint.height: ضاغط الإنذار اليدوي: ارتفاع جزء التشغيل. min = 1070, max = 1220. NFPA 72 National Fire Alarm and Signaling Code 2022, 17.15.6
+- EL-INT-08 [INT, all] el.strobe.height: الإنذار الضوئي على الحائط: العدسة كلها في المدى ده. min = 2030, max = 2440. NFPA 72 National Fire Alarm and Signaling Code 2022, 18.5.5.1 - 18.5.5.2
+- EL-INT-09 [INT, all] el.exit.sign: علامة الخروج في الممر المطلوب تعليمه: أقصى بُعد عن أقرب علامة ظاهرة (أو مدى رؤيتها لو أقل). max = 30480. International Building Code 2021 (ICC), 1013.1
+- EL-INT-10 [INT, all] el.emergency: إضاءة الطوارئ: المتوسط / الأقل في البداية / المتوسط / الأقل بعد المدة / المدة. avg = 11, min = 1, minutes = 90. International Building Code 2021 (ICC), 1008.3.4 - 1008.3.5
+- EL-INT-11 [INT, all] el.panel.clear: الفراغ أمام المعدات الكهربائية حسب الجهد للأرض وحالة حيز العمل. depth = 900, v600c1 = 900, v600c2 = 1000, v600c3 = 1200, v1000c1 = 900, v1000c2 = 1200, v1000c3 = 1500, width = 762, height = 2000. NFPA 70 National Electrical Code (NEC) 2023, 110.26(A)(1) - (3)
+- EL-INT-12 [INT, all] el.panel.above: الحيز المخصص فوق اللوحة (بعرض وعمقها لحد 1800 مم فوقها أو السقف الإنشائي): مفيهوش مواسير ولا دكت. height = 1800. NFPA 70 National Electrical Code (NEC) 2023, 110.26(E)(1)(a) - (d)
+- EL-INT-13 [INT, all] el.panel.bath: أجهزة حماية زيادة التيار (لوحة) في حمام أو مكان استحمام أو غرفة تبديل فيها دش. room = 1. NFPA 70 National Electrical Code (NEC) 2023, 240.24(D)، 240.24(E)
+- EL-INT-14 [INT, res] el.socket.wall: البرايز في غرف المسكن: أقصى بُعد لأي نقطة على خط الأرضية عن أقرب بريزة. max = 1800. NFPA 70 National Electrical Code (NEC) 2023, 210.52(A)(1) - (2)
+- EL-INT-15 [INT, res] el.socket.counter: برايز رخامة المطبخ (عرضها 300 مم أو أكتر): أقصى بُعد لأي نقطة على خط الحائط عن أقرب بريزة. max = 600. NFPA 70 National Electrical Code (NEC) 2023, 210.52(C)(1) - (2)
+- EL-INT-16 [INT, res] el.socket.basin: بريزة واحدة على الأقل في حدود المسافة دي من الحافة الخارجية لكل حوض حمام في المسكن. max = 900. NFPA 70 National Electrical Code (NEC) 2023, 210.52(D)
+- EL-INT-17 [INT, all] el.light.tub: منطقة حظر الكشافات المعلقة فوق البانيو أو الدش: أفقي / رأسي من أعلى الحافة أو العتبة. h = 900, v = 2500. NFPA 70 National Electrical Code (NEC) 2023, 410.10(D)(1) - (2)
+- EL-INT-18 [INT, all] el.reach: مدى الوصول لجزء تشغيل المفاتيح والبرايز في الأماكن المطلوب إتاحتها. min = 380, max = 1220. 2010 ADA Standards for Accessible Design, 205.1، 308.2 - 308.3، 309
+- EL-INT-SERVICE [INT, all] el.panel.service: Electrical equipment service receptacle. distance = 7500. NFPA 70 National Electrical Code (NEC) 2023, 210.63(B), 210.8(E)
+- EL-INT-GFCI [INT, all] el.socket.gfci: GFCI protection. . NFPA 70 National Electrical Code (NEC) 2023, 210.8
+- EL-INT-AFCI [INT, all] el.socket.afci: AFCI protection. . NFPA 70 National Electrical Code (NEC) 2023, 210.12
+- EL-INT-INTERRUPT [INT, all] el.panel.interrupt: Interrupting rating at available fault current. . NFPA 70 National Electrical Code (NEC) 2023, 110.9
+
+## Education (28)
+
+- ED-SA-01 [SA, edu] edu.parking.kg: مواقف السيارات - حضانة / رياض أطفال (أ / ب / ج). a = 0.3333333333333333, b = 0.3333333333333333, c = 0.25. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.1 بند 2 - جدول 2
+- ED-SA-02 [SA, edu] edu.parking.primary: مواقف السيارات - ابتدائي (أ / ب / ج). a = 2, b = 1, c = 0.5. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.1 بند 2 - جدول 2
+- ED-SA-03 [SA, edu] edu.parking.middle: مواقف السيارات - متوسط (أ / ب / ج). a = 2, b = 1, c = 0.5. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.1 بند 2 - جدول 2
+- ED-SA-04 [SA, edu] edu.parking.secondary: مواقف السيارات - ثانوي (أ / ب / ج). a = 4, b = 3, c = 2. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.1 بند 2 - جدول 2
+- ED-SA-05 [SA, edu] edu.parking.bus: مواقف الحافلات (أ / ب / ج). a = 0.3333333333333333, b = 0.3333333333333333, c = 0.3333333333333333. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.1 بند 2 - جدول 2
+- ED-SA-06 [SA, edu] edu.land.kg: مساحة الأرض لكل طالب - حضانة / رياض أطفال (أ / ب / ج). a = 5, b = 4.4, c = 4. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.2 - جدول 3
+- ED-SA-07 [SA, edu] edu.land.early: مساحة الأرض لكل طالب - طفولة مبكرة (أ / ب / ج). a = 4.7, b = 4.2, c = 3.75. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.2 - جدول 3
+- ED-SA-08 [SA, edu] edu.land.primary: مساحة الأرض لكل طالب - ابتدائي (أ / ب / ج). a = 4.4, b = 4, c = 3.5. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.2 - جدول 3
+- ED-SA-09 [SA, edu] edu.land.middle: مساحة الأرض لكل طالب - متوسط (أ / ب / ج). a = 4.7, b = 4.4, c = 4. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.2 - جدول 3
+- ED-SA-10 [SA, edu] edu.land.secondary: مساحة الأرض لكل طالب - ثانوي (أ / ب / ج). a = 5.25, b = 4.9, c = 4.55. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.2 - جدول 3
+- ED-SA-11 [SA, edu] edu.land.complex: مساحة الأرض - مجمع تعليمي. avg = 1. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.2 بند 2
+- ED-SA-12 [SA, edu] edu.floors.kg: أقصى عدد أدوار - حضانة / رياض أطفال. max = 1. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.3 - جدول 4
+- ED-SA-13 [SA, edu] edu.floors.early: أقصى عدد أدوار - طفولة مبكرة. max = 2. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.3 - جدول 4
+- ED-SA-14 [SA, edu] edu.floors.primary: أقصى عدد أدوار - ابتدائي. max = 3. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.3 - جدول 4
+- ED-SA-15 [SA, edu] edu.floors.middle: أقصى عدد أدوار - متوسط. max = 3. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.3 - جدول 4
+- ED-SA-16 [SA, edu] edu.floors.secondary: أقصى عدد أدوار - ثانوي. max = 3. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.3 - جدول 4
+- ED-SA-17 [SA, edu] edu.floors.complex: أقصى عدد أدوار - مجمع تعليمي. max = 3. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.3 - جدول 4
+- ED-SA-18 [SA, edu] edu.fence: ارتفاع السور. min = 2400. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 4.4 بند 6
+- ED-SA-19 [SA, edu] edu.guard: مسطح سكن الحارس. pct = 5. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 5.2 بند 7
+- ED-SA-20 [SA, edu] edu.store: مساحة المخزن داخل المبنى التعليمي. max = 100. وزارة البلديات والإسكان - اشتراطات المباني التعليمية الخاصة (1447هـ / 2025), 5.2 بند 8
+- ED-SA-21 [SA, edu] edu.class.students: أقصى عدد طلاب في الفصل. max = 25. وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017), معايير الطالب - الفصل
+- ED-SA-22 [SA, edu] edu.class.area.kg: مساحة الطالب في فصل رياض الأطفال (أ / ب / ج). a = 2.5, b = 2.2, c = 2. وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017), رياض الأطفال - الفصل
+- ED-SA-23 [SA, edu] edu.class.area: مساحة الطالب في الفصل - ابتدائي / متوسط / ثانوي + 1.8 م قدام السبورة. a = 1.3, b = 1.3, c = 1.3, front = 1800. وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017), معايير الطالب - الفصل
+- ED-SA-24 [SA, edu] edu.class.ratio: أقصى نسبة بين أبعاد الفصل. max = 1.5. وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017), معايير الطالب - الفصل
+- ED-SA-25 [SA, edu] edu.toilet.count: عدد الحمامات. per = 20. وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017), الحمامات
+- ED-SA-26 [SA, edu] edu.toilet.area: مساحة الحمام. min = 1.35. وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017), الحمامات
+- ED-SA-27 [SA, edu] edu.toilet.access: مساحة حمام ذوي الإعاقة. min = 3.15. وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017), الحمامات
+- ED-SA-28 [SA, edu] edu.playground: مساحة الملعب الخارجي. min = 300. وزارة التعليم / شركة تطوير للمباني - دليل الحد الأدنى لمعايير تصميم مدارس التعليم الأهلي (2016-2017), الملعب الخارجي
+
+## HVAC (22)
+
+- HV-SA-01 [SA, edu] hv.oa.class58: هواء خارجي - فصل (أطفال 5-8 سنين): للشخص + للمساحة، والكثافة. rp = 4.72, ra = 0.61, dens = 0.269. كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa, جدول 403.3.1.1
+- HV-INT-01 [INT, edu] hv.oa.class58: هواء خارجي - فصل (أطفال 5-8 سنين): للشخص + للمساحة، والكثافة. rp = 4.72, ra = 0.61, dens = 0.269. International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1, جدول 403.3.1.1
+- HV-SA-02 [SA, edu] hv.oa.class9: هواء خارجي - فصل (9 سنين فأكثر). rp = 4.72, ra = 0.61, dens = 0.377. كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa, جدول 403.3.1.1
+- HV-INT-02 [INT, edu] hv.oa.class9: هواء خارجي - فصل (9 سنين فأكثر). rp = 4.72, ra = 0.61, dens = 0.377. International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1, جدول 403.3.1.1
+- HV-SA-03 [SA, nonres] hv.oa.office: هواء خارجي - مكاتب. rp = 2.36, ra = 0.3, dens = 0.054. كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa, جدول 403.3.1.1
+- HV-INT-03 [INT, nonres] hv.oa.office: هواء خارجي - مكاتب. rp = 2.36, ra = 0.3, dens = 0.054. International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1, جدول 403.3.1.1
+- HV-SA-04 [SA, nonres] hv.oa.dining: هواء خارجي - صالة مطعم. rp = 3.54, ra = 0.91, dens = 0.753. كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa, جدول 403.3.1.1
+- HV-INT-04 [INT, nonres] hv.oa.dining: هواء خارجي - صالة مطعم. rp = 3.54, ra = 0.91, dens = 0.753. International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1, جدول 403.3.1.1
+- HV-SA-05 [SA, nonres] hv.oa.retail: هواء خارجي - محلات بيع. rp = 3.54, ra = 0.61, dens = 0.161. كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa, جدول 403.3.1.1
+- HV-INT-05 [INT, nonres] hv.oa.retail: هواء خارجي - محلات بيع. rp = 3.54, ra = 0.61, dens = 0.161. International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1, جدول 403.3.1.1
+- HV-SA-07 [SA, all] hv.exh.public: شفط حمامات عامة. cont = 23.6, inter = 33. كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa, جدول 403.3.1.1
+- HV-INT-07 [INT, all] hv.exh.public: شفط حمامات عامة. cont = 23.6, inter = 33. International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1, جدول 403.3.1.1
+- HV-SA-08 [SA, all] hv.exh.private: شفط حمام خاص / حمام شقة. res_cont = 9.4, res_inter = 23.6, cont = 11.8, inter = 23.6. كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa, جدول 403.3.1.1
+- HV-INT-08 [INT, all] hv.exh.private: شفط حمام خاص / حمام شقة. res_cont = 9.4, res_inter = 23.6, cont = 11.8, inter = 23.6. International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1, جدول 403.3.1.1
+- HV-SA-09 [SA, res] hv.exh.kitchen: شفط مطبخ الشقة. cont = 11.8, inter = 47.2. كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa, جدول 403.3.1.1
+- HV-INT-09 [INT, res] hv.exh.kitchen: شفط مطبخ الشقة. cont = 11.8, inter = 47.2. International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1, جدول 403.3.1.1
+- HV-SA-11 [SA, all] hv.intake: بُعد مأخذ الهواء الخارجي عن مصادر التلوث (مواسير تهوية الصرف، المداخن، الشوارع، المواقف) وعن مخارج الشفط. min = 3048, below = 914. كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 401.4، 501.3.1
+- HV-INT-11 [INT, all] hv.intake: بُعد مأخذ الهواء الخارجي عن مصادر التلوث (مواسير تهوية الصرف، المداخن، الشوارع، المواقف) وعن مخارج الشفط. min = 3048, below = 914. International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1, 401.4، 501.3.1
+- HV-SA-12 [SA, all] hv.service: مساحة الخدمة قدام جانب التحكم في الأجهزة (عمق × عرض). depth = 762, width = 762. كود البناء السعودي SBC 501 - الكود الميكانيكي (مبني على IMC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 306.1
+- HV-INT-12 [INT, all] hv.service: مساحة الخدمة قدام جانب التحكم في الأجهزة (عمق × عرض). depth = 762, width = 762. International Mechanical Code 2021 (ICC) - الجداول مأخوذة من ASHRAE 62.1, 306.1
+- HV-SA-13 [SA, all] hv.controls: ارتفاع الترموستات وأجهزة التحكم (مدى الوصول). min = 380, max = 1220. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 308.2 - 308.3، 309.3
+- HV-INT-13 [INT, all] hv.controls: ارتفاع الترموستات وأجهزة التحكم (مدى الوصول). min = 380, max = 1220. 2010 ADA Standards for Accessible Design, 308.2 - 308.3، 309.3
+
+## Plumbing (20)
+
+- PL-SA-01 [SA, all] pl.slope.small: أقل ميل لمواسير الصرف الأفقية - قطر 65 مم (2.5 بوصة) أو أقل. slope = 2. كود البناء السعودي SBC 701 - كود التركيبات الصحية (مبني على IPC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 704.1
+- PL-INT-01 [INT, all] pl.slope.small: أقل ميل لمواسير الصرف الأفقية - قطر 65 مم (2.5 بوصة) أو أقل. slope = 2. International Plumbing Code 2021 (ICC) + جدول أعداد الأدوات IBC 2902.1, 704.1
+- PL-SA-02 [SA, all] pl.slope.mid: أقل ميل لمواسير الصرف الأفقية - قطر 75 لـ 150 مم (3 - 6 بوصة). slope = 1. كود البناء السعودي SBC 701 - كود التركيبات الصحية (مبني على IPC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 704.1
+- PL-INT-02 [INT, all] pl.slope.mid: أقل ميل لمواسير الصرف الأفقية - قطر 75 لـ 150 مم (3 - 6 بوصة). slope = 1. International Plumbing Code 2021 (ICC) + جدول أعداد الأدوات IBC 2902.1, 704.1
+- PL-SA-03 [SA, all] pl.slope.large: أقل ميل لمواسير الصرف الأفقية - قطر 200 مم (8 بوصة) أو أكتر. slope = 0.5. كود البناء السعودي SBC 701 - كود التركيبات الصحية (مبني على IPC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 704.1
+- PL-INT-03 [INT, all] pl.slope.large: أقل ميل لمواسير الصرف الأفقية - قطر 200 مم (8 بوصة) أو أكتر. slope = 0.5. International Plumbing Code 2021 (ICC) + جدول أعداد الأدوات IBC 2902.1, 704.1
+- PL-SA-04 [SA, all] pl.cleanout: أقصى مسافة بين غرف التفتيش (Cleanouts) على خط الصرف الأفقي. max = 30480, manhole = 121920. كود البناء السعودي SBC 701 - كود التركيبات الصحية (مبني على IPC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 708.1.1
+- PL-INT-04 [INT, all] pl.cleanout: أقصى مسافة بين غرف التفتيش (Cleanouts) على خط الصرف الأفقي. max = 30480, manhole = 121920. International Plumbing Code 2021 (ICC) + جدول أعداد الأدوات IBC 2902.1, 708.1.1
+- PL-SA-05 [SA, all] pl.clear.wc: خلوص المرحاض: محوره من الحيطة الجانبية / بين محورين / قدامه. side = 381, between = 762, front = 533. كود البناء السعودي SBC 701 - كود التركيبات الصحية (مبني على IPC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 405.3.1
+- PL-INT-05 [INT, all] pl.clear.wc: خلوص المرحاض: محوره من الحيطة الجانبية / بين محورين / قدامه. side = 381, between = 762, front = 533. International Plumbing Code 2021 (ICC) + جدول أعداد الأدوات IBC 2902.1, 405.3.1
+- PL-SA-06 [SA, all] pl.clear.lav: الفراغ قدام الحوض. front = 533. كود البناء السعودي SBC 701 - كود التركيبات الصحية (مبني على IPC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 405.3.1
+- PL-INT-06 [INT, all] pl.clear.lav: الفراغ قدام الحوض. front = 533. International Plumbing Code 2021 (ICC) + جدول أعداد الأدوات IBC 2902.1, 405.3.1
+- PL-SA-15 [SA, all] pl.acc.wc.side: مرحاض ذوي الإعاقة: محوره من الحيطة الجانبية. min = 405, max = 455. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 604.2
+- PL-INT-15 [INT, all] pl.acc.wc.side: مرحاض ذوي الإعاقة: محوره من الحيطة الجانبية. min = 405, max = 455. 2010 ADA Standards for Accessible Design, 604.2
+- PL-SA-16 [SA, all] pl.acc.wc.clear: مرحاض ذوي الإعاقة: الخلوص حوله (من الحيطة الجانبية × من الحيطة الخلفية). w = 1525, d = 1420. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 604.3.1
+- PL-INT-16 [INT, all] pl.acc.wc.clear: مرحاض ذوي الإعاقة: الخلوص حوله (من الحيطة الجانبية × من الحيطة الخلفية). w = 1525, d = 1420. 2010 ADA Standards for Accessible Design, 604.3.1
+- PL-SA-17 [SA, all] pl.acc.wc.seat: مرحاض ذوي الإعاقة: ارتفاع المقعد. min = 430, max = 485. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 604.4
+- PL-INT-17 [INT, all] pl.acc.wc.seat: مرحاض ذوي الإعاقة: ارتفاع المقعد. min = 430, max = 485. 2010 ADA Standards for Accessible Design, 604.4
+- PL-SA-18 [SA, all] pl.acc.lav: حوض ذوي الإعاقة: ارتفاع الحافة / خلوص الركبة. rim = 865, knee = 685. كود البناء السعودي SBC 201 (مبني على IBC) - النص الرسمي يحتاج حساب على sbc.gov.sa, 606.3، 306.3.1
+- PL-INT-18 [INT, all] pl.acc.lav: حوض ذوي الإعاقة: ارتفاع الحافة / خلوص الركبة. rim = 865, knee = 685. 2010 ADA Standards for Accessible Design, 606.3، 306.3.1
+
+## Structural editions (37)
+
+- SA2024-str.column.special [SA2024, all] str.column.special: str.column.special. ratio = 0.4, min = 300. SBC 304-CC-2024, 18.7.2.1 (PDF p. 279)
+- SA2024-str.opening.column [SA2024, all] str.opening.column: str.opening.column. h = 4. SBC 304-CC-2024, 22.6.4.3 (PDF p. 376)
+- SA2024-str.slab.oneway [SA2024, all] str.slab.oneway: str.slab.oneway. cant = 10, simple = 20, one = 24, both = 28. SBC 304-CC-2024, 7.3.1.1–7.3.2 (PDF p. 87)
+- SA2024-str.cover [SA2024, all] str.cover: str.cover. int_slab = 20, ext_large_dia = 18, int_beam = 40, ext_small = 40, ext_large = 50, ext_small_dia = 16, soil = 75, int_slab_large = 40. SBC 304-CC-2024, Table 20.5.1.3.1 (PDF p. 355)
+- EG2025-str.column.min [EG2025, all] str.column.min: str.column.min. rect = 200, round = 200. ECP 203-2025, 6-4-7(e) (PDF p. 246)
+- EG2025-str.column.steel [EG2025, all] str.column.steel: str.column.steel. max_edge = 5, max = 4, min = 0.6, spiral_core = 1.2, required = 0.8, max_corner = 6, spiral = 1. ECP 203-2025, 6-4-7(a–b) (PDF p. 246)
+- EG2025-str.column.bars [EG2025, all] str.column.bars: str.column.bars. corner_only = 300, spacing = 250, round = 6, rect = 4, dia = 12. ECP 203-2025, 6-4-7(c–f) (PDF p. 246)
+- EG2025-str.column.ties [EG2025, all] str.column.ties: str.column.ties. spacing_cap = 200, dia_factor = 0.25, min_dia = 8, spacing_factor = 15. ECP 203-2025, 6-4-7(g–h) (PDF p. 246)
+- EG2025-str.slab.min [EG2025, all] str.slab.min: str.slab.min. dynamic = 120, min = 80. ECP 203-2025, 6-2-1-2-1(3) (PDF p. 195)
+- EG2025-str.slab.oneway.eff [EG2025, all] str.slab.oneway.eff: str.slab.oneway.eff. simple = 30, one = 35, both = 40. ECP 203-2025, 6-2-1-2-1(2) (PDF p. 195)
+- EG2025-str.cover.eg [EG2025, all] str.cover.eg: str.cover.eg. dry = 25, vdry = 20, moist = 35, wet = 35, cyclic = 40. ECP 203-2025, Table 2-21 (PDF p. 60)
+- EG2025-str.cover.cl [EG2025, all] str.cover.cl: str.cover.cl. c2 = 50, c1 = 45, c3 = 60. ECP 203-2025, Table 2-22 (PDF p. 61)
+- EG2025-str.wall.bearing [EG2025, all] str.wall.bearing: str.wall.bearing. ratio = 25, min = 120. ECP 203-2025, 6-5-2-1-2(c) (PDF p. 251)
+- EG2025-str.footing [EG2025, all] str.footing: str.footing. cap = 400, min = 300. ECP 203-2025, 6-7-1(5) (PDF p. 260)
+- EG2025-str.footing.steel [EG2025, all] str.footing.steel: str.footing.steel. high40 = 0.18, high30 = 0.15, mild = 0.25, dia = 12, strip_dia = 10, count_per_m = 5. ECP 203-2025, 6-7-1(2) (PDF p. 260)
+- INT-str.analysis.combinations [INT, all] str.analysis.combinations: str.analysis.combinations. . ASCE 7-16, 2.3.1 (PDF p. 62)
+- INT-str.analysis.drift [INT, all] str.analysis.drift: str.analysis.drift. . ASCE 7-16, 12.12.1 (PDF p. 164)
+- INT-str.analysis.punching [INT, all] str.analysis.punching: str.analysis.punching. . ACI 318M-19, 22.6 (PDF pp. 415–417)
+- SA2024-str.analysis.drift [SA2024, all] str.analysis.drift: str.analysis.drift. . SBC 301-CC-2024, 12.12.1
+- SA2024-str.analysis.combinations [SA2024, all] str.analysis.combinations: str.analysis.combinations. . SBC 301-CC-2024, 2.3.1 (PDF p. 55)
+- SA2024-str.analysis.punching [SA2024, all] str.analysis.punching: str.analysis.punching. . SBC 304-CC-2024, 22.6 (PDF pp. 375–377)
+- SA2024-str.beam.depth [SA2024, all] str.beam.depth: str.beam.depth. both = 21, simple = 16, cant = 8, one = 18.5. SBC 304-CC-2024, Table 9.3.1.1 (PDF p. 145)
+- SA2024-str.slab.flat [SA2024, all] str.slab.flat: str.slab.flat. int = 33, min = 125, ext = 30. SBC 304-CC-2024, 8.3.1.1 (PDF pp. 97, 116)
+- SA2024-str.slab.flatdrop [SA2024, all] str.slab.flatdrop: str.slab.flatdrop. int = 36, min = 100, ext = 33. SBC 304-CC-2024, 8.2.4 and 8.3.1.1 (PDF pp. 97, 116)
+- SA2024-str.slab.twoway.depth [SA2024, all] str.slab.twoway.depth: str.slab.twoway.depth. edge_factor = 1.1. SBC 304-CC-2024, 8.3.1.2 (PDF pp. 97–98, 116)
+- INT-str.slab.twoway.depth [INT, all] str.slab.twoway.depth: str.slab.twoway.depth. edge_factor = 1.1. ACI 318M-19, 8.3.1.2 (PDF pp. 103–104)
+- SA2024-str.wall.bearing [SA2024, all] str.wall.bearing: str.wall.bearing. min = 100, ratio = 25. SBC 304-CC-2024, Table 11.3.1.1 (PDF p. 167)
+- SA2024-str.wall.basement [SA2024, all] str.wall.basement: str.wall.basement. min = 190. SBC 304-CC-2024, Table 11.3.1.1 (PDF p. 167)
+- SA2024-str.column.steel [SA2024, all] str.column.steel: str.column.steel. min = 1, max_special = 6, max = 8. SBC 304-CC-2024, 10.6.1.1 and 18.7.4.1 (PDF pp. 153, 280)
+- SA2024-str.column.bars [SA2024, all] str.column.bars: str.column.bars. round = 6, rect = 4. SBC 304-CC-2024, 10.7.3.1 and 18.7.4.2 (PDF pp. 154, 280)
+- SA2024-str.bar.spacing [SA2024, all] str.bar.spacing: str.bar.spacing. min = 25. SBC 304-CC-2024, 25.2.1–25.2.2 (PDF p. 432)
+- SA2024-str.col.bar.spacing [SA2024, all] str.col.bar.spacing: str.col.bar.spacing. min = 40. SBC 304-CC-2024, 25.2.3 (PDF p. 432)
+- SA2024-str.slab.bar.spacing [SA2024, all] str.slab.bar.spacing: str.slab.bar.spacing. h = 3, max = 450. SBC 304-CC-2024, 7.7.2.3 (PDF p. 90)
+- SA2024-str.slab2.bar.spacing [SA2024, all] str.slab2.bar.spacing: str.slab2.bar.spacing. other = 3, crit = 2, max = 450. SBC 304-CC-2024, 8.7.2.2 (PDF p. 104)
+- SA2024-str.footing [SA2024, all] str.footing: str.footing. d = 150. SBC 304-CC-2024, 13.3.1.2 (PDF p. 184)
+- EG2025-str.slab2.bar.spacing [EG2025, all] str.slab2.bar.spacing: str.slab2.bar.spacing. max = 200. ECP 203-2025, 6-2-1-3-4(a) (PDF p. 200)
+- EG2025-str.durability [EG2025, all] str.durability: str.durability. c1_strength = 30, c2_strength = 35, moist_strength = 30, wet_wc = 0.55, dry_wc = 0.6, c3_strength = 40, c2_cement = 375, wet_cement = 350, moist_wc = 0.5, c1_cement = 350, cyclic_cement = 375, c3_cement = 400, dry_cement = 325, wet_strength = 30, cyclic_strength = 35, c3_wc = 0.4, cyclic_wc = 0.45, c2_wc = 0.45, vdry_strength = 20, dry_strength = 25, c1_wc = 0.5, moist_cement = 350. ECP 203-2025, Tables 2-21 and 2-22 (PDF pp. 60–61)

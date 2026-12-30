@@ -10,7 +10,7 @@
 
 <meta name="theme-color" content="#0d0c0b">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","softwareVersion":"3.1.4","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1"}
 </script>
 <style>
 :root{
@@ -372,7 +372,7 @@ body { animation: amt-page-enter .45s ease-out both; }
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
   <meta property="og:title" content="إصدار A-M-T CODE CHECK 3.1.2 ومكتبة ٣٦٩ سجل">
   <meta property="og:description" content="ابحث في مرجع 3.1.2 لفحوصات الأكواد السعودية والمصرية والدولية في Revit وافهم النتائج وشغّل الفحص عبر MCP.">
-  <meta property="og:url" content="https://a-m-t-tools.pages.dev/ar/code-check.html">
+  <meta property="og:url" content="https://a-m-t-tools.pages.dev/ar/code-check">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:alt" content="A-M-T — أدوات النمذجة المعمارية لبرنامج Autodesk Revit">
@@ -425,10 +425,10 @@ html{scroll-padding-top:90px}
 @media(max-width:850px){.cc-stats,.cc-groups{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.cc-stats,.cc-groups{grid-template-columns:1fr}}
 </style>
-<link rel="canonical" href="https://a-m-t-tools.pages.dev/ar/code-check.html">
-<link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/code-check.html">
-<link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/code-check.html">
-<link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/code-check.html">
+<link rel="canonical" href="https://a-m-t-tools.pages.dev/ar/code-check">
+<link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/code-check">
+<link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/code-check">
+<link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/code-check">
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 <link rel="stylesheet" href="/reference.css?v=amber1">
 <script defer src="/reference.js"></script>
@@ -441,7 +441,7 @@ html{scroll-padding-top:90px}
 <section class="ref-lead"><span class="ref-tag">A-M-T / CODE CHECK</span>
 <h1>من العنصر في الموديل لبند الكود</h1>
 <p>اختار التخصص والكود ونوع الاستخدام في Revit. قارن القيمة المقاسة بالمطلوبة، وحدد مكان العنصر واعرف إيه اللي محتاج بيانات هندسية إضافية. الفحص نفسه بيقرأ الموديل من غير تعديل.</p>
-<p class="ref-notice">إصدار 3.1.2 محتاج تثبيت يدوي. نزّل ملف ZIP وفك الضغط وشغّل المثبّت. اختار A-M-T MCP بشكل مستقل عن أدوات Revit.</p>
+<p class="ref-notice">إصدار 3.1.4 محتاج تثبيت يدوي. نزّل ملف ZIP وفك الضغط وشغّل المثبّت. اختار A-M-T MCP بشكل مستقل عن أدوات Revit.</p>
 <div class="ref-links"><a href="#sources">٣٦٩ سجل قواعد</a><a href="#disciplines">ستة أقسام</a><a href="#results">قراءة النتائج</a><a href="#ai">الفحص عبر MCP</a></div>
 </section>
 <section id="setup">
@@ -485,8 +485,407 @@ html{scroll-padding-top:90px}
 <h2>مكتبة القواعد · 3.1.2</h2>
 <p>٣٦٩ سجل موزعة على ٥ تصنيفات. السعودي ١٤٠ والمصري ٨٦ والدولي ١٠٦، إضافة إلى ٢٤ للإنشائي السعودي ٢٠٢٤ و١٣ للمصري ٢٠٢٥. فيه ٣٦١ سجل بعلامة اعتماد داخلي و٨ قيد المراجعة. السجل ممكن يرتبط بأكتر من نتيجة أو يحتاج مدخلات يدوية.</p>
 <p class="ref-notice">دي لقطة توثيقية للنسخة. الاعتماد الداخلي لا يُعد شهادة مطابقة. القيم معروضة بمفاتيحها الأصلية والوحدات بتختلف حسب البند. تأكد من انطباق البند والوحدة والإصدار والتعديلات المحلية مع المهندس المسؤول والمرجع الأصلي. راجع ملاحظات المصادر والروابط الناقصة.</p>
-<div data-reference="rules">
-<p>جارٍ تحميل الفهرس…</p></div><a href="/reference-rules.json">افتح بيانات الفهرس (JSON)</a>
+<div data-reference="rules"><!--catalog-->
+<details><summary>الباركينج · 49 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>PK-SA-01</code> SA · parking.stall.perp</bdi> · <span lang="ar" dir="rtl">عرض الموقف العمودي والمائل</span> · <bdi dir="ltr">w = 2800</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-02</code> SA · parking.stall.perp</bdi> · <span lang="ar" dir="rtl">طول الموقف العمودي والمائل</span> · <bdi dir="ltr">l = 5500</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-03</code> SA · parking.stall.parallel</bdi> · <span lang="ar" dir="rtl">عرض الموقف الموازي</span> · <bdi dir="ltr">w = 2500</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-04</code> SA · parking.stall.parallel</bdi> · <span lang="ar" dir="rtl">طول الموقف الموازي</span> · <bdi dir="ltr">l = 6500</bdi> · أبعاد المواقف - بند 1 (شكل 3)</li>
+<li><bdi dir="ltr"><code>PK-SA-07</code> SA · parking.aisle.90</bdi> · <span lang="ar" dir="rtl">عرض الممر - موقف 90°: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 7500, two = 7500</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-08</code> SA · parking.aisle.60</bdi> · <span lang="ar" dir="rtl">عرض الممر - موقف 60°: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 5000, two = 7200</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-09</code> SA · parking.aisle.45</bdi> · <span lang="ar" dir="rtl">عرض الممر - موقف 45°: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 5000, two = 7200</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-10</code> SA · parking.aisle.30</bdi> · <span lang="ar" dir="rtl">عرض الممر - موقف 30°: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 5000, two = 7200</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-11</code> SA · parking.aisle.parallel</bdi> · <span lang="ar" dir="rtl">عرض الممر - موقف موازي: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 4000, two = 7000</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-12</code> SA · parking.ramp.slope.straight</bdi> · <span lang="ar" dir="rtl">أقصى ميل للرامب المستقيم</span> · <bdi dir="ltr">max = 18</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-13</code> SA · parking.ramp.slope.curved</bdi> · <span lang="ar" dir="rtl">أقصى ميل للرامب المنحني أحادي الاتجاه</span> · <bdi dir="ltr">max = 12</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-14</code> SA · parking.ramp.width.straight</bdi> · <span lang="ar" dir="rtl">عرض الرامب المستقيم: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 3500, two = 7000</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-15</code> SA · parking.ramp.width.curved.cw</bdi> · <span lang="ar" dir="rtl">عرض الرامب المنحني مع عقارب الساعة: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 6100, two = 12200</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-16</code> SA · parking.ramp.width.curved.ccw</bdi> · <span lang="ar" dir="rtl">عرض الرامب المنحني عكس عقارب الساعة: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 4570, two = 9140</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-17</code> SA · parking.ramp.radius.inner</bdi> · <span lang="ar" dir="rtl">نصف القطر الداخلي للرامب المنحني</span> · <bdi dir="ltr">min = 5180</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-18</code> SA · parking.ramp.radius.outer.cw</bdi> · <span lang="ar" dir="rtl">نصف القطر الخارجي - مع عقارب الساعة: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 11280, two = 17280</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-19</code> SA · parking.ramp.radius.outer.ccw</bdi> · <span lang="ar" dir="rtl">نصف القطر الخارجي - عكس عقارب الساعة: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 9570, two = 14230</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-20</code> SA · parking.ramp.transition.slope</bdi> · <span lang="ar" dir="rtl">ميل الانتقال في أول الرامب وآخره</span> · <bdi dir="ltr">max = 10</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-21</code> SA · parking.ramp.transition.length</bdi> · <span lang="ar" dir="rtl">طول الانتقال لكل طرف</span> · <bdi dir="ltr">min = 5000</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-22</code> SA · parking.clearheight</bdi> · <span lang="ar" dir="rtl">الارتفاع الصافي للجراج</span> · <bdi dir="ltr">min = 2500</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-23</code> SA · parking.ramp.clearheight</bdi> · <span lang="ar" dir="rtl">الارتفاع الصافي للرامب</span> · <bdi dir="ltr">min = 2500</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-24</code> SA · parking.turn.inner</bdi> · <span lang="ar" dir="rtl">نصف قطر الدوران الداخلي للممر</span> · <bdi dir="ltr">min = 2600</bdi></li>
+<li><bdi dir="ltr"><code>PK-SA-25</code> SA · parking.turn.outer</bdi> · <span lang="ar" dir="rtl">نصف قطر الدوران الخارجي: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 6100, two = 10600</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-01</code> EG · parking.stall.perp</bdi> · <span lang="ar" dir="rtl">مقاس الموقف العمودي: العرض × الطول</span> · <bdi dir="ltr">w = 2200, l = 4700</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-02</code> EG · parking.stall.angled</bdi> · <span lang="ar" dir="rtl">مقاس الموقف المائل (سكني / إداري): العرض × الطول</span> · <bdi dir="ltr">w = 2300, l = 5000</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-02B</code> EG · parking.stall.angled</bdi> · <span lang="ar" dir="rtl">مقاس الموقف المائل (تجاري / انتظار قصير): العرض × الطول</span> · <bdi dir="ltr">w = 2500, l = 5000</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-03</code> EG · parking.stall.parallel</bdi> · <span lang="ar" dir="rtl">مقاس الموقف الموازي: العرض × الطول</span> · <bdi dir="ltr">w = 2500, l = 6500</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-04</code> EG · parking.aisle.90</bdi> · <span lang="ar" dir="rtl">عرض الممر - موقف 90°: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 6000, two = 7000</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-05</code> EG · parking.aisle.60</bdi> · <span lang="ar" dir="rtl">عرض الممر - موقف 60°: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 5000, two = 7920</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-06</code> EG · parking.aisle.45</bdi> · <span lang="ar" dir="rtl">عرض الممر - موقف 45°: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 4500, two = 6710</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-07</code> EG · parking.aisle.30</bdi> · <span lang="ar" dir="rtl">عرض الممر - موقف 30°: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 4250, two = 6710</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-08</code> EG · parking.aisle.parallel</bdi> · <span lang="ar" dir="rtl">عرض الممر - موقف موازي: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 5500, two = 6710</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-09</code> EG · parking.aisle.nomaneuver</bdi> · <span lang="ar" dir="rtl">ممر حركة بدون مناورات: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 3000, two = 6000</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-10</code> EG · parking.ramp.slope.straight</bdi> · <span lang="ar" dir="rtl">أقصى ميل للرامب المستقيم</span> · <bdi dir="ltr">max = 15</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-11</code> EG · parking.ramp.slope.curved</bdi> · <span lang="ar" dir="rtl">أقصى ميل للرامب المنحني</span> · <bdi dir="ltr">max = 12</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-12</code> EG · parking.ramp.crossslope</bdi> · <span lang="ar" dir="rtl">أقصى ميل عرضي للرامب المنحني</span> · <bdi dir="ltr">max = 4</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-13</code> EG · parking.ramp.width.straight</bdi> · <span lang="ar" dir="rtl">عرض الرامب المستقيم: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 3000, two = 6000</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-14</code> EG · parking.ramp.width.curved</bdi> · <span lang="ar" dir="rtl">عرض الرامب المنحني: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 4500, two = 9600</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-15</code> EG · parking.ramp.radius.inner</bdi> · <span lang="ar" dir="rtl">نصف القطر الداخلي للرامب المنحني</span> · <bdi dir="ltr">min = 5300</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-16</code> EG · parking.ramp.radius.outer</bdi> · <span lang="ar" dir="rtl">نصف القطر الخارجي: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 9800, two = 14900</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-17</code> EG · parking.ramp.transition.slope</bdi> · <span lang="ar" dir="rtl">ميل الانتقال في أول الرامب وآخره</span> · <bdi dir="ltr">half = 1</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-18</code> EG · parking.ramp.transition.length</bdi> · <span lang="ar" dir="rtl">طول الانتقال لكل طرف</span> · <bdi dir="ltr">min = 3000</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-19</code> EG · parking.ramp.transition.required</bdi> · <span lang="ar" dir="rtl">الانتقال مطلوب لما ميل الرامب يزيد عن</span> · <bdi dir="ltr">above = 10</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-20</code> EG · parking.clearheight</bdi> · <span lang="ar" dir="rtl">الارتفاع الصافي للجراج</span> · <bdi dir="ltr">min = 2200</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-21</code> EG · parking.ramp.clearheight</bdi> · <span lang="ar" dir="rtl">الارتفاع الصافي للرامب</span> · <bdi dir="ltr">min = 2200</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-22</code> EG · parking.turn.inner</bdi> · <span lang="ar" dir="rtl">نصف قطر الدوران الداخلي في الملفات</span> · <bdi dir="ltr">min = 5300</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-22B</code> EG · parking.turn.outer</bdi> · <span lang="ar" dir="rtl">نصف قطر الدوران الخارجي: اتجاه واحد / اتجاهين</span> · <bdi dir="ltr">one = 9800, two = 14900</bdi></li>
+<li><bdi dir="ltr"><code>PK-EG-23</code> EG · door.garage</bdi> · <span lang="ar" dir="rtl">عرض باب الجراج</span> · <bdi dir="ltr">min = 2800</bdi> · المادة 97</li>
+<li><bdi dir="ltr"><code>PK-INT-02</code> INT · parking.clearheight</bdi> · <span lang="ar" dir="rtl">الارتفاع الصافي في الجراج (كل دور)</span> · <bdi dir="ltr">min = 2134</bdi> · 406.2.2</li>
+</ul></details>
+<details><summary>السلالم · 19 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>ST-SA-01</code> SA · stairs.riser</bdi> · <span lang="ar" dir="rtl">ارتفاع القائمة</span> · <bdi dir="ltr">max = 178</bdi> · 1011.5.2</li>
+<li><bdi dir="ltr"><code>ST-SA-02</code> SA · stairs.riser</bdi> · <span lang="ar" dir="rtl">ارتفاع القائمة</span> · <bdi dir="ltr">min = 102</bdi> · 1011.5.2</li>
+<li><bdi dir="ltr"><code>ST-SA-03</code> SA · stairs.tread</bdi> · <span lang="ar" dir="rtl">عمق النائمة</span> · <bdi dir="ltr">min = 279</bdi> · 1011.5.2</li>
+<li><bdi dir="ltr"><code>ST-SA-05</code> SA · stairs.width</bdi> · <span lang="ar" dir="rtl">عرض السلم: عام / سلالم سكنية محدودة الاستخدام</span> · <bdi dir="ltr">min = 1118, min_small = 914</bdi> · 1011.2</li>
+<li><bdi dir="ltr"><code>ST-SA-06</code> SA · stairs.headroom</bdi> · <span lang="ar" dir="rtl">الارتفاع الصافي فوق السلم</span> · <bdi dir="ltr">min = 2032</bdi> · 1011.3</li>
+<li><bdi dir="ltr"><code>ST-SA-07</code> SA · stairs.flight.rise</bdi> · <span lang="ar" dir="rtl">أقصى ارتفاع للقلبة الواحدة</span> · <bdi dir="ltr">max = 3658</bdi> · 1011.8</li>
+<li><bdi dir="ltr"><code>ST-EG-01</code> EG · stairs.riser</bdi> · <span lang="ar" dir="rtl">ارتفاع القائمة</span> · <bdi dir="ltr">max = 170</bdi> · المادة 100</li>
+<li><bdi dir="ltr"><code>ST-EG-02</code> EG · stairs.tread</bdi> · <span lang="ar" dir="rtl">عمق النائمة</span> · <bdi dir="ltr">min = 270</bdi> · المادة 100</li>
+<li><bdi dir="ltr"><code>ST-EG-03</code> EG · stairs.flight.risers</bdi> · <span lang="ar" dir="rtl">عدد القوائم المتتالية قبل البسطة</span> · <bdi dir="ltr">max = 14</bdi> · المادة 100</li>
+<li><bdi dir="ltr"><code>ST-EG-04</code> EG · stairs.landing</bdi> · <span lang="ar" dir="rtl">عمق البسطة</span> · <bdi dir="ltr">treads = 4</bdi> · المادة 100</li>
+<li><bdi dir="ltr"><code>ST-EG-05</code> EG · stairs.headroom</bdi> · <span lang="ar" dir="rtl">الارتفاع الصافي فوق السلم</span> · <bdi dir="ltr">min = 2100</bdi> · المادة 100</li>
+<li><bdi dir="ltr"><code>ST-EG-06</code> EG · stairs.width</bdi> · <span lang="ar" dir="rtl">عرض السلم (الطول الظاهر للدرجة): 4 وحدات أو أقل في الدور / أكتر من 4 (السلم الرئيسي)</span> · <bdi dir="ltr">min = 1100, min_large = 1300</bdi> · المادة 100</li>
+<li><bdi dir="ltr"><code>ST-INT-01</code> INT · stairs.riser</bdi> · <span lang="ar" dir="rtl">ارتفاع القائمة</span> · <bdi dir="ltr">max = 178, min = 102</bdi> · 1011.5.2</li>
+<li><bdi dir="ltr"><code>ST-INT-02</code> INT · stairs.tread</bdi> · <span lang="ar" dir="rtl">عمق النائمة</span> · <bdi dir="ltr">min = 279</bdi> · 1011.5.2</li>
+<li><bdi dir="ltr"><code>ST-INT-03</code> INT · stairs.dwelling</bdi> · <span lang="ar" dir="rtl">استثناء داخل الوحدة السكنية: قائمة / نائمة</span> · <bdi dir="ltr">riser_max = 197, tread_min = 254</bdi> · 1011.5.2 استثناء</li>
+<li><bdi dir="ltr"><code>ST-INT-04</code> INT · stairs.width</bdi> · <span lang="ar" dir="rtl">عرض السلم</span> · <bdi dir="ltr">min = 1118, min_small = 914</bdi> · 1011.2</li>
+<li><bdi dir="ltr"><code>ST-INT-05</code> INT · stairs.headroom</bdi> · <span lang="ar" dir="rtl">الارتفاع الصافي فوق السلم</span> · <bdi dir="ltr">min = 2032</bdi> · 1011.3</li>
+<li><bdi dir="ltr"><code>ST-INT-06</code> INT · stairs.landing</bdi> · <span lang="ar" dir="rtl">عمق البسطة</span> · <bdi dir="ltr">cap = 1219</bdi> · 1011.6</li>
+<li><bdi dir="ltr"><code>ST-INT-07</code> INT · stairs.flight.rise</bdi> · <span lang="ar" dir="rtl">أقصى ارتفاع للقلبة الواحدة</span> · <bdi dir="ltr">max = 3658</bdi> · 1011.8</li>
+</ul></details>
+<details><summary>الدرابزين والهاندريل · 11 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>GR-SA-01</code> SA · guard.height</bdi> · <span lang="ar" dir="rtl">ارتفاع الحاجز (Guard)</span> · <bdi dir="ltr">min = 1067</bdi> · 1015.3</li>
+<li><bdi dir="ltr"><code>GR-SA-04</code> SA · guard.required.drop</bdi> · <span lang="ar" dir="rtl">الحاجز مطلوب لما فرق المنسوب أكبر من</span> · <bdi dir="ltr">min = 762</bdi> · 1015.2</li>
+<li><bdi dir="ltr"><code>GR-SA-02</code> SA · guard.opening</bdi> · <span lang="ar" dir="rtl">فتحات الحاجز (كرة لا تعدي)</span> · <bdi dir="ltr">max = 102</bdi> · 1015.4</li>
+<li><bdi dir="ltr"><code>GR-SA-03</code> SA · handrail.height</bdi> · <span lang="ar" dir="rtl">ارتفاع الهاندريل</span> · <bdi dir="ltr">min = 864, max = 965</bdi> · 1014.2</li>
+<li><bdi dir="ltr"><code>GR-EG-01</code> EG · guard.height.stair</bdi> · <span lang="ar" dir="rtl">ارتفاع درابزين السلم</span> · <bdi dir="ltr">min = 900</bdi> · المادة 100</li>
+<li><bdi dir="ltr"><code>GR-EG-02</code> EG · guard.height.balcony</bdi> · <span lang="ar" dir="rtl">ارتفاع درابزين البلكونات والتراسات</span> · <bdi dir="ltr">min = 900, floors = 5, step = 50, cap = 1200</bdi> · المادة 103</li>
+<li><bdi dir="ltr"><code>GR-EG-03</code> EG · guard.opening</bdi> · <span lang="ar" dir="rtl">فتحات الدرابزين</span> · <bdi dir="ltr">max = 100</bdi> · المادة 103</li>
+<li><bdi dir="ltr"><code>GR-INT-01</code> INT · guard.height</bdi> · <span lang="ar" dir="rtl">ارتفاع الحاجز</span> · <bdi dir="ltr">min = 1067, min_dwelling = 914</bdi> · 1015.3</li>
+<li><bdi dir="ltr"><code>GR-INT-02</code> INT · guard.opening</bdi> · <span lang="ar" dir="rtl">فتحات الحاجز</span> · <bdi dir="ltr">max = 102</bdi> · 1015.4</li>
+<li><bdi dir="ltr"><code>GR-INT-03</code> INT · guard.required.drop</bdi> · <span lang="ar" dir="rtl">الحاجز مطلوب لما فرق المنسوب أكبر من</span> · <bdi dir="ltr">min = 762</bdi> · 1015.2</li>
+<li><bdi dir="ltr"><code>GR-INT-04</code> INT · handrail.height</bdi> · <span lang="ar" dir="rtl">ارتفاع الهاندريل</span> · <bdi dir="ltr">min = 864, max = 965</bdi> · 1014.2</li>
+</ul></details>
+<details><summary>الغرف · 18 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>RM-SA-01</code> SA · room.bedroom</bdi> · <span lang="ar" dir="rtl">غرفة نوم: المساحة / أقل عرض</span> · <bdi dir="ltr">area = 6.5, width = 2100</bdi> · 304 - الحد الأدنى لمساحات الغرف (ص 75)</li>
+<li><bdi dir="ltr"><code>RM-SA-01B</code> SA · room.living</bdi> · <span lang="ar" dir="rtl">معيشة / صالة / مجلس / طعام: المساحة / أقل عرض</span> · <bdi dir="ltr">area = 11.2, width = 2800</bdi> · 304 - الحد الأدنى لمساحات الغرف (ص 75)</li>
+<li><bdi dir="ltr"><code>RM-SA-01C</code> SA · room.kitchen</bdi> · <span lang="ar" dir="rtl">مطبخ: المساحة / أقل عرض</span> · <bdi dir="ltr">area = 5, width = 1800</bdi> · 304 - الحد الأدنى لمساحات الغرف (ص 75)</li>
+<li><bdi dir="ltr"><code>RM-SA-01D</code> SA · room.bath</bdi> · <span lang="ar" dir="rtl">حمام: المساحة / أقل عرض</span> · <bdi dir="ltr">area = 2.8, width = 1400</bdi> · 304 - الحد الأدنى لمساحات الغرف (ص 75)</li>
+<li><bdi dir="ltr"><code>RM-SA-01E</code> SA · room.wc</bdi> · <span lang="ar" dir="rtl">دورة مياه: المساحة / أقل عرض</span> · <bdi dir="ltr">area = 2, width = 1200</bdi> · 304 - الحد الأدنى لمساحات الغرف (ص 75)</li>
+<li><bdi dir="ltr"><code>RM-SA-02</code> SA · room.height</bdi> · <span lang="ar" dir="rtl">الارتفاع الصافي للأدوار</span> · <bdi dir="ltr">min = 2286</bdi> · 1208.2</li>
+<li><bdi dir="ltr"><code>RM-EG-01</code> EG · room.height</bdi> · <span lang="ar" dir="rtl">الارتفاع الصافي للدور</span> · <bdi dir="ltr">min = 2700</bdi> · المادة 93</li>
+<li><bdi dir="ltr"><code>RM-EG-02</code> EG · room.height.service</bdi> · <span lang="ar" dir="rtl">الارتفاع الصافي للمداخل والممرات والحمامات والغسيل وغرف الحراس</span> · <bdi dir="ltr">min = 2300</bdi> · المادة 93</li>
+<li><bdi dir="ltr"><code>RM-EG-03</code> EG · room.habitable</bdi> · <span lang="ar" dir="rtl">غرفة سكنية (نوم / معيشة): المساحة</span> · <bdi dir="ltr">area = 7.5</bdi> · المادة 94</li>
+<li><bdi dir="ltr"><code>RM-EG-04</code> EG · room.habitable</bdi> · <span lang="ar" dir="rtl">غرفة سكنية: أقل ضلع</span> · <bdi dir="ltr">width = 2500</bdi> · المادة 94</li>
+<li><bdi dir="ltr"><code>RM-EG-05</code> EG · room.kitchen</bdi> · <span lang="ar" dir="rtl">مطبخ: المساحة / أقل ضلع</span> · <bdi dir="ltr">area = 3, width = 1500</bdi> · المادة 94</li>
+<li><bdi dir="ltr"><code>RM-EG-06</code> EG · room.bath</bdi> · <span lang="ar" dir="rtl">حمام: المساحة / أقل ضلع</span> · <bdi dir="ltr">area = 1.5, width = 1200</bdi> · المادة 94</li>
+<li><bdi dir="ltr"><code>RM-EG-07</code> EG · room.wc</bdi> · <span lang="ar" dir="rtl">دورة مياه: المساحة / أقل ضلع</span> · <bdi dir="ltr">area = 0.8, width = 800</bdi> · المادة 94</li>
+<li><bdi dir="ltr"><code>RM-EG-08</code> EG · room.guard</bdi> · <span lang="ar" dir="rtl">غرفة حارس: المساحة / أقل ضلع</span> · <bdi dir="ltr">area = 5, width = 2000</bdi> · المادة 94</li>
+<li><bdi dir="ltr"><code>RM-INT-01</code> INT · room.height</bdi> · <span lang="ar" dir="rtl">الارتفاع الصافي للغرف المشغولة</span> · <bdi dir="ltr">min = 2286</bdi> · 1208.2</li>
+<li><bdi dir="ltr"><code>RM-INT-02</code> INT · room.habitable</bdi> · <span lang="ar" dir="rtl">أقل بُعد للغرفة السكنية المشغولة</span> · <bdi dir="ltr">width = 2134</bdi> · 1208.1</li>
+<li><bdi dir="ltr"><code>RM-INT-03</code> INT · room.largest</bdi> · <span lang="ar" dir="rtl">غرفة واحدة على الأقل في الوحدة السكنية</span> · <bdi dir="ltr">area = 11.1</bdi> · 1208.3</li>
+<li><bdi dir="ltr"><code>RM-INT-04</code> INT · room.habitable</bdi> · <span lang="ar" dir="rtl">باقي الغرف المشغولة (غير المطبخ)</span> · <bdi dir="ltr">area = 6.5</bdi> · 1208.3</li>
+</ul></details>
+<details><summary>الإضاءة والتهوية · 8 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>LV-SA-01</code> SA · light.glazing</bdi> · <span lang="ar" dir="rtl">مساحة الزجاج للإضاءة الطبيعية</span> · <bdi dir="ltr">pct = 8</bdi> · 1204.2</li>
+<li><bdi dir="ltr"><code>LV-SA-02</code> SA · vent.open</bdi> · <span lang="ar" dir="rtl">المساحة القابلة للفتح للتهوية الطبيعية</span> · <bdi dir="ltr">pct = 4</bdi> · 1202.5.1</li>
+<li><bdi dir="ltr"><code>LV-EG-01</code> EG · light.glazing</bdi> · <span lang="ar" dir="rtl">فتحات غرف النوم والمعيشة</span> · <bdi dir="ltr">pct = 8</bdi> · المادة 96</li>
+<li><bdi dir="ltr"><code>LV-EG-02</code> EG · light.glazing.service</bdi> · <span lang="ar" dir="rtl">فتحات الخدمات (حمام، مطبخ، دورة مياه، سلم)</span> · <bdi dir="ltr">pct = 10</bdi> · المادة 96</li>
+<li><bdi dir="ltr"><code>LV-EG-03</code> EG · window.minarea</bdi> · <span lang="ar" dir="rtl">أقل مساحة للفتحة الواحدة: غرف ومكاتب وسلالم / خدمات</span> · <bdi dir="ltr">habitable = 0.5, service = 0.25</bdi> · المادة 96</li>
+<li><bdi dir="ltr"><code>LV-EG-04</code> EG · window.sill</bdi> · <span lang="ar" dir="rtl">جلسة الشباك (لو مفيش بلكونة أو درابزين 0.9)</span> · <bdi dir="ltr">min = 900</bdi> · المادة 96</li>
+<li><bdi dir="ltr"><code>LV-INT-01</code> INT · light.glazing</bdi> · <span lang="ar" dir="rtl">الإضاءة الطبيعية: مساحة الزجاج</span> · <bdi dir="ltr">pct = 8</bdi> · 1204.2</li>
+<li><bdi dir="ltr"><code>LV-INT-02</code> INT · vent.open</bdi> · <span lang="ar" dir="rtl">التهوية الطبيعية: المساحة القابلة للفتح</span> · <bdi dir="ltr">pct = 4</bdi> · 1202.5.1</li>
+</ul></details>
+<details><summary>الطرقات واللوبي · 6 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>CO-SA-01</code> SA · corridor.width</bdi> · <span lang="ar" dir="rtl">عرض الطرقة (عام)</span> · <bdi dir="ltr">min = 1118</bdi> · 1020.3</li>
+<li><bdi dir="ltr"><code>CO-SA-02</code> SA · corridor.width</bdi> · <span lang="ar" dir="rtl">عرض الطرقة لإشغال أقل من 50</span> · <bdi dir="ltr">small = 914</bdi> · 1020.3</li>
+<li><bdi dir="ltr"><code>CO-EG-01</code> EG · corridor.width</bdi> · <span lang="ar" dir="rtl">عرض الطرقة / اللوبي (الطرقات الداخلية في السكني)</span> · <bdi dir="ltr">min = 1200</bdi></li>
+<li><bdi dir="ltr"><code>CO-EG-02</code> EG · elevator.required</bdi> · <span lang="ar" dir="rtl">المصعد مطلوب لو منسوب آخر دور أعلى من</span> · <bdi dir="ltr">res = 17, nonres = 10</bdi> · المادة 147</li>
+<li><bdi dir="ltr"><code>CO-INT-01</code> INT · corridor.width</bdi> · <span lang="ar" dir="rtl">عرض الطرقة (عام)</span> · <bdi dir="ltr">min = 1118</bdi> · 1020.3</li>
+<li><bdi dir="ltr"><code>CO-INT-02</code> INT · corridor.width</bdi> · <span lang="ar" dir="rtl">عرض الطرقة: إشغال أقل من 50 / داخل الوحدة السكنية</span> · <bdi dir="ltr">small = 914</bdi> · 1020.3</li>
+</ul></details>
+<details><summary>الأبواب · 7 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>DR-SA-01</code> SA · door.width</bdi> · <span lang="ar" dir="rtl">العرض الصافي للباب</span> · <bdi dir="ltr">min = 813</bdi> · 1010.1.1</li>
+<li><bdi dir="ltr"><code>DR-SA-02</code> SA · door.height</bdi> · <span lang="ar" dir="rtl">ارتفاع الباب</span> · <bdi dir="ltr">min = 2032</bdi> · 1010.1.1</li>
+<li><bdi dir="ltr"><code>DR-EG-01</code> EG · door.width</bdi> · <span lang="ar" dir="rtl">أبواب الغرف والمكاتب</span> · <bdi dir="ltr">min = 800</bdi> · المادة 97</li>
+<li><bdi dir="ltr"><code>DR-EG-02</code> EG · door.width.service</bdi> · <span lang="ar" dir="rtl">أبواب المطابخ والحمامات ودورات المياه</span> · <bdi dir="ltr">min = 700</bdi> · المادة 97</li>
+<li><bdi dir="ltr"><code>DR-EG-03</code> EG · door.width.shop</bdi> · <span lang="ar" dir="rtl">أبواب المحلات</span> · <bdi dir="ltr">min = 1000</bdi> · المادة 97</li>
+<li><bdi dir="ltr"><code>DR-INT-01</code> INT · door.width</bdi> · <span lang="ar" dir="rtl">العرض الصافي للباب</span> · <bdi dir="ltr">min = 813</bdi> · 1010.1.1</li>
+<li><bdi dir="ltr"><code>DR-INT-02</code> INT · door.height</bdi> · <span lang="ar" dir="rtl">ارتفاع الباب</span> · <bdi dir="ltr">min = 2032</bdi> · 1010.1.1</li>
+</ul></details>
+<details><summary>ذوي الهمم · 22 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>AC-SA-01</code> SA · access.stall.parallel</bdi> · <span lang="ar" dir="rtl">موقف ذوي الإعاقة الموازي</span> · <bdi dir="ltr">w = 3900, l = 5400</bdi></li>
+<li><bdi dir="ltr"><code>AC-SA-02</code> SA · access.stall.perp</bdi> · <span lang="ar" dir="rtl">موقف ذوي الإعاقة العمودي</span> · <bdi dir="ltr">w = 2400, l = 6100</bdi></li>
+<li><bdi dir="ltr"><code>AC-SA-03</code> SA · access.stall.angled</bdi> · <span lang="ar" dir="rtl">موقف ذوي الإعاقة المائل</span> · <bdi dir="ltr">w = 2900, l = 6350</bdi></li>
+<li><bdi dir="ltr"><code>AC-SA-03B</code> SA · access.aisle</bdi> · <span lang="ar" dir="rtl">ممر الوصول جنب موقف ذوي الإعاقة</span> · <bdi dir="ltr">min = 1200</bdi></li>
+<li><bdi dir="ltr"><code>AC-SA-04</code> SA · access.count</bdi> · <span lang="ar" dir="rtl">عدد مواقف ذوي الإعاقة</span> · <bdi dir="ltr">pct = 5, min = 2</bdi> · مواقف ذوي الإعاقة - بند 4</li>
+<li><bdi dir="ltr"><code>AC-EG-01</code> EG · access.door.width</bdi> · <span lang="ar" dir="rtl">العرض الصافي للأبواب</span> · <bdi dir="ltr">min = 850</bdi></li>
+<li><bdi dir="ltr"><code>AC-EG-03</code> EG · access.stall.perp</bdi> · <span lang="ar" dir="rtl">مقاس موقف ذوي الإعاقة: العرض × الطول</span> · <bdi dir="ltr">w = 3600, l = 5500</bdi></li>
+<li><bdi dir="ltr"><code>AC-EG-04</code> EG · access.aisle</bdi> · <span lang="ar" dir="rtl">ممر الوصول جنب موقف ذوي الإعاقة</span> · <bdi dir="ltr">min = 1200</bdi></li>
+<li><bdi dir="ltr"><code>AC-EG-05</code> EG · access.count</bdi> · <span lang="ar" dir="rtl">عدد مواقف ذوي الإعاقة: نسبة من الإجمالي / أقل عدد</span> · <bdi dir="ltr">pct = 5, min = 2</bdi></li>
+<li><bdi dir="ltr"><code>AC-EG-06</code> EG · access.ramp.slope</bdi> · <span lang="ar" dir="rtl">أقصى ميل لمنحدر المشاة لذوي الإعاقة</span> · <bdi dir="ltr">max = 8.333</bdi> · 3-3-2 نسبة الانحدار - جدول (3-1)</li>
+<li><bdi dir="ltr"><code>AC-EG-07</code> EG · access.ramp.width</bdi> · <span lang="ar" dir="rtl">أقل عرض لمنحدر ذوي الإعاقة (سكني)</span> · <bdi dir="ltr">min = 1000</bdi> · 3-3-1 عرض المنحدر</li>
+<li><bdi dir="ltr"><code>AC-EG-08</code> EG · access.ramp.width</bdi> · <span lang="ar" dir="rtl">أقل عرض لمنحدر ذوي الإعاقة (مباني عامة)</span> · <bdi dir="ltr">min = 1500</bdi> · 3-3-1 عرض المنحدر</li>
+<li><bdi dir="ltr"><code>AC-INT-01</code> INT · access.turn</bdi> · <span lang="ar" dir="rtl">دائرة الدوران للكرسي المتحرك</span> · <bdi dir="ltr">min = 1524</bdi> · 304.3.1</li>
+<li><bdi dir="ltr"><code>AC-INT-03</code> INT · access.route.width</bdi> · <span lang="ar" dir="rtl">عرض مسار الحركة</span> · <bdi dir="ltr">min = 914</bdi> · 403.5.1</li>
+<li><bdi dir="ltr"><code>AC-INT-04</code> INT · access.door.width</bdi> · <span lang="ar" dir="rtl">العرض الصافي للباب</span> · <bdi dir="ltr">min = 813</bdi> · 404.2.3</li>
+<li><bdi dir="ltr"><code>AC-INT-07</code> INT · access.ramp.slope</bdi> · <span lang="ar" dir="rtl">ميل المنحدر</span> · <bdi dir="ltr">max = 8.333</bdi> · 405.2</li>
+<li><bdi dir="ltr"><code>AC-INT-08</code> INT · access.ramp.rise</bdi> · <span lang="ar" dir="rtl">أقصى ارتفاع للقلبة الواحدة من المنحدر</span> · <bdi dir="ltr">max = 762</bdi> · 405.6</li>
+<li><bdi dir="ltr"><code>AC-INT-09</code> INT · access.ramp.width</bdi> · <span lang="ar" dir="rtl">عرض المنحدر الصافي</span> · <bdi dir="ltr">min = 914</bdi> · 405.5</li>
+<li><bdi dir="ltr"><code>AC-INT-10</code> INT · access.ramp.landing</bdi> · <span lang="ar" dir="rtl">طول بسطة المنحدر</span> · <bdi dir="ltr">min = 1524</bdi> · 405.7.3</li>
+<li><bdi dir="ltr"><code>AC-INT-11</code> INT · access.stall.perp</bdi> · <span lang="ar" dir="rtl">موقف ذوي الإعاقة: سيارة / فان</span> · <bdi dir="ltr">w = 2438, w_van = 3353</bdi> · 502.2</li>
+<li><bdi dir="ltr"><code>AC-INT-12</code> INT · access.aisle</bdi> · <span lang="ar" dir="rtl">ممر الانتقال جنب الموقف</span> · <bdi dir="ltr">min = 1524</bdi> · 502.3.1</li>
+<li><bdi dir="ltr"><code>AC-INT-14</code> INT · access.count</bdi> · <span lang="ar" dir="rtl">عدد مواقف ذوي الإعاقة (1-25:1 / 26-50:2 / 51-75:3 / 76-100:4 / 101-150:5 / 151-200:6 / 201-300:7 / 301-400:8 / 401-500:9 / 501-1000: 2% / فوق 1000: 20 + 1 لكل 100)</span> · <bdi dir="ltr">ada_table = 1</bdi> · 208.2</li>
+</ul></details>
+<details><summary>السلامة · 16 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>LS-SA-01</code> SA · egress.travel</bdi> · <span lang="ar" dir="rtl">أقصى مسافة هروب لباب السلم - سكني: بدون رشاشات / مع رشاشات</span> · <bdi dir="ltr">plain = 61, sprinklered = 76</bdi> · 1017.2</li>
+<li><bdi dir="ltr"><code>LS-SA-02</code> SA · egress.travel</bdi> · <span lang="ar" dir="rtl">أقصى مسافة هروب - إداري: بدون / مع رشاشات</span> · <bdi dir="ltr">plain = 61, sprinklered = 91</bdi> · 1017.2</li>
+<li><bdi dir="ltr"><code>LS-SA-03</code> SA · fire.stair.high</bdi> · <span lang="ar" dir="rtl">مقاومة حريق بيت السلم - 4 أدوار أو أكتر: الحيطة / الباب</span> · <bdi dir="ltr">wall = 120, door = 90</bdi> · 1023.2 / 716.1</li>
+<li><bdi dir="ltr"><code>LS-SA-04</code> SA · fire.stair.low</bdi> · <span lang="ar" dir="rtl">مقاومة حريق بيت السلم - أقل من 4 أدوار: الحيطة / الباب</span> · <bdi dir="ltr">wall = 60, door = 60</bdi> · 1023.2 / 716.1</li>
+<li><bdi dir="ltr"><code>LS-SA-05</code> SA · fire.shaft.high</bdi> · <span lang="ar" dir="rtl">مقاومة حريق الشافت - 4 أدوار أو أكتر: الحيطة / الباب</span> · <bdi dir="ltr">wall = 120, door = 90</bdi> · 713.4 / 716.1</li>
+<li><bdi dir="ltr"><code>LS-SA-06</code> SA · fire.shaft.low</bdi> · <span lang="ar" dir="rtl">مقاومة حريق الشافت - أقل من 4 أدوار: الحيطة / الباب</span> · <bdi dir="ltr">wall = 60, door = 60</bdi> · 713.4 / 716.1</li>
+<li><bdi dir="ltr"><code>LS-EG-01</code> EG · egress.travel</bdi> · <span lang="ar" dir="rtl">أقصى مسافة هروب لباب السلم - سكني وإداري: بدون رشاشات / مع رشاشات</span> · <bdi dir="ltr">plain = 30, sprinklered = 45</bdi></li>
+<li><bdi dir="ltr"><code>LS-EG-02</code> EG · egress.travel</bdi> · <span lang="ar" dir="rtl">أقصى مسافة هروب - تجاري: بدون / مع رشاشات</span> · <bdi dir="ltr">plain = 30, sprinklered = 60</bdi></li>
+<li><bdi dir="ltr"><code>LS-EG-03</code> EG · fire.stair.high</bdi> · <span lang="ar" dir="rtl">مقاومة حريق بيت السلم: الحيطة / الباب</span> · <bdi dir="ltr">wall = 120, door = 90</bdi></li>
+<li><bdi dir="ltr"><code>LS-EG-04</code> EG · fire.shaft.high</bdi> · <span lang="ar" dir="rtl">مقاومة حريق الشافت: الحيطة / الباب</span> · <bdi dir="ltr">wall = 120, door = 90</bdi></li>
+<li><bdi dir="ltr"><code>LS-INT-01</code> INT · egress.travel</bdi> · <span lang="ar" dir="rtl">أقصى مسافة هروب - سكني R: بدون / مع رشاشات</span> · <bdi dir="ltr">plain = 61, sprinklered = 76</bdi> · 1017.2</li>
+<li><bdi dir="ltr"><code>LS-INT-02</code> INT · egress.travel</bdi> · <span lang="ar" dir="rtl">أقصى مسافة هروب - إداري B: بدون / مع رشاشات</span> · <bdi dir="ltr">plain = 61, sprinklered = 91</bdi> · 1017.2</li>
+<li><bdi dir="ltr"><code>LS-INT-03</code> INT · fire.stair.high</bdi> · <span lang="ar" dir="rtl">مقاومة حريق بيت السلم - 4 أدوار أو أكتر: الحيطة / الباب</span> · <bdi dir="ltr">wall = 120, door = 90</bdi> · 1023.2 / 716.1</li>
+<li><bdi dir="ltr"><code>LS-INT-04</code> INT · fire.stair.low</bdi> · <span lang="ar" dir="rtl">مقاومة حريق بيت السلم - أقل من 4 أدوار: الحيطة / الباب</span> · <bdi dir="ltr">wall = 60, door = 60</bdi> · 1023.2 / 716.1</li>
+<li><bdi dir="ltr"><code>LS-INT-05</code> INT · fire.shaft.high</bdi> · <span lang="ar" dir="rtl">مقاومة حريق الشافت - 4 أدوار أو أكتر: الحيطة / الباب</span> · <bdi dir="ltr">wall = 120, door = 90</bdi> · 713.4 / 716.1</li>
+<li><bdi dir="ltr"><code>LS-INT-06</code> INT · fire.shaft.low</bdi> · <span lang="ar" dir="rtl">مقاومة حريق الشافت - أقل من 4 أدوار: الحيطة / الباب</span> · <bdi dir="ltr">wall = 60, door = 60</bdi> · 713.4 / 716.1</li>
+</ul></details>
+<details><summary>الإنشائي · 63 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>SR-SA-01</code> SA · str.column.special</bdi> · <span lang="ar" dir="rtl">أقل بُعد للعمود في إطار مقاوم للعزوم خاص (مقاوم للزلازل)</span> · <bdi dir="ltr">min = 300</bdi> · 18.7.2.1(a)</li>
+<li><bdi dir="ltr"><code>SR-SA-02</code> SA · str.column.special</bdi> · <span lang="ar" dir="rtl">نسبة البُعد الصغير للبُعد العمودي عليه في العمود (إطار خاص)</span> · <bdi dir="ltr">ratio = 0.4</bdi> · 18.7.2.1(b)</li>
+<li><bdi dir="ltr"><code>SR-SA-03</code> SA · str.wall.bearing</bdi> · <span lang="ar" dir="rtl">سُمك الحائط الخرساني الحامل (طريقة التصميم المبسطة)</span> · <bdi dir="ltr">min = 100, ratio = 25</bdi> · جدول 11.3.1.1 حاشية 1، 11.5.3</li>
+<li><bdi dir="ltr"><code>SR-SA-04</code> SA · str.wall.basement</bdi> · <span lang="ar" dir="rtl">سُمك حائط البدروم الخارجي وحائط الأساس (طريقة التصميم المبسطة)</span> · <bdi dir="ltr">min = 190</bdi> · جدول 11.3.1.1 حاشية 1</li>
+<li><bdi dir="ltr"><code>SR-SA-05</code> SA · str.slab.oneway</bdi> · <span lang="ar" dir="rtl">سُمك البلاطة المصمتة اتجاه واحد من غير حساب ترخيم: بسيطة / طرف مستمر / طرفين مستمرين / كابولي</span> · <bdi dir="ltr">simple = 20, one = 24, both = 28, cant = 10</bdi> · جدول 7.3.1.1، 7.3.2</li>
+<li><bdi dir="ltr"><code>SR-SA-06</code> SA · str.beam.depth</bdi> · <span lang="ar" dir="rtl">عمق الكمرة الكلي من غير حساب ترخيم: بسيطة / طرف مستمر / طرفين مستمرين / كابولي</span> · <bdi dir="ltr">simple = 16, one = 18.5, both = 21, cant = 8</bdi> · جدول 9.3.1.1، 9.3.2</li>
+<li><bdi dir="ltr"><code>SR-SA-07</code> SA · str.slab.flat</bdi> · <span lang="ar" dir="rtl">سُمك البلاطة المسطحة من غير Drop: طرفية من غير كمرة حافة / داخلية أو بكمرة حافة / أقل سُمك</span> · <bdi dir="ltr">ext = 30, int = 33, min = 125</bdi> · 8.3.1.1 وجدوله</li>
+<li><bdi dir="ltr"><code>SR-SA-08</code> SA · str.slab.flatdrop</bdi> · <span lang="ar" dir="rtl">سُمك البلاطة المسطحة مع Drop panel: طرفية من غير كمرة حافة / داخلية أو بكمرة حافة / أقل سُمك</span> · <bdi dir="ltr">ext = 33, int = 36, min = 100</bdi> · 8.2.4، 8.3.1.1 وجدوله</li>
+<li><bdi dir="ltr"><code>SR-SA-09</code> SA · str.opening.column</bdi> · <span lang="ar" dir="rtl">فتحة في بلاطة قريبة من العمود (بتقلل محيط مقاومة الاختراق)</span> · <bdi dir="ltr">h = 10, strip = 1</bdi> · 22.6.4.3</li>
+<li><bdi dir="ltr"><code>SR-SA-10</code> SA · str.cover</bdi> · <span lang="ar" dir="rtl">الغطاء الخرساني: صب على التربة / معرض للجو أو للتربة 18 مم فأكبر / معرض 16 مم فأقل / داخلي بلاطات وحوائط / داخلي كمرات وأعمدة</span> · <bdi dir="ltr">soil = 75, ext_large = 50, ext_small = 40, int_slab = 20, int_beam = 40</bdi> · جدول 20.6.1.3.1</li>
+<li><bdi dir="ltr"><code>SR-SA-11</code> SA · str.bar.spacing</bdi> · <span lang="ar" dir="rtl">أقل مسافة صافية بين أسياخ الطبقة الواحدة (كمرات وبلاطات)</span> · <bdi dir="ltr">min = 25</bdi> · 25.2.1، 25.2.2</li>
+<li><bdi dir="ltr"><code>SR-SA-12</code> SA · str.col.bar.spacing</bdi> · <span lang="ar" dir="rtl">أقل مسافة صافية بين أسياخ العمود الطولية</span> · <bdi dir="ltr">min = 40</bdi> · 25.2.3</li>
+<li><bdi dir="ltr"><code>SR-SA-13</code> SA · str.slab.bar.spacing</bdi> · <span lang="ar" dir="rtl">أقصى تباعد (محور لمحور) لحديد البلاطة الرئيسي اتجاه واحد</span> · <bdi dir="ltr">h = 3, max = 450</bdi> · 7.7.2.2 - 7.7.2.3</li>
+<li><bdi dir="ltr"><code>SR-SA-14</code> SA · str.slab2.bar.spacing</bdi> · <span lang="ar" dir="rtl">أقصى تباعد لحديد البلاطة ذات الاتجاهين: عند القطاع الحرج / باقي القطاعات</span> · <bdi dir="ltr">crit = 2, other = 3, max = 450</bdi> · 8.7.2.2</li>
+<li><bdi dir="ltr"><code>SR-SA-15</code> SA · str.column.steel</bdi> · <span lang="ar" dir="rtl">نسبة حديد العمود الطولي: أدنى / أقصى عادي / أقصى إطار خاص</span> · <bdi dir="ltr">min = 1, max = 8, max_special = 6</bdi> · 10.6.1.1، 18.7.4.1</li>
+<li><bdi dir="ltr"><code>SR-SA-16</code> SA · str.column.bars</bdi> · <span lang="ar" dir="rtl">أقل عدد أسياخ طولية في العمود: بكانات مستطيلة أو دائرية / بحلزون أو أطواق إطار خاص</span> · <bdi dir="ltr">rect = 4, round = 6</bdi> · 10.7.3.1، 18.7.4.2</li>
+<li><bdi dir="ltr"><code>SR-SA-17</code> SA · str.footing</bdi> · <span lang="ar" dir="rtl">العمق الفعّال للقاعدة المسلحة (من وش الضغط لمركز الحديد السفلي)</span> · <bdi dir="ltr">d = 150</bdi> · 13.3.1.2</li>
+<li><bdi dir="ltr"><code>SR-EG-01</code> EG · str.column.min</bdi> · <span lang="ar" dir="rtl">أقل بُعد للعمود المستطيل / قطر العمود الدائري</span> · <bdi dir="ltr">rect = 200, round = 200</bdi> · 6-4-7 هـ</li>
+<li><bdi dir="ltr"><code>SR-EG-02</code> EG · str.column.special</bdi> · <span lang="ar" dir="rtl">أقل بُعد للعمود في الإطارات ذات الممطولية الكافية / نسبته للبُعد الأكبر</span> · <bdi dir="ltr">min = 300, ratio = 0.4</bdi> · 6-8-2-3-2 أ</li>
+<li><bdi dir="ltr"><code>SR-EG-03</code> EG · str.slab.min</bdi> · <span lang="ar" dir="rtl">أقل سُمك للبلاطة المصمتة المصبوبة في الموقع: أحمال استاتيكية / أحمال ديناميكية أو متحركة</span> · <bdi dir="ltr">min = 80, dynamic = 120</bdi> · 6-2-1-2-1 فقرة 3</li>
+<li><bdi dir="ltr"><code>SR-EG-04</code> EG · str.slab.oneway</bdi> · <span lang="ar" dir="rtl">سُمك البلاطة المصمتة اتجاه واحد من غير حساب ترخيم (البحر الخالص): بسيطة / طرف مستمر / طرفين مستمرين / كابولي</span> · <bdi dir="ltr">simple = 25, one = 28, both = 31, cant = 10</bdi> · جدول 4-10</li>
+<li><bdi dir="ltr"><code>SR-EG-04B</code> EG · str.slab.oneway.eff</bdi> · <span lang="ar" dir="rtl">حد البلاطة المصمتة اتجاه واحد على البحر الفعّال: بسيطة / طرف مستمر / طرفين مستمرين</span> · <bdi dir="ltr">simple = 30, one = 35, both = 40</bdi> · 6-2-1-2-1</li>
+<li><bdi dir="ltr"><code>SR-EG-05</code> EG · str.beam.depth</bdi> · <span lang="ar" dir="rtl">عمق الكمرة المستطيلة الجاسئة من غير حساب ترخيم (البحر الخالص): بسيطة / طرف مستمر / طرفين مستمرين / كابولي</span> · <bdi dir="ltr">simple = 12, one = 14, both = 16, cant = 5</bdi> · جدول 4-10، شكل 4-32</li>
+<li><bdi dir="ltr"><code>SR-EG-05B</code> EG · str.beam.hidden</bdi> · <span lang="ar" dir="rtl">عمق الكمرة المدفونة من غير حساب ترخيم: بسيطة / طرف مستمر / طرفين مستمرين / كابولي</span> · <bdi dir="ltr">simple = 20, one = 23, both = 24, cant = 8</bdi> · جدول 4-10</li>
+<li><bdi dir="ltr"><code>SR-EG-06</code> EG · str.slab.flat</bdi> · <span lang="ar" dir="rtl">سُمك البلاطة اللاكمرية من غير Drop (حديد 420): طرفية من غير كمرة طرفية / طرفية بكمرة مؤهلة أو داخلية</span> · <bdi dir="ltr">ext = 30, int = 33</bdi> · 6-2-5-2 أ، جدول 6-3</li>
+<li><bdi dir="ltr"><code>SR-EG-07</code> EG · str.cover.eg</bdi> · <span lang="ar" dir="rtl">الغطاء الخرساني حسب بيئة التعرض (كربنة): جاف جدًا / جاف أو مبلول دائمًا / مبلول نادر الجفاف / رطوبة معتدلة / بلل وجفاف دوري</span> · <bdi dir="ltr">vdry = 20, dry = 25, wet = 35, moist = 35, cyclic = 40</bdi> · 2-3-4-2-7، جداول 2-21 إلى 2-23</li>
+<li><bdi dir="ltr"><code>SR-EG-08</code> EG · str.cover.cl</bdi> · <span lang="ar" dir="rtl">الغطاء الخرساني مع الكلوريدات حسب البيئة (ماء البحر جدول منفصل)</span> · <bdi dir="ltr">c1 = 45, c2 = 50, c3 = 60</bdi> · 2-3-4-2-7، جداول 2-21 إلى 2-23</li>
+<li><bdi dir="ltr"><code>SR-EG-09</code> EG · str.column.steel</bdi> · <span lang="ar" dir="rtl">نسبة حديد العمود الطولي: أدنى من القطاع الفعلي / أقصى داخلي / طرفي / ركني</span> · <bdi dir="ltr">min = 0.6, max = 4, max_edge = 5, max_corner = 6</bdi> · 6-4-7 أ، ب</li>
+<li><bdi dir="ltr"><code>SR-EG-10</code> EG · str.column.bars</bdi> · <span lang="ar" dir="rtl">أقل قطر سيخ طولي في العمود / أقل عدد: مستطيل / دائري / أقصى تباعد</span> · <bdi dir="ltr">dia = 12, rect = 4, round = 6, spacing = 250</bdi> · 6-4-7 ج - و</li>
+<li><bdi dir="ltr"><code>SR-EG-11</code> EG · str.slab.bars</bdi> · <span lang="ar" dir="rtl">حديد البلاطة المصمتة الرئيسي: أقصى تباعد / أقل قطر مستقيم / مكسّح</span> · <bdi dir="ltr">max_spacing = 200, dia = 6, dia_bent = 8</bdi> · 6-2-1-2-3 فقرتا 4 و8</li>
+<li><bdi dir="ltr"><code>SR-EG-12</code> EG · str.bar.spacing</bdi> · <span lang="ar" dir="rtl">أقل مسافة صافية بين أسياخ الكمرة: أفقي / رأسي</span> · <bdi dir="ltr">agg = 1.5</bdi> · 7-3-3-1، شكل 7-2</li>
+<li><bdi dir="ltr"><code>SR-EG-13</code> EG · str.wall.bearing</bdi> · <span lang="ar" dir="rtl">سُمك الحائط الخرساني المسلح الحامل (الطريقة المبسطة)</span> · <bdi dir="ltr">min = 120, ratio = 25</bdi> · 6-5-1، 6-5-2-1-2 ج</li>
+<li><bdi dir="ltr"><code>SR-EG-14</code> EG · str.footing</bdi> · <span lang="ar" dir="rtl">السُمك الكلي للقاعدة المسلحة / لهامة الخوازيق</span> · <bdi dir="ltr">min = 300, cap = 400</bdi> · 6-7-1 فقرة 5</li>
+<li><bdi dir="ltr"><code>SR-EG-15</code> EG · str.opening.column</bdi> · <span lang="ar" dir="rtl">فتحات عند تقاطع شريحتي العمود في البلاطة اللاكمرية: مجموع أطوالها في كل اتجاه</span> · <bdi dir="ltr">pct = 10</bdi> · 6-2-5-10، شكلا 6-17 و6-18</li>
+<li><bdi dir="ltr"><code>SR-INT-01</code> INT · str.column.special</bdi> · <span lang="ar" dir="rtl">أقل بُعد للعمود في إطار مقاوم للعزوم خاص</span> · <bdi dir="ltr">min = 300</bdi> · 18.7.2.1(a)</li>
+<li><bdi dir="ltr"><code>SR-INT-02</code> INT · str.column.special</bdi> · <span lang="ar" dir="rtl">نسبة البُعد الصغير للبُعد العمودي عليه (إطار خاص)</span> · <bdi dir="ltr">ratio = 0.4</bdi> · 18.7.2.1(b)</li>
+<li><bdi dir="ltr"><code>SR-INT-03</code> INT · str.wall.bearing</bdi> · <span lang="ar" dir="rtl">سُمك الحائط الخرساني الحامل (طريقة التصميم المبسطة)</span> · <bdi dir="ltr">min = 100, ratio = 25, ratio_nb = 30</bdi> · جدول 11.3.1.1 حاشية 1، 11.5.3</li>
+<li><bdi dir="ltr"><code>SR-INT-04</code> INT · str.wall.basement</bdi> · <span lang="ar" dir="rtl">سُمك حائط البدروم الخارجي وحائط الأساس (طريقة التصميم المبسطة)</span> · <bdi dir="ltr">min = 190</bdi> · جدول 11.3.1.1 حاشية 1</li>
+<li><bdi dir="ltr"><code>SR-INT-05</code> INT · str.slab.oneway</bdi> · <span lang="ar" dir="rtl">سُمك البلاطة المصمتة اتجاه واحد: بسيطة / طرف مستمر / طرفين مستمرين / كابولي</span> · <bdi dir="ltr">simple = 20, one = 24, both = 28, cant = 10</bdi> · جدول 7.3.1.1، 7.3.2</li>
+<li><bdi dir="ltr"><code>SR-INT-06</code> INT · str.beam.depth</bdi> · <span lang="ar" dir="rtl">عمق الكمرة الكلي: بسيطة / طرف مستمر / طرفين مستمرين / كابولي</span> · <bdi dir="ltr">simple = 16, one = 18.5, both = 21, cant = 8</bdi> · جدول 9.3.1.1، 9.3.2</li>
+<li><bdi dir="ltr"><code>SR-INT-07</code> INT · str.slab.flat</bdi> · <span lang="ar" dir="rtl">سُمك البلاطة المسطحة من غير Drop: طرفية من غير كمرة حافة / داخلية أو بكمرة حافة / أقل سُمك</span> · <bdi dir="ltr">ext = 30, int = 33, min = 125</bdi> · 8.3.1.1 وجدوله</li>
+<li><bdi dir="ltr"><code>SR-INT-08</code> INT · str.slab.flatdrop</bdi> · <span lang="ar" dir="rtl">سُمك البلاطة المسطحة مع Drop panel: طرفية / داخلية أو بكمرة حافة / أقل سُمك</span> · <bdi dir="ltr">ext = 33, int = 36, min = 100</bdi> · 8.2.4، 8.3.1.1 وجدوله</li>
+<li><bdi dir="ltr"><code>SR-INT-09</code> INT · str.opening.column</bdi> · <span lang="ar" dir="rtl">فتحة في بلاطة قريبة من العمود (بتقلل محيط مقاومة الاختراق)</span> · <bdi dir="ltr">h = 4</bdi> · 8.5.4.2(d)، 22.6.4.3</li>
+<li><bdi dir="ltr"><code>SR-INT-10</code> INT · str.cover</bdi> · <span lang="ar" dir="rtl">الغطاء الخرساني: صب على التربة / معرض للجو أو للتربة 19 مم فأكبر / معرض 16 مم فأقل / داخلي بلاطات وحوائط / داخلي كمرات وأعمدة</span> · <bdi dir="ltr">soil = 75, ext_large = 50, ext_small = 40, int_slab = 20, int_beam = 40</bdi> · جدول 20.5.1.3.1</li>
+<li><bdi dir="ltr"><code>SR-INT-11</code> INT · str.bar.spacing</bdi> · <span lang="ar" dir="rtl">أقل مسافة صافية بين أسياخ الطبقة الواحدة</span> · <bdi dir="ltr">min = 25</bdi> · 25.2.1، 25.2.2</li>
+<li><bdi dir="ltr"><code>SR-INT-12</code> INT · str.col.bar.spacing</bdi> · <span lang="ar" dir="rtl">أقل مسافة صافية بين أسياخ العمود</span> · <bdi dir="ltr">min = 40</bdi> · 25.2.3</li>
+<li><bdi dir="ltr"><code>SR-INT-13</code> INT · str.slab.bar.spacing</bdi> · <span lang="ar" dir="rtl">أقصى تباعد (محور لمحور) لحديد البلاطة الرئيسي اتجاه واحد</span> · <bdi dir="ltr">h = 3, max = 450</bdi> · 7.7.2.2 - 7.7.2.3</li>
+<li><bdi dir="ltr"><code>SR-INT-14</code> INT · str.slab2.bar.spacing</bdi> · <span lang="ar" dir="rtl">أقصى تباعد لحديد البلاطة ذات الاتجاهين: عند القطاع الحرج / باقي القطاعات</span> · <bdi dir="ltr">crit = 2, other = 3, max = 450</bdi> · 8.7.2.2</li>
+<li><bdi dir="ltr"><code>SR-INT-15</code> INT · str.column.steel</bdi> · <span lang="ar" dir="rtl">نسبة حديد العمود الطولي: أدنى / أقصى عادي / أقصى إطار خاص</span> · <bdi dir="ltr">min = 1, max = 8, max_special = 6</bdi> · 10.6.1.1، 18.7.4.1</li>
+<li><bdi dir="ltr"><code>SR-INT-16</code> INT · str.column.bars</bdi> · <span lang="ar" dir="rtl">أقل عدد أسياخ طولية في العمود: بكانات / بحلزون أو أطواق إطار خاص</span> · <bdi dir="ltr">rect = 4, round = 6</bdi> · 10.7.3.1، 18.7.4.2</li>
+<li><bdi dir="ltr"><code>SR-INT-17</code> INT · str.footing</bdi> · <span lang="ar" dir="rtl">العمق الفعّال للقاعدة المسلحة (لمركز الحديد السفلي)</span> · <bdi dir="ltr">d = 150</bdi> · 13.3.1.2</li>
+<li><bdi dir="ltr"><code>SR-INT-18</code> INT · str.column.slender</bdi> · <span lang="ar" dir="rtl">نحافة العمود kℓu/r (ارتفاع حر بين البلاطات والكمرات، k = 1)</span> · <bdi dir="ltr">sway = 22, braced = 40, second = 100, r_rect = 0.3, r_round = 0.25</bdi> · 6.2.5.1، 6.2.5.2، 6.2.6</li>
+<li><bdi dir="ltr"><code>SR-INT-19</code> INT · str.slab.minsteel</bdi> · <span lang="ar" dir="rtl">أقل حديد للبلاطة في كل اتجاه (نسبة من Ag)</span> · <bdi dir="ltr">low = 0.002, high = 0.0018, floor = 0.0014</bdi> · 7.6.1.1، 8.6.1.1، 24.4.3.2</li>
+<li><bdi dir="ltr"><code>SR-INT-20</code> INT · str.beam.minsteel</bdi> · <span lang="ar" dir="rtl">أقل حديد سفلي للكمرة As,min</span> · <bdi dir="ltr">a = 0.25, b = 1.4, d_off = 60</bdi> · 9.6.1.2</li>
+<li><bdi dir="ltr"><code>SR-INT-21</code> INT · str.wall.minsteel</bdi> · <span lang="ar" dir="rtl">أقل حديد للحائط الخرساني رأسي وأفقي</span> · <bdi dir="ltr">long_small = 0.0012, long_large = 0.0015, trans_small = 0.002, trans_large = 0.0025, dia = 16</bdi> · 11.6.1 جدول 11.6.1</li>
+<li><bdi dir="ltr"><code>SR-SA-SL-01</code> SA · str.column.slender</bdi> · <span lang="ar" dir="rtl">نحافة العمود kℓu/r</span> · <bdi dir="ltr">sway = 22, braced = 40, second = 100, r_rect = 0.3, r_round = 0.25</bdi> · 6.2.5.1، 6.2.5.2، 6.2.6 · قيد المراجعة</li>
+<li><bdi dir="ltr"><code>SR-SA-SL-02</code> SA · str.slab.minsteel</bdi> · <span lang="ar" dir="rtl">أقل حديد للبلاطة في كل اتجاه</span> · <bdi dir="ltr">low = 0.002, high = 0.0018, floor = 0.0014</bdi> · 7.6.1.1، 8.6.1.1، 24.4.3.2 · قيد المراجعة</li>
+<li><bdi dir="ltr"><code>SR-SA-SL-03</code> SA · str.beam.minsteel</bdi> · <span lang="ar" dir="rtl">أقل حديد سفلي للكمرة As,min</span> · <bdi dir="ltr">a = 0.25, b = 1.4, d_off = 60</bdi> · 9.6.1.2 · قيد المراجعة</li>
+<li><bdi dir="ltr"><code>SR-SA-SL-04</code> SA · str.wall.minsteel</bdi> · <span lang="ar" dir="rtl">أقل حديد للحائط رأسي وأفقي</span> · <bdi dir="ltr">long_small = 0.0012, long_large = 0.0015, trans_small = 0.002, trans_large = 0.0025, dia = 16</bdi> · 11.6.1 · قيد المراجعة</li>
+<li><bdi dir="ltr"><code>SR-SA2024-SL-05</code> SA2024 · str.column.slender</bdi> · <span lang="ar" dir="rtl">نحافة العمود kℓu/r</span> · <bdi dir="ltr">sway = 22, braced = 40, second = 100, r_rect = 0.3, r_round = 0.25</bdi> · 6.2.5.1، 6.2.5.2، 6.2.6 · قيد المراجعة</li>
+<li><bdi dir="ltr"><code>SR-SA2024-SL-06</code> SA2024 · str.slab.minsteel</bdi> · <span lang="ar" dir="rtl">أقل حديد للبلاطة في كل اتجاه</span> · <bdi dir="ltr">low = 0.002, high = 0.0018, floor = 0.0014</bdi> · 7.6.1.1، 8.6.1.1، 24.4.3.2 · قيد المراجعة</li>
+<li><bdi dir="ltr"><code>SR-SA2024-SL-07</code> SA2024 · str.beam.minsteel</bdi> · <span lang="ar" dir="rtl">أقل حديد سفلي للكمرة As,min</span> · <bdi dir="ltr">a = 0.25, b = 1.4, d_off = 60</bdi> · 9.6.1.2 · قيد المراجعة</li>
+<li><bdi dir="ltr"><code>SR-SA2024-SL-08</code> SA2024 · str.wall.minsteel</bdi> · <span lang="ar" dir="rtl">أقل حديد للحائط رأسي وأفقي</span> · <bdi dir="ltr">long_small = 0.0012, long_large = 0.0015, trans_small = 0.002, trans_large = 0.0025, dia = 16</bdi> · 11.6.1 · قيد المراجعة</li>
+</ul></details>
+<details><summary>الكهرباء · 43 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>EL-SA-01</code> SA · el.smoke.spacing</bdi> · <span lang="ar" dir="rtl">كاشف الدخان النقطي على سقف أملس مستوي: التباعد الاسمي في طريقة الشبكة</span> · <bdi dir="ltr">s = 9100</bdi> · NFPA 72-2013: 17.7.3.2.3.1(1)</li>
+<li><bdi dir="ltr"><code>EL-SA-02</code> SA · el.smoke.point</bdi> · <span lang="ar" dir="rtl">كاشف الدخان (طريقة التغطية البديلة): أقصى بُعد لأي نقطة في السقف عن أقرب كاشف = 0.7 × التباعد</span> · <bdi dir="ltr">max = 6370</bdi> · NFPA 72-2013: 17.7.3.2.3.1(2)</li>
+<li><bdi dir="ltr"><code>EL-SA-03</code> SA · el.smoke.wall</bdi> · <span lang="ar" dir="rtl">كاشف الدخان (طريقة الشبكة): أقصى بُعد عمودي عن الحائط أو القاطع = نص التباعد</span> · <bdi dir="ltr">max = 4550</bdi> · NFPA 72-2013: 17.7.3.2.1، 17.7.3.2.3.1(1)</li>
+<li><bdi dir="ltr"><code>EL-SA-04</code> SA · el.smoke.res</bdi> · <span lang="ar" dir="rtl">إنذار الدخان في السكني (R-2 / R-3 / R-4 / I-1): جوه كل غرفة نوم، وبره كل منطقة نوم، وفي كل دور من الوحدة</span> · <bdi dir="ltr">bedroom = 1</bdi> · SBC 801-2018: 907.2.11.2</li>
+<li><bdi dir="ltr"><code>EL-SA-05</code> SA · el.smoke.res.dist</bdi> · <span lang="ar" dir="rtl">إنذار الدخان: أقل بُعد أفقي عن باب حمام فيه دش أو بانيو / عن جهاز الطبخ (تأيني / تأيني بإسكات / كهروضوئي)</span> · <bdi dir="ltr">bath = 900, cook_ion = 6000, cook_hush = 3000, cook_photo = 1800</bdi> · SBC 801-2018: 907.2.11.3 - 907.2.11.4</li>
+<li><bdi dir="ltr"><code>EL-SA-06</code> SA · el.callpoint</bdi> · <span lang="ar" dir="rtl">ضاغط الإنذار اليدوي: أقصى بُعد عن مدخل كل مخرج / أقصى مسافة مشي لأقرب ضاغط (مبنى مش متغطي كله برشاشات)</span> · <bdi dir="ltr">door = 1500, travel = 60000</bdi> · SBC 801-2018: 907.4.2.1</li>
+<li><bdi dir="ltr"><code>EL-SA-07</code> SA · el.callpoint.height</bdi> · <span lang="ar" dir="rtl">ضاغط الإنذار اليدوي: ارتفاع مقبض التشغيل من الأرضية النهائية</span> · <bdi dir="ltr">min = 1000, max = 1200</bdi> · SBC 801-2018: 907.4.2.2</li>
+<li><bdi dir="ltr"><code>EL-SA-08</code> SA · el.strobe.height</bdi> · <span lang="ar" dir="rtl">الإنذار الضوئي على الحائط (Strobe): العدسة كلها في المدى ده من الأرض</span> · <bdi dir="ltr">min = 2030, max = 2440</bdi> · NFPA 72-2013: 18.5.5.1 - 18.5.5.2</li>
+<li><bdi dir="ltr"><code>EL-SA-09</code> SA · el.exit.sign</bdi> · <span lang="ar" dir="rtl">علامة الخروج: أقصى بُعد لأي نقطة في الممر عن أقرب علامة ظاهرة (أو مدى رؤيتها لو أقل)</span> · <bdi dir="ltr">max = 30000</bdi> · SBC 801-2018: 1013.1</li>
+<li><bdi dir="ltr"><code>EL-SA-10</code> SA · el.emergency</bdi> · <span lang="ar" dir="rtl">إضاءة الطوارئ على مسار الهروب: المتوسط / الأقل في البداية / المتوسط / الأقل في النهاية / المدة</span> · <bdi dir="ltr">avg = 11, min = 1, minutes = 90</bdi> · SBC 801-2018: 1008.3.4 - 1008.3.5</li>
+<li><bdi dir="ltr"><code>EL-SA-11</code> SA · el.panel.clear</bdi> · <span lang="ar" dir="rtl">الفراغ قدّام لوحة الكهرباء (220 - 600 فولت للأرض): العمق حالة 1 / 2 / 3 - العرض - الارتفاع</span> · <bdi dir="ltr">depth = 900, depth2 = 1000, depth3 = 1200, width = 750, height = 2000</bdi> · SBC 401-2018: الملحق F.51، جدول F.51-1</li>
+<li><bdi dir="ltr"><code>EL-SA-12</code> SA · el.panel.above</bdi> · <span lang="ar" dir="rtl">مواسير أو دكت في الحيز المخصص للوحة الكهرباء</span> · <bdi dir="ltr">any = 1</bdi> · SBC 401-2018: F.51، 52-8.3</li>
+<li><bdi dir="ltr"><code>EL-SA-13</code> SA · el.panel.bath</bdi> · <span lang="ar" dir="rtl">لوحة توزيع في منطقتي الحمام 0 و1 (وفي منطقة 2 الأنواع المسموحة بس)</span> · <bdi dir="ltr">zone = 1</bdi> · SBC 401-2018: 701:51-2.4، F.51</li>
+<li><bdi dir="ltr"><code>EL-SA-14</code> SA · el.socket.bath</bdi> · <span lang="ar" dir="rtl">البرايز العادية في الحمام: خارج المنطقة 2 (600 مم بعد المنطقة 1) / للدش من غير حوض: خارج المنطقة 1 (1200 مم من مخرج المية)</span> · <bdi dir="ltr">zone2 = 600, shower = 1200</bdi> · SBC 401-2018: 701:3-03/04، 701:51-2.4، 701:41-5.1</li>
+<li><bdi dir="ltr"><code>EL-EG-01</code> EG · el.smoke.spacing</bdi> · <span lang="ar" dir="rtl">كاشف الدخان على سقف أفقي مستوي: أقصى تباعد / أقصى بُعد لأبعد نقطة</span> · <bdi dir="ltr">s = 9000, point = 7500</bdi> · 3-1-5-9 (أ، ب)</li>
+<li><bdi dir="ltr"><code>EL-EG-02</code> EG · el.smoke.wall</bdi> · <span lang="ar" dir="rtl">كاشف الدخان السقفي: أقل بُعد عن الحائط</span> · <bdi dir="ltr">min = 100</bdi> · 3-1-5-4، 3-1-5-9</li>
+<li><bdi dir="ltr"><code>EL-EG-03</code> EG · el.smoke.area</bdi> · <span lang="ar" dir="rtl">كاشف الدخان: المساحة التقريبية للكاشف حسب تجدد الهوا 6 / 10 / 30 مرة في الساعة</span> · <bdi dir="ltr">ach6 = 84, ach10 = 70, ach30 = 23</bdi> · 3-1-5-5، جدول 3-ب</li>
+<li><bdi dir="ltr"><code>EL-EG-04</code> EG · el.callpoint</bdi> · <span lang="ar" dir="rtl">ضاغط الإنذار اليدوي: أقصى مسافة مشي لأقرب ضاغط</span> · <bdi dir="ltr">travel = 30000</bdi> · 3-2-2-3، 3-2-2-4</li>
+<li><bdi dir="ltr"><code>EL-EG-05</code> EG · el.callpoint.height</bdi> · <span lang="ar" dir="rtl">ضاغط الإنذار اليدوي: الارتفاع من الأرض</span> · <bdi dir="ltr">min = 1100, max = 1400</bdi> · 3-2-2-5</li>
+<li><bdi dir="ltr"><code>EL-EG-06</code> EG · el.exit.sign</bdi> · <span lang="ar" dir="rtl">علامة خروج ظاهرة عند المخرج، وعلامات اتجاه بسهم على مسار الوصول</span> · <bdi dir="ltr">door = 1</bdi> · 4-3-6-1 إلى 4-3-6-10</li>
+<li><bdi dir="ltr"><code>EL-EG-07</code> EG · el.emergency</bdi> · <span lang="ar" dir="rtl">إضاءة الطوارئ عند الأرض: أقل شدة / المدة: مباني مرتفعة / إشغالات مؤسسية / الباقي</span> · <bdi dir="ltr">min = 10, high = 120, inst = 90, other = 60</bdi> · 4-3-8-1، 4-3-8-2</li>
+<li><bdi dir="ltr"><code>EL-INT-01</code> INT · el.smoke.spacing</bdi> · <span lang="ar" dir="rtl">كاشف الدخان النقطي على سقف أملس مستوي: التباعد الاسمي في طريقة الشبكة</span> · <bdi dir="ltr">s = 9100</bdi> · 17.7.4.2.3.1(1) - (3)</li>
+<li><bdi dir="ltr"><code>EL-INT-02</code> INT · el.smoke.point</bdi> · <span lang="ar" dir="rtl">كاشف الدخان (طريقة التغطية البديلة): أقصى بُعد لأي نقطة = 0.7 × التباعد</span> · <bdi dir="ltr">max = 6370</bdi> · 17.7.4.2.3.1(2)</li>
+<li><bdi dir="ltr"><code>EL-INT-03</code> INT · el.smoke.wall</bdi> · <span lang="ar" dir="rtl">كاشف الدخان (طريقة الشبكة): أقصى بُعد عمودي عن الحائط أو القاطع = نص التباعد</span> · <bdi dir="ltr">max = 4550</bdi> · 17.7.4.2.1، 17.7.4.2.3.1(1)</li>
+<li><bdi dir="ltr"><code>EL-INT-04</code> INT · el.smoke.res</bdi> · <span lang="ar" dir="rtl">إنذار الدخان في السكني: جوه كل غرفة نوم، وبره كل منطقة نوم، وفي كل دور من الوحدة</span> · <bdi dir="ltr">bedroom = 1</bdi> · 907.2.11.2</li>
+<li><bdi dir="ltr"><code>EL-INT-05</code> INT · el.smoke.res.dist</bdi> · <span lang="ar" dir="rtl">إنذار الدخان: أقل مسار أفقي عن باب حمام فيه دش أو بانيو / منطقة استبعاد جهاز الطبخ الثابت</span> · <bdi dir="ltr">bath = 910, cook = 3000</bdi> · 29.11.3.4(4) - (6)</li>
+<li><bdi dir="ltr"><code>EL-INT-06</code> INT · el.callpoint</bdi> · <span lang="ar" dir="rtl">ضاغط الإنذار اليدوي: أقصى بُعد عن باب كل مخرج / أقصى مسافة مشي أفقية لأقرب ضاغط</span> · <bdi dir="ltr">door = 1500, travel = 61000</bdi> · 17.15.9.4 - 17.15.9.5</li>
+<li><bdi dir="ltr"><code>EL-INT-07</code> INT · el.callpoint.height</bdi> · <span lang="ar" dir="rtl">ضاغط الإنذار اليدوي: ارتفاع جزء التشغيل</span> · <bdi dir="ltr">min = 1070, max = 1220</bdi> · 17.15.6</li>
+<li><bdi dir="ltr"><code>EL-INT-08</code> INT · el.strobe.height</bdi> · <span lang="ar" dir="rtl">الإنذار الضوئي على الحائط: العدسة كلها في المدى ده</span> · <bdi dir="ltr">min = 2030, max = 2440</bdi> · 18.5.5.1 - 18.5.5.2</li>
+<li><bdi dir="ltr"><code>EL-INT-09</code> INT · el.exit.sign</bdi> · <span lang="ar" dir="rtl">علامة الخروج في الممر المطلوب تعليمه: أقصى بُعد عن أقرب علامة ظاهرة (أو مدى رؤيتها لو أقل)</span> · <bdi dir="ltr">max = 30480</bdi> · 1013.1</li>
+<li><bdi dir="ltr"><code>EL-INT-10</code> INT · el.emergency</bdi> · <span lang="ar" dir="rtl">إضاءة الطوارئ: المتوسط / الأقل في البداية / المتوسط / الأقل بعد المدة / المدة</span> · <bdi dir="ltr">avg = 11, min = 1, minutes = 90</bdi> · 1008.3.4 - 1008.3.5</li>
+<li><bdi dir="ltr"><code>EL-INT-11</code> INT · el.panel.clear</bdi> · <span lang="ar" dir="rtl">الفراغ أمام المعدات الكهربائية حسب الجهد للأرض وحالة حيز العمل</span> · <bdi dir="ltr">depth = 900, v600c1 = 900, v600c2 = 1000, v600c3 = 1200, v1000c1 = 900, v1000c2 = 1200, v1000c3 = 1500, width = 762, height = 2000</bdi> · 110.26(A)(1) - (3)</li>
+<li><bdi dir="ltr"><code>EL-INT-12</code> INT · el.panel.above</bdi> · <span lang="ar" dir="rtl">الحيز المخصص فوق اللوحة (بعرض وعمقها لحد 1800 مم فوقها أو السقف الإنشائي): مفيهوش مواسير ولا دكت</span> · <bdi dir="ltr">height = 1800</bdi> · 110.26(E)(1)(a) - (d)</li>
+<li><bdi dir="ltr"><code>EL-INT-13</code> INT · el.panel.bath</bdi> · <span lang="ar" dir="rtl">أجهزة حماية زيادة التيار (لوحة) في حمام أو مكان استحمام أو غرفة تبديل فيها دش</span> · <bdi dir="ltr">room = 1</bdi> · 240.24(D)، 240.24(E)</li>
+<li><bdi dir="ltr"><code>EL-INT-14</code> INT · el.socket.wall</bdi> · <span lang="ar" dir="rtl">البرايز في غرف المسكن: أقصى بُعد لأي نقطة على خط الأرضية عن أقرب بريزة</span> · <bdi dir="ltr">max = 1800</bdi> · 210.52(A)(1) - (2)</li>
+<li><bdi dir="ltr"><code>EL-INT-15</code> INT · el.socket.counter</bdi> · <span lang="ar" dir="rtl">برايز رخامة المطبخ (عرضها 300 مم أو أكتر): أقصى بُعد لأي نقطة على خط الحائط عن أقرب بريزة</span> · <bdi dir="ltr">max = 600</bdi> · 210.52(C)(1) - (2)</li>
+<li><bdi dir="ltr"><code>EL-INT-16</code> INT · el.socket.basin</bdi> · <span lang="ar" dir="rtl">بريزة واحدة على الأقل في حدود المسافة دي من الحافة الخارجية لكل حوض حمام في المسكن</span> · <bdi dir="ltr">max = 900</bdi> · 210.52(D)</li>
+<li><bdi dir="ltr"><code>EL-INT-17</code> INT · el.light.tub</bdi> · <span lang="ar" dir="rtl">منطقة حظر الكشافات المعلقة فوق البانيو أو الدش: أفقي / رأسي من أعلى الحافة أو العتبة</span> · <bdi dir="ltr">h = 900, v = 2500</bdi> · 410.10(D)(1) - (2)</li>
+<li><bdi dir="ltr"><code>EL-INT-18</code> INT · el.reach</bdi> · <span lang="ar" dir="rtl">مدى الوصول لجزء تشغيل المفاتيح والبرايز في الأماكن المطلوب إتاحتها</span> · <bdi dir="ltr">min = 380, max = 1220</bdi> · 205.1، 308.2 - 308.3، 309</li>
+<li><bdi dir="ltr"><code>EL-INT-SERVICE</code> INT · el.panel.service</bdi> · <span lang="ar" dir="rtl">Electrical equipment service receptacle</span> · <bdi dir="ltr">distance = 7500</bdi> · 210.63(B), 210.8(E)</li>
+<li><bdi dir="ltr"><code>EL-INT-GFCI</code> INT · el.socket.gfci</bdi> · <span lang="ar" dir="rtl">GFCI protection</span> · 210.8</li>
+<li><bdi dir="ltr"><code>EL-INT-AFCI</code> INT · el.socket.afci</bdi> · <span lang="ar" dir="rtl">AFCI protection</span> · 210.12</li>
+<li><bdi dir="ltr"><code>EL-INT-INTERRUPT</code> INT · el.panel.interrupt</bdi> · <span lang="ar" dir="rtl">Interrupting rating at available fault current</span> · 110.9</li>
+</ul></details>
+<details><summary>المباني التعليمية · 28 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>ED-SA-01</code> SA · edu.parking.kg</bdi> · <span lang="ar" dir="rtl">مواقف السيارات - حضانة / رياض أطفال (أ / ب / ج)</span> · <bdi dir="ltr">a = 0.3333333333333333, b = 0.3333333333333333, c = 0.25</bdi> · 4.1 بند 2 - جدول 2</li>
+<li><bdi dir="ltr"><code>ED-SA-02</code> SA · edu.parking.primary</bdi> · <span lang="ar" dir="rtl">مواقف السيارات - ابتدائي (أ / ب / ج)</span> · <bdi dir="ltr">a = 2, b = 1, c = 0.5</bdi> · 4.1 بند 2 - جدول 2</li>
+<li><bdi dir="ltr"><code>ED-SA-03</code> SA · edu.parking.middle</bdi> · <span lang="ar" dir="rtl">مواقف السيارات - متوسط (أ / ب / ج)</span> · <bdi dir="ltr">a = 2, b = 1, c = 0.5</bdi> · 4.1 بند 2 - جدول 2</li>
+<li><bdi dir="ltr"><code>ED-SA-04</code> SA · edu.parking.secondary</bdi> · <span lang="ar" dir="rtl">مواقف السيارات - ثانوي (أ / ب / ج)</span> · <bdi dir="ltr">a = 4, b = 3, c = 2</bdi> · 4.1 بند 2 - جدول 2</li>
+<li><bdi dir="ltr"><code>ED-SA-05</code> SA · edu.parking.bus</bdi> · <span lang="ar" dir="rtl">مواقف الحافلات (أ / ب / ج)</span> · <bdi dir="ltr">a = 0.3333333333333333, b = 0.3333333333333333, c = 0.3333333333333333</bdi> · 4.1 بند 2 - جدول 2</li>
+<li><bdi dir="ltr"><code>ED-SA-06</code> SA · edu.land.kg</bdi> · <span lang="ar" dir="rtl">مساحة الأرض لكل طالب - حضانة / رياض أطفال (أ / ب / ج)</span> · <bdi dir="ltr">a = 5, b = 4.4, c = 4</bdi> · 4.2 - جدول 3</li>
+<li><bdi dir="ltr"><code>ED-SA-07</code> SA · edu.land.early</bdi> · <span lang="ar" dir="rtl">مساحة الأرض لكل طالب - طفولة مبكرة (أ / ب / ج)</span> · <bdi dir="ltr">a = 4.7, b = 4.2, c = 3.75</bdi> · 4.2 - جدول 3</li>
+<li><bdi dir="ltr"><code>ED-SA-08</code> SA · edu.land.primary</bdi> · <span lang="ar" dir="rtl">مساحة الأرض لكل طالب - ابتدائي (أ / ب / ج)</span> · <bdi dir="ltr">a = 4.4, b = 4, c = 3.5</bdi> · 4.2 - جدول 3</li>
+<li><bdi dir="ltr"><code>ED-SA-09</code> SA · edu.land.middle</bdi> · <span lang="ar" dir="rtl">مساحة الأرض لكل طالب - متوسط (أ / ب / ج)</span> · <bdi dir="ltr">a = 4.7, b = 4.4, c = 4</bdi> · 4.2 - جدول 3</li>
+<li><bdi dir="ltr"><code>ED-SA-10</code> SA · edu.land.secondary</bdi> · <span lang="ar" dir="rtl">مساحة الأرض لكل طالب - ثانوي (أ / ب / ج)</span> · <bdi dir="ltr">a = 5.25, b = 4.9, c = 4.55</bdi> · 4.2 - جدول 3</li>
+<li><bdi dir="ltr"><code>ED-SA-11</code> SA · edu.land.complex</bdi> · <span lang="ar" dir="rtl">مساحة الأرض - مجمع تعليمي</span> · <bdi dir="ltr">avg = 1</bdi> · 4.2 بند 2</li>
+<li><bdi dir="ltr"><code>ED-SA-12</code> SA · edu.floors.kg</bdi> · <span lang="ar" dir="rtl">أقصى عدد أدوار - حضانة / رياض أطفال</span> · <bdi dir="ltr">max = 1</bdi> · 4.3 - جدول 4</li>
+<li><bdi dir="ltr"><code>ED-SA-13</code> SA · edu.floors.early</bdi> · <span lang="ar" dir="rtl">أقصى عدد أدوار - طفولة مبكرة</span> · <bdi dir="ltr">max = 2</bdi> · 4.3 - جدول 4</li>
+<li><bdi dir="ltr"><code>ED-SA-14</code> SA · edu.floors.primary</bdi> · <span lang="ar" dir="rtl">أقصى عدد أدوار - ابتدائي</span> · <bdi dir="ltr">max = 3</bdi> · 4.3 - جدول 4</li>
+<li><bdi dir="ltr"><code>ED-SA-15</code> SA · edu.floors.middle</bdi> · <span lang="ar" dir="rtl">أقصى عدد أدوار - متوسط</span> · <bdi dir="ltr">max = 3</bdi> · 4.3 - جدول 4</li>
+<li><bdi dir="ltr"><code>ED-SA-16</code> SA · edu.floors.secondary</bdi> · <span lang="ar" dir="rtl">أقصى عدد أدوار - ثانوي</span> · <bdi dir="ltr">max = 3</bdi> · 4.3 - جدول 4</li>
+<li><bdi dir="ltr"><code>ED-SA-17</code> SA · edu.floors.complex</bdi> · <span lang="ar" dir="rtl">أقصى عدد أدوار - مجمع تعليمي</span> · <bdi dir="ltr">max = 3</bdi> · 4.3 - جدول 4</li>
+<li><bdi dir="ltr"><code>ED-SA-18</code> SA · edu.fence</bdi> · <span lang="ar" dir="rtl">ارتفاع السور</span> · <bdi dir="ltr">min = 2400</bdi> · 4.4 بند 6</li>
+<li><bdi dir="ltr"><code>ED-SA-19</code> SA · edu.guard</bdi> · <span lang="ar" dir="rtl">مسطح سكن الحارس</span> · <bdi dir="ltr">pct = 5</bdi> · 5.2 بند 7</li>
+<li><bdi dir="ltr"><code>ED-SA-20</code> SA · edu.store</bdi> · <span lang="ar" dir="rtl">مساحة المخزن داخل المبنى التعليمي</span> · <bdi dir="ltr">max = 100</bdi> · 5.2 بند 8</li>
+<li><bdi dir="ltr"><code>ED-SA-21</code> SA · edu.class.students</bdi> · <span lang="ar" dir="rtl">أقصى عدد طلاب في الفصل</span> · <bdi dir="ltr">max = 25</bdi> · معايير الطالب - الفصل</li>
+<li><bdi dir="ltr"><code>ED-SA-22</code> SA · edu.class.area.kg</bdi> · <span lang="ar" dir="rtl">مساحة الطالب في فصل رياض الأطفال (أ / ب / ج)</span> · <bdi dir="ltr">a = 2.5, b = 2.2, c = 2</bdi> · رياض الأطفال - الفصل</li>
+<li><bdi dir="ltr"><code>ED-SA-23</code> SA · edu.class.area</bdi> · <span lang="ar" dir="rtl">مساحة الطالب في الفصل - ابتدائي / متوسط / ثانوي + 1.8 م قدام السبورة</span> · <bdi dir="ltr">a = 1.3, b = 1.3, c = 1.3, front = 1800</bdi> · معايير الطالب - الفصل</li>
+<li><bdi dir="ltr"><code>ED-SA-24</code> SA · edu.class.ratio</bdi> · <span lang="ar" dir="rtl">أقصى نسبة بين أبعاد الفصل</span> · <bdi dir="ltr">max = 1.5</bdi> · معايير الطالب - الفصل</li>
+<li><bdi dir="ltr"><code>ED-SA-25</code> SA · edu.toilet.count</bdi> · <span lang="ar" dir="rtl">عدد الحمامات</span> · <bdi dir="ltr">per = 20</bdi> · الحمامات</li>
+<li><bdi dir="ltr"><code>ED-SA-26</code> SA · edu.toilet.area</bdi> · <span lang="ar" dir="rtl">مساحة الحمام</span> · <bdi dir="ltr">min = 1.35</bdi> · الحمامات</li>
+<li><bdi dir="ltr"><code>ED-SA-27</code> SA · edu.toilet.access</bdi> · <span lang="ar" dir="rtl">مساحة حمام ذوي الإعاقة</span> · <bdi dir="ltr">min = 3.15</bdi> · الحمامات</li>
+<li><bdi dir="ltr"><code>ED-SA-28</code> SA · edu.playground</bdi> · <span lang="ar" dir="rtl">مساحة الملعب الخارجي</span> · <bdi dir="ltr">min = 300</bdi> · الملعب الخارجي</li>
+</ul></details>
+<details><summary>التكييف · 22 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>HV-SA-01</code> SA · hv.oa.class58</bdi> · <span lang="ar" dir="rtl">هواء خارجي - فصل (أطفال 5-8 سنين): للشخص + للمساحة، والكثافة</span> · <bdi dir="ltr">rp = 4.72, ra = 0.61, dens = 0.269</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-INT-01</code> INT · hv.oa.class58</bdi> · <span lang="ar" dir="rtl">هواء خارجي - فصل (أطفال 5-8 سنين): للشخص + للمساحة، والكثافة</span> · <bdi dir="ltr">rp = 4.72, ra = 0.61, dens = 0.269</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-SA-02</code> SA · hv.oa.class9</bdi> · <span lang="ar" dir="rtl">هواء خارجي - فصل (9 سنين فأكثر)</span> · <bdi dir="ltr">rp = 4.72, ra = 0.61, dens = 0.377</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-INT-02</code> INT · hv.oa.class9</bdi> · <span lang="ar" dir="rtl">هواء خارجي - فصل (9 سنين فأكثر)</span> · <bdi dir="ltr">rp = 4.72, ra = 0.61, dens = 0.377</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-SA-03</code> SA · hv.oa.office</bdi> · <span lang="ar" dir="rtl">هواء خارجي - مكاتب</span> · <bdi dir="ltr">rp = 2.36, ra = 0.3, dens = 0.054</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-INT-03</code> INT · hv.oa.office</bdi> · <span lang="ar" dir="rtl">هواء خارجي - مكاتب</span> · <bdi dir="ltr">rp = 2.36, ra = 0.3, dens = 0.054</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-SA-04</code> SA · hv.oa.dining</bdi> · <span lang="ar" dir="rtl">هواء خارجي - صالة مطعم</span> · <bdi dir="ltr">rp = 3.54, ra = 0.91, dens = 0.753</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-INT-04</code> INT · hv.oa.dining</bdi> · <span lang="ar" dir="rtl">هواء خارجي - صالة مطعم</span> · <bdi dir="ltr">rp = 3.54, ra = 0.91, dens = 0.753</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-SA-05</code> SA · hv.oa.retail</bdi> · <span lang="ar" dir="rtl">هواء خارجي - محلات بيع</span> · <bdi dir="ltr">rp = 3.54, ra = 0.61, dens = 0.161</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-INT-05</code> INT · hv.oa.retail</bdi> · <span lang="ar" dir="rtl">هواء خارجي - محلات بيع</span> · <bdi dir="ltr">rp = 3.54, ra = 0.61, dens = 0.161</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-SA-07</code> SA · hv.exh.public</bdi> · <span lang="ar" dir="rtl">شفط حمامات عامة</span> · <bdi dir="ltr">cont = 23.6, inter = 33</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-INT-07</code> INT · hv.exh.public</bdi> · <span lang="ar" dir="rtl">شفط حمامات عامة</span> · <bdi dir="ltr">cont = 23.6, inter = 33</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-SA-08</code> SA · hv.exh.private</bdi> · <span lang="ar" dir="rtl">شفط حمام خاص / حمام شقة</span> · <bdi dir="ltr">res_cont = 9.4, res_inter = 23.6, cont = 11.8, inter = 23.6</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-INT-08</code> INT · hv.exh.private</bdi> · <span lang="ar" dir="rtl">شفط حمام خاص / حمام شقة</span> · <bdi dir="ltr">res_cont = 9.4, res_inter = 23.6, cont = 11.8, inter = 23.6</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-SA-09</code> SA · hv.exh.kitchen</bdi> · <span lang="ar" dir="rtl">شفط مطبخ الشقة</span> · <bdi dir="ltr">cont = 11.8, inter = 47.2</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-INT-09</code> INT · hv.exh.kitchen</bdi> · <span lang="ar" dir="rtl">شفط مطبخ الشقة</span> · <bdi dir="ltr">cont = 11.8, inter = 47.2</bdi> · جدول 403.3.1.1</li>
+<li><bdi dir="ltr"><code>HV-SA-11</code> SA · hv.intake</bdi> · <span lang="ar" dir="rtl">بُعد مأخذ الهواء الخارجي عن مصادر التلوث (مواسير تهوية الصرف، المداخن، الشوارع، المواقف) وعن مخارج الشفط</span> · <bdi dir="ltr">min = 3048, below = 914</bdi> · 401.4، 501.3.1</li>
+<li><bdi dir="ltr"><code>HV-INT-11</code> INT · hv.intake</bdi> · <span lang="ar" dir="rtl">بُعد مأخذ الهواء الخارجي عن مصادر التلوث (مواسير تهوية الصرف، المداخن، الشوارع، المواقف) وعن مخارج الشفط</span> · <bdi dir="ltr">min = 3048, below = 914</bdi> · 401.4، 501.3.1</li>
+<li><bdi dir="ltr"><code>HV-SA-12</code> SA · hv.service</bdi> · <span lang="ar" dir="rtl">مساحة الخدمة قدام جانب التحكم في الأجهزة (عمق × عرض)</span> · <bdi dir="ltr">depth = 762, width = 762</bdi> · 306.1</li>
+<li><bdi dir="ltr"><code>HV-INT-12</code> INT · hv.service</bdi> · <span lang="ar" dir="rtl">مساحة الخدمة قدام جانب التحكم في الأجهزة (عمق × عرض)</span> · <bdi dir="ltr">depth = 762, width = 762</bdi> · 306.1</li>
+<li><bdi dir="ltr"><code>HV-SA-13</code> SA · hv.controls</bdi> · <span lang="ar" dir="rtl">ارتفاع الترموستات وأجهزة التحكم (مدى الوصول)</span> · <bdi dir="ltr">min = 380, max = 1220</bdi> · 308.2 - 308.3، 309.3</li>
+<li><bdi dir="ltr"><code>HV-INT-13</code> INT · hv.controls</bdi> · <span lang="ar" dir="rtl">ارتفاع الترموستات وأجهزة التحكم (مدى الوصول)</span> · <bdi dir="ltr">min = 380, max = 1220</bdi> · 308.2 - 308.3، 309.3</li>
+</ul></details>
+<details><summary>الصحي · 20 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>PL-SA-01</code> SA · pl.slope.small</bdi> · <span lang="ar" dir="rtl">أقل ميل لمواسير الصرف الأفقية - قطر 65 مم (2.5 بوصة) أو أقل</span> · <bdi dir="ltr">slope = 2</bdi> · 704.1</li>
+<li><bdi dir="ltr"><code>PL-INT-01</code> INT · pl.slope.small</bdi> · <span lang="ar" dir="rtl">أقل ميل لمواسير الصرف الأفقية - قطر 65 مم (2.5 بوصة) أو أقل</span> · <bdi dir="ltr">slope = 2</bdi> · 704.1</li>
+<li><bdi dir="ltr"><code>PL-SA-02</code> SA · pl.slope.mid</bdi> · <span lang="ar" dir="rtl">أقل ميل لمواسير الصرف الأفقية - قطر 75 لـ 150 مم (3 - 6 بوصة)</span> · <bdi dir="ltr">slope = 1</bdi> · 704.1</li>
+<li><bdi dir="ltr"><code>PL-INT-02</code> INT · pl.slope.mid</bdi> · <span lang="ar" dir="rtl">أقل ميل لمواسير الصرف الأفقية - قطر 75 لـ 150 مم (3 - 6 بوصة)</span> · <bdi dir="ltr">slope = 1</bdi> · 704.1</li>
+<li><bdi dir="ltr"><code>PL-SA-03</code> SA · pl.slope.large</bdi> · <span lang="ar" dir="rtl">أقل ميل لمواسير الصرف الأفقية - قطر 200 مم (8 بوصة) أو أكتر</span> · <bdi dir="ltr">slope = 0.5</bdi> · 704.1</li>
+<li><bdi dir="ltr"><code>PL-INT-03</code> INT · pl.slope.large</bdi> · <span lang="ar" dir="rtl">أقل ميل لمواسير الصرف الأفقية - قطر 200 مم (8 بوصة) أو أكتر</span> · <bdi dir="ltr">slope = 0.5</bdi> · 704.1</li>
+<li><bdi dir="ltr"><code>PL-SA-04</code> SA · pl.cleanout</bdi> · <span lang="ar" dir="rtl">أقصى مسافة بين غرف التفتيش (Cleanouts) على خط الصرف الأفقي</span> · <bdi dir="ltr">max = 30480, manhole = 121920</bdi> · 708.1.1</li>
+<li><bdi dir="ltr"><code>PL-INT-04</code> INT · pl.cleanout</bdi> · <span lang="ar" dir="rtl">أقصى مسافة بين غرف التفتيش (Cleanouts) على خط الصرف الأفقي</span> · <bdi dir="ltr">max = 30480, manhole = 121920</bdi> · 708.1.1</li>
+<li><bdi dir="ltr"><code>PL-SA-05</code> SA · pl.clear.wc</bdi> · <span lang="ar" dir="rtl">خلوص المرحاض: محوره من الحيطة الجانبية / بين محورين / قدامه</span> · <bdi dir="ltr">side = 381, between = 762, front = 533</bdi> · 405.3.1</li>
+<li><bdi dir="ltr"><code>PL-INT-05</code> INT · pl.clear.wc</bdi> · <span lang="ar" dir="rtl">خلوص المرحاض: محوره من الحيطة الجانبية / بين محورين / قدامه</span> · <bdi dir="ltr">side = 381, between = 762, front = 533</bdi> · 405.3.1</li>
+<li><bdi dir="ltr"><code>PL-SA-06</code> SA · pl.clear.lav</bdi> · <span lang="ar" dir="rtl">الفراغ قدام الحوض</span> · <bdi dir="ltr">front = 533</bdi> · 405.3.1</li>
+<li><bdi dir="ltr"><code>PL-INT-06</code> INT · pl.clear.lav</bdi> · <span lang="ar" dir="rtl">الفراغ قدام الحوض</span> · <bdi dir="ltr">front = 533</bdi> · 405.3.1</li>
+<li><bdi dir="ltr"><code>PL-SA-15</code> SA · pl.acc.wc.side</bdi> · <span lang="ar" dir="rtl">مرحاض ذوي الإعاقة: محوره من الحيطة الجانبية</span> · <bdi dir="ltr">min = 405, max = 455</bdi> · 604.2</li>
+<li><bdi dir="ltr"><code>PL-INT-15</code> INT · pl.acc.wc.side</bdi> · <span lang="ar" dir="rtl">مرحاض ذوي الإعاقة: محوره من الحيطة الجانبية</span> · <bdi dir="ltr">min = 405, max = 455</bdi> · 604.2</li>
+<li><bdi dir="ltr"><code>PL-SA-16</code> SA · pl.acc.wc.clear</bdi> · <span lang="ar" dir="rtl">مرحاض ذوي الإعاقة: الخلوص حوله (من الحيطة الجانبية × من الحيطة الخلفية)</span> · <bdi dir="ltr">w = 1525, d = 1420</bdi> · 604.3.1</li>
+<li><bdi dir="ltr"><code>PL-INT-16</code> INT · pl.acc.wc.clear</bdi> · <span lang="ar" dir="rtl">مرحاض ذوي الإعاقة: الخلوص حوله (من الحيطة الجانبية × من الحيطة الخلفية)</span> · <bdi dir="ltr">w = 1525, d = 1420</bdi> · 604.3.1</li>
+<li><bdi dir="ltr"><code>PL-SA-17</code> SA · pl.acc.wc.seat</bdi> · <span lang="ar" dir="rtl">مرحاض ذوي الإعاقة: ارتفاع المقعد</span> · <bdi dir="ltr">min = 430, max = 485</bdi> · 604.4</li>
+<li><bdi dir="ltr"><code>PL-INT-17</code> INT · pl.acc.wc.seat</bdi> · <span lang="ar" dir="rtl">مرحاض ذوي الإعاقة: ارتفاع المقعد</span> · <bdi dir="ltr">min = 430, max = 485</bdi> · 604.4</li>
+<li><bdi dir="ltr"><code>PL-SA-18</code> SA · pl.acc.lav</bdi> · <span lang="ar" dir="rtl">حوض ذوي الإعاقة: ارتفاع الحافة / خلوص الركبة</span> · <bdi dir="ltr">rim = 865, knee = 685</bdi> · 606.3، 306.3.1</li>
+<li><bdi dir="ltr"><code>PL-INT-18</code> INT · pl.acc.lav</bdi> · <span lang="ar" dir="rtl">حوض ذوي الإعاقة: ارتفاع الحافة / خلوص الركبة</span> · <bdi dir="ltr">rim = 865, knee = 685</bdi> · 606.3، 306.3.1</li>
+</ul></details>
+<details><summary>الإصدارات الإنشائية · 37 قاعدة</summary><ul>
+<li><bdi dir="ltr"><code>SA2024-str.column.special</code> SA2024 · str.column.special</bdi> · <span lang="ar" dir="rtl">str.column.special</span> · <bdi dir="ltr">ratio = 0.4, min = 300</bdi> · 18.7.2.1 (PDF p. 279)</li>
+<li><bdi dir="ltr"><code>SA2024-str.opening.column</code> SA2024 · str.opening.column</bdi> · <span lang="ar" dir="rtl">str.opening.column</span> · <bdi dir="ltr">h = 4</bdi> · 22.6.4.3 (PDF p. 376)</li>
+<li><bdi dir="ltr"><code>SA2024-str.slab.oneway</code> SA2024 · str.slab.oneway</bdi> · <span lang="ar" dir="rtl">str.slab.oneway</span> · <bdi dir="ltr">cant = 10, simple = 20, one = 24, both = 28</bdi> · 7.3.1.1–7.3.2 (PDF p. 87)</li>
+<li><bdi dir="ltr"><code>SA2024-str.cover</code> SA2024 · str.cover</bdi> · <span lang="ar" dir="rtl">str.cover</span> · <bdi dir="ltr">int_slab = 20, ext_large_dia = 18, int_beam = 40, ext_small = 40, ext_large = 50, ext_small_dia = 16, soil = 75, int_slab_large = 40</bdi> · Table 20.5.1.3.1 (PDF p. 355)</li>
+<li><bdi dir="ltr"><code>EG2025-str.column.min</code> EG2025 · str.column.min</bdi> · <span lang="ar" dir="rtl">str.column.min</span> · <bdi dir="ltr">rect = 200, round = 200</bdi> · 6-4-7(e) (PDF p. 246)</li>
+<li><bdi dir="ltr"><code>EG2025-str.column.steel</code> EG2025 · str.column.steel</bdi> · <span lang="ar" dir="rtl">str.column.steel</span> · <bdi dir="ltr">max_edge = 5, max = 4, min = 0.6, spiral_core = 1.2, required = 0.8, max_corner = 6, spiral = 1</bdi> · 6-4-7(a–b) (PDF p. 246)</li>
+<li><bdi dir="ltr"><code>EG2025-str.column.bars</code> EG2025 · str.column.bars</bdi> · <span lang="ar" dir="rtl">str.column.bars</span> · <bdi dir="ltr">corner_only = 300, spacing = 250, round = 6, rect = 4, dia = 12</bdi> · 6-4-7(c–f) (PDF p. 246)</li>
+<li><bdi dir="ltr"><code>EG2025-str.column.ties</code> EG2025 · str.column.ties</bdi> · <span lang="ar" dir="rtl">str.column.ties</span> · <bdi dir="ltr">spacing_cap = 200, dia_factor = 0.25, min_dia = 8, spacing_factor = 15</bdi> · 6-4-7(g–h) (PDF p. 246)</li>
+<li><bdi dir="ltr"><code>EG2025-str.slab.min</code> EG2025 · str.slab.min</bdi> · <span lang="ar" dir="rtl">str.slab.min</span> · <bdi dir="ltr">dynamic = 120, min = 80</bdi> · 6-2-1-2-1(3) (PDF p. 195)</li>
+<li><bdi dir="ltr"><code>EG2025-str.slab.oneway.eff</code> EG2025 · str.slab.oneway.eff</bdi> · <span lang="ar" dir="rtl">str.slab.oneway.eff</span> · <bdi dir="ltr">simple = 30, one = 35, both = 40</bdi> · 6-2-1-2-1(2) (PDF p. 195)</li>
+<li><bdi dir="ltr"><code>EG2025-str.cover.eg</code> EG2025 · str.cover.eg</bdi> · <span lang="ar" dir="rtl">str.cover.eg</span> · <bdi dir="ltr">dry = 25, vdry = 20, moist = 35, wet = 35, cyclic = 40</bdi> · Table 2-21 (PDF p. 60)</li>
+<li><bdi dir="ltr"><code>EG2025-str.cover.cl</code> EG2025 · str.cover.cl</bdi> · <span lang="ar" dir="rtl">str.cover.cl</span> · <bdi dir="ltr">c2 = 50, c1 = 45, c3 = 60</bdi> · Table 2-22 (PDF p. 61)</li>
+<li><bdi dir="ltr"><code>EG2025-str.wall.bearing</code> EG2025 · str.wall.bearing</bdi> · <span lang="ar" dir="rtl">str.wall.bearing</span> · <bdi dir="ltr">ratio = 25, min = 120</bdi> · 6-5-2-1-2(c) (PDF p. 251)</li>
+<li><bdi dir="ltr"><code>EG2025-str.footing</code> EG2025 · str.footing</bdi> · <span lang="ar" dir="rtl">str.footing</span> · <bdi dir="ltr">cap = 400, min = 300</bdi> · 6-7-1(5) (PDF p. 260)</li>
+<li><bdi dir="ltr"><code>EG2025-str.footing.steel</code> EG2025 · str.footing.steel</bdi> · <span lang="ar" dir="rtl">str.footing.steel</span> · <bdi dir="ltr">high40 = 0.18, high30 = 0.15, mild = 0.25, dia = 12, strip_dia = 10, count_per_m = 5</bdi> · 6-7-1(2) (PDF p. 260)</li>
+<li><bdi dir="ltr"><code>INT-str.analysis.combinations</code> INT · str.analysis.combinations</bdi> · <span lang="ar" dir="rtl">str.analysis.combinations</span> · 2.3.1 (PDF p. 62)</li>
+<li><bdi dir="ltr"><code>INT-str.analysis.drift</code> INT · str.analysis.drift</bdi> · <span lang="ar" dir="rtl">str.analysis.drift</span> · 12.12.1 (PDF p. 164)</li>
+<li><bdi dir="ltr"><code>INT-str.analysis.punching</code> INT · str.analysis.punching</bdi> · <span lang="ar" dir="rtl">str.analysis.punching</span> · 22.6 (PDF pp. 415–417)</li>
+<li><bdi dir="ltr"><code>SA2024-str.analysis.drift</code> SA2024 · str.analysis.drift</bdi> · <span lang="ar" dir="rtl">str.analysis.drift</span> · 12.12.1</li>
+<li><bdi dir="ltr"><code>SA2024-str.analysis.combinations</code> SA2024 · str.analysis.combinations</bdi> · <span lang="ar" dir="rtl">str.analysis.combinations</span> · 2.3.1 (PDF p. 55)</li>
+<li><bdi dir="ltr"><code>SA2024-str.analysis.punching</code> SA2024 · str.analysis.punching</bdi> · <span lang="ar" dir="rtl">str.analysis.punching</span> · 22.6 (PDF pp. 375–377)</li>
+<li><bdi dir="ltr"><code>SA2024-str.beam.depth</code> SA2024 · str.beam.depth</bdi> · <span lang="ar" dir="rtl">str.beam.depth</span> · <bdi dir="ltr">both = 21, simple = 16, cant = 8, one = 18.5</bdi> · Table 9.3.1.1 (PDF p. 145)</li>
+<li><bdi dir="ltr"><code>SA2024-str.slab.flat</code> SA2024 · str.slab.flat</bdi> · <span lang="ar" dir="rtl">str.slab.flat</span> · <bdi dir="ltr">int = 33, min = 125, ext = 30</bdi> · 8.3.1.1 (PDF pp. 97, 116)</li>
+<li><bdi dir="ltr"><code>SA2024-str.slab.flatdrop</code> SA2024 · str.slab.flatdrop</bdi> · <span lang="ar" dir="rtl">str.slab.flatdrop</span> · <bdi dir="ltr">int = 36, min = 100, ext = 33</bdi> · 8.2.4 and 8.3.1.1 (PDF pp. 97, 116)</li>
+<li><bdi dir="ltr"><code>SA2024-str.slab.twoway.depth</code> SA2024 · str.slab.twoway.depth</bdi> · <span lang="ar" dir="rtl">str.slab.twoway.depth</span> · <bdi dir="ltr">edge_factor = 1.1</bdi> · 8.3.1.2 (PDF pp. 97–98, 116)</li>
+<li><bdi dir="ltr"><code>INT-str.slab.twoway.depth</code> INT · str.slab.twoway.depth</bdi> · <span lang="ar" dir="rtl">str.slab.twoway.depth</span> · <bdi dir="ltr">edge_factor = 1.1</bdi> · 8.3.1.2 (PDF pp. 103–104)</li>
+<li><bdi dir="ltr"><code>SA2024-str.wall.bearing</code> SA2024 · str.wall.bearing</bdi> · <span lang="ar" dir="rtl">str.wall.bearing</span> · <bdi dir="ltr">min = 100, ratio = 25</bdi> · Table 11.3.1.1 (PDF p. 167)</li>
+<li><bdi dir="ltr"><code>SA2024-str.wall.basement</code> SA2024 · str.wall.basement</bdi> · <span lang="ar" dir="rtl">str.wall.basement</span> · <bdi dir="ltr">min = 190</bdi> · Table 11.3.1.1 (PDF p. 167)</li>
+<li><bdi dir="ltr"><code>SA2024-str.column.steel</code> SA2024 · str.column.steel</bdi> · <span lang="ar" dir="rtl">str.column.steel</span> · <bdi dir="ltr">min = 1, max_special = 6, max = 8</bdi> · 10.6.1.1 and 18.7.4.1 (PDF pp. 153, 280)</li>
+<li><bdi dir="ltr"><code>SA2024-str.column.bars</code> SA2024 · str.column.bars</bdi> · <span lang="ar" dir="rtl">str.column.bars</span> · <bdi dir="ltr">round = 6, rect = 4</bdi> · 10.7.3.1 and 18.7.4.2 (PDF pp. 154, 280)</li>
+<li><bdi dir="ltr"><code>SA2024-str.bar.spacing</code> SA2024 · str.bar.spacing</bdi> · <span lang="ar" dir="rtl">str.bar.spacing</span> · <bdi dir="ltr">min = 25</bdi> · 25.2.1–25.2.2 (PDF p. 432)</li>
+<li><bdi dir="ltr"><code>SA2024-str.col.bar.spacing</code> SA2024 · str.col.bar.spacing</bdi> · <span lang="ar" dir="rtl">str.col.bar.spacing</span> · <bdi dir="ltr">min = 40</bdi> · 25.2.3 (PDF p. 432)</li>
+<li><bdi dir="ltr"><code>SA2024-str.slab.bar.spacing</code> SA2024 · str.slab.bar.spacing</bdi> · <span lang="ar" dir="rtl">str.slab.bar.spacing</span> · <bdi dir="ltr">h = 3, max = 450</bdi> · 7.7.2.3 (PDF p. 90)</li>
+<li><bdi dir="ltr"><code>SA2024-str.slab2.bar.spacing</code> SA2024 · str.slab2.bar.spacing</bdi> · <span lang="ar" dir="rtl">str.slab2.bar.spacing</span> · <bdi dir="ltr">other = 3, crit = 2, max = 450</bdi> · 8.7.2.2 (PDF p. 104)</li>
+<li><bdi dir="ltr"><code>SA2024-str.footing</code> SA2024 · str.footing</bdi> · <span lang="ar" dir="rtl">str.footing</span> · <bdi dir="ltr">d = 150</bdi> · 13.3.1.2 (PDF p. 184)</li>
+<li><bdi dir="ltr"><code>EG2025-str.slab2.bar.spacing</code> EG2025 · str.slab2.bar.spacing</bdi> · <span lang="ar" dir="rtl">str.slab2.bar.spacing</span> · <bdi dir="ltr">max = 200</bdi> · 6-2-1-3-4(a) (PDF p. 200)</li>
+<li><bdi dir="ltr"><code>EG2025-str.durability</code> EG2025 · str.durability</bdi> · <span lang="ar" dir="rtl">str.durability</span> · <bdi dir="ltr">c1_strength = 30, c2_strength = 35, moist_strength = 30, wet_wc = 0.55, dry_wc = 0.6, c3_strength = 40, c2_cement = 375, wet_cement = 350, moist_wc = 0.5, c1_cement = 350, cyclic_cement = 375, c3_cement = 400, dry_cement = 325, wet_strength = 30, cyclic_strength = 35, c3_wc = 0.4, cyclic_wc = 0.45, c2_wc = 0.45, vdry_strength = 20, dry_strength = 25, c1_wc = 0.5, moist_cement = 350</bdi> · Tables 2-21 and 2-22 (PDF pp. 60–61)</li>
+</ul></details>
+<!--/catalog--></div><a href="/reference-rules.json">افتح بيانات الفهرس (JSON)</a>
 </section>
 <section id="results">
 <h2>اقرأ النتيجة وراجع العنصر</h2>
@@ -528,7 +927,7 @@ html{scroll-padding-top:90px}
 </main> <footer>
   <div class="container">
     <strong>A-M-T — نمذجة. توثيق. أتمتة.</strong>
-    <p>تطوير عبدالله مصطفى | <span data-amt="version-text">الإصدار 3.1.2</span></p>
+    <p>تطوير عبدالله مصطفى | <span data-amt="version-text">الإصدار 3.1.4</span></p>
     <p>© 2026 A-M-T. جميع الحقوق محفوظة.</p>
   <p class="footer-links"><a href="/ar/changelog.html">سجل الإصدارات</a> · <a href="/ar/faq.html">الأسئلة الشائعة</a> · <a href="/ar/privacy.html">الخصوصية</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">أبلغ عن مشكلة</a></p></div>
 </footer>

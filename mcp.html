@@ -10,7 +10,7 @@
 
 <meta name="theme-color" content="#0d0c0b">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","softwareVersion":"3.1.4","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1"}
 </script>
 <style>
 :root{
@@ -372,7 +372,7 @@ body { animation: amt-page-enter .45s ease-out both; }
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
   <meta property="og:title" content="A-M-T MCP · 70 Revit tools and nine integrations · 3.1.2 release">
   <meta property="og:description" content="Connect AI clients, explore Revit tool inputs, preview model changes and teach workflows with A-M-T MCP 3.1.2.">
-  <meta property="og:url" content="https://a-m-t-tools.pages.dev/mcp.html">
+  <meta property="og:url" content="https://a-m-t-tools.pages.dev/mcp">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
@@ -410,10 +410,10 @@ html{scroll-padding-top:90px}
 @media(max-width:850px){.mcp-stats,.mcp-groups{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.mcp-stats,.mcp-groups{grid-template-columns:1fr}}
 </style>
-<link rel="canonical" href="https://a-m-t-tools.pages.dev/mcp.html">
-<link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/mcp.html">
-<link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/mcp.html">
-<link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/mcp.html">
+<link rel="canonical" href="https://a-m-t-tools.pages.dev/mcp">
+<link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/mcp">
+<link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/mcp">
+<link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/mcp">
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 <link rel="stylesheet" href="/reference.css?v=amber1">
 <script defer src="/reference.js"></script>
@@ -427,7 +427,7 @@ html{scroll-padding-top:90px}
 <section class="ref-lead"><span class="ref-tag">A-M-T / Model Context Protocol</span>
 <h1>Connect your AI assistant to your engineering tools</h1>
 <p>Start with a question about the open model. Inspect the elements behind the answer, preview a change and teach the next step. The Revit catalog contains 70 tools, including 35 marked read-only.</p>
-<p class="ref-notice">Manual installation required for 3.1.2. Download the ZIP, extract it and run setup. Select A-M-T MCP separately from the Revit tools.</p>
+<p class="ref-notice">Manual installation required for 3.1.4. Download the ZIP, extract it and run setup. Select A-M-T MCP separately from the Revit tools.</p>
 <div class="ref-links"><a href="#tools">Tool explorer</a><a href="#setup">Connect</a><a href="#safety">Permissions</a><a href="#learn">Teach a workflow</a><a href="/code-check.html">Explore CODE CHECK</a></div>
 </section>
 <section id="setup">
@@ -489,8 +489,289 @@ html{scroll-padding-top:90px}
 <section id="tools">
 <h2>Explore the tool catalog</h2>
 <p>Choose an application and search by operation. Expand a Revit entry for arguments, required fields (*) and sample JSON. Other applications list operations and access flags. A read flag may still permit selection, switching views or exporting files. Examples never run from this page.</p>
-<div data-reference="mcp">
-<p>Loading catalog…</p></div><a href="/reference-mcp.json">Open catalog data (JSON)</a>
+<div data-reference="mcp"><!--catalog-->
+<details><summary>Revit · 70 tools</summary><ul>
+<li><bdi dir="ltr"><code>amt_list_sessions</code></bdi> · Running Revit windows with A-M-T (session = port) and their open files. Use when several Revit windows may be open or a call says 'more than one Revit window'.</li>
+<li><bdi dir="ltr"><code>amt_list_documents</code></bdi> · Open files in a Revit session. Use to pick the 'document' argument. Not needed when only one file is open.</li>
+<li><bdi dir="ltr"><code>amt_get_active_context</code></bdi> · Open file, active view, selected elements. Use FIRST in every task. Cheap.</li>
+<li><bdi dir="ltr"><code>amt_get_views</code></bdi> · Views (id, name, type, scale, level). Use to find a view id/name; filter by type or name_contains. Paged (offset/limit). With geometry=true (automatic for 3 views or fewer) each view has 'frame': right/up/view_direction, origin, crop transform, crop min/max and the crop rectangle in view coordinates (x along right, y along up, mm from the view origin).</li>
+<li><bdi dir="ltr"><code>amt_get_elements</code></bdi> · Full data of elements you already have ids for: type, level, location/box mm, parameters (all, or the ones named). Paged: offset/limit (default 50, context 25), has_more/next_offset. context=true adds host, room(s), group, pin; for 10 or fewer elements also inserts, joins and warnings (lighter automatically for more). Stops at ~20 s with partial=true. Use for a few known elements; NOT for searching (use amt_query_elements). Tags also get 'tag_head': head size without the leader (model and paper mm).</li>
+<li><bdi dir="ltr"><code>amt_query_elements</code></bdi> · Find elements by category (Revit name, OST_..., or common Arabic names), level, view (view='active' = visible in it), parameter test (value "" or match=empty finds empty ones). links='all' or a link name also reads linked models (ids 'linkId:elementId'). group_by=['level','type','category','family','model','parameter:X'] and/or sum=['Area','Volume'] return counts / totals per group with NO rows (cheapest way to count or total). Rows: brief (default limit 25); detail='full' or parameters=[names] for more. Paged: offset/limit, has_more/next_offset. Stops at ~20 s with partial=true.</li>
+<li><bdi dir="ltr"><code>amt_get_room_boundaries</code></bdi> · Rooms of a plan view or level (incl. links): boundary pieces with bounding elements, and the real outline. Or room_ids. Use for room geometry; paged. Large answer: for room AREAS only use amt_query_elements category=Rooms parameters=['Area'] (about 6 times smaller).</li>
+<li><bdi dir="ltr"><code>amt_get_view_dimensions</code></bdi> · Dimensions of a view. Default summary: counts + problems only (outside crop, unreadable/zero segments, duplicates). summary=false lists them (paged). Use to check dimensions; not for other annotation.</li>
+<li><bdi dir="ltr"><code>amt_get_warnings</code></bdi> · Model warnings: count per kind; summary=false lists them (paged). element_id = only that element's warnings. element_details=true gives category, name, level and type of each element in a warning. Start with the summary.</li>
+<li><bdi dir="ltr"><code>amt_export_view_image</code></bdi> · PNG of a view, returned as an image (default 1000 px). Use to SEE a result; not for reading values (use the read tools). Zoom: element_id (+margin_mm; detail items, tags, text etc. open in their own view when no view is given) or region_mm [x0,y0,x1,y1] in mm. region_space='model' = model X,Y (default in plans); 'view' = x along the view's right, y along its up, from the view origin (default in sections/elevations/3D; same as get_views frame and Amt.ViewPoint). The result's image_frame maps pixels: (0,0) = top-left = (x0,y1).</li>
+<li><bdi dir="ltr"><code>amt_run_dims</code></bdi> · Run DIMS EX&amp;IN on a plan/section/elevation, or several ('views', max 30). DELETES the A-M-T dimensions already in each view, then makes new ones. Returns a summary per view; full log via amt_read_log. Use only when the user asks for automatic dimensions. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_read_log</code></bdi> · source='calls': the MCP call log (newest last): time of each call, and 'SLOW:' why a call took long, 'NOT RUN' why Revit refused it. Default: lines of the last DIMS EX&amp;IN log (or path). Filter with 'contains' (e.g. 'SLOW').</li>
+<li><bdi dir="ltr"><code>amt_set_parameter</code></bdi> · Set one parameter on one element. For several values use amt_batch_update_parameters. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_batch_set_parameter</code></bdi> · Same parameter value on 2-100 elements, one transaction. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_batch_update_parameters</code></bdi> · Different values on 1-200 element parameters in one undo step. Give each change the value you read as 'expected': if any current value differs (or an element/parameter/value is invalid), NOTHING is changed and the problems are returned. Best tool for edits after reading. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_delete_element</code></bdi> · Delete one element (asks the user). dry_run=true shows what Revit would also delete.</li>
+<li><bdi dir="ltr"><code>amt_batch_delete_elements</code></bdi> · Delete 2-100 elements, one transaction (asks the user). dry_run=true shows what Revit would also delete.</li>
+<li><bdi dir="ltr"><code>amt_create_wall</code></bdi> · Straight wall from mm coordinates, type, level, height. The wall gets the MCP mark (task_id in the result). For anything more complex use amt_execute_revit_code. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_execute_revit_code</code></bdi> · Run a C# method body in Revit (uiapp, doc, uidoc; return a string; open your own Transaction to change the model). Helpers: Amt.MmToFt/FtToMm, Amt.Mm(x,y,z) -&gt; XYZ, Amt.ToMm(xyz), Amt.ViewPoint(view,x,y[,depth]) / Amt.ToView(view,p) (mm from view.Origin along Right/Up), Amt.ViewFrame/CropFrame/CropCorners/CropRect(view), Amt.Describe(view), Amt.Raycast(doc,origin,dir,params BuiltInCategory[]) -&gt; Hit (DistanceMm, Point, Reference, Element, Link, Id) or null, Amt.RaycastAll(doc,origin,dir,links,maxMm,cats). Use for complex or multi-step changes no other tool does; NOT for simple reads (use the read tools). Elements it adds get the MCP mark (task_id, added/modified/deleted counts in the result). dry_run=true runs it inside a TransactionGroup and rolls back (no doc.Save / EditFamily then). Cached; output cut at max_chars (4000). Returns job_id if still running: follow with amt_get_job_result, never resend. Successful runs return script_id. To run the same or a slightly changed script again in this Revit session, use amt_rerun with script_id (+ edits) instead of resending the code; amt_list_session_scripts shows the 20 most repeated.</li>
+<li><bdi dir="ltr"><code>amt_rerun</code></bdi> · Run a script of this Revit session again by its script_id (from an amt_execute_revit_code result or amt_list_session_scripts) instead of resending the code; edits=[{old_text, new_text}] change it first (each old_text must occur exactly once, else nothing runs). Same approval, dry run setting, plan_token, marks and undo as amt_execute_revit_code. An edited script that works gets its own script_id. Unknown id (e.g. after Revit restarted): send the code again.</li>
+<li><bdi dir="ltr"><code>amt_list_session_scripts</code></bdi> · Scripts that ran successfully in this Revit session for this file (memory only), the 20 most repeated: id (script_id for amt_rerun), description, count, last_run, changes_model. query = words to look for in the description.</li>
+<li><bdi dir="ltr"><code>amt_get_job_result</code></bdi> · Result of a call that returned job_id (the call is running in Revit or waiting for the user's approval; never send it again). Call again while status='running'.</li>
+<li><bdi dir="ltr"><code>amt_get_marked</code></bdi> · Elements made through MCP (hidden mark, not Comments), with their task_id and time. task_id = only that call's elements; empty = all, plus a list of tasks. Paged. Use to review or undo what the AI created.</li>
+<li><bdi dir="ltr"><code>amt_delete_marked</code></bdi> · Delete the elements one MCP call made (task_id from its result or amt_get_marked; 'all' = every MCP-made element). Asks the user like any delete. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_changes_since</code></bdi> · Elements added, modified or deleted in the file since a time (ISO local time, unix seconds, or relative like '10m', '2h'), net per element, with who did it ('user' or 'mcp:task'). Kept in memory for this Revit session. Use to see what changed after a step or what the user edited. Paged; kind=added|modified|deleted filters.</li>
+<li><bdi dir="ltr"><code>amt_raycast</code></bdi> · Shoot a ray from a point (origin_mm [x,y,z]) in a direction ([x,y,z]) and return what it hits first (max_hits for more): distance, point, element (linkId:id for links), face normal and the Reference (stable string). categories filters what counts; include_links (default true). Default: a temporary 3D view of the whole model (rolled back), so section boxes and hidden elements do not matter; view3d = use that view as it is. Use for clearances, heights to the ceiling, the wall behind a point.</li>
+<li><bdi dir="ltr"><code>amt_get_face_pattern_refs</code></bdi> · A face's surface pattern (material foreground/background, grids: angle, offset, shift) and the references of its hatch lines with where each referenced line is (line_point_mm, line_direction), confirmed in the given view. The view must see the face face-on (plan for floors/ceilings, elevation/section for walls); only MODEL patterns have line references. Pick the face with face_ref, point_mm (nearest face) or default (largest face facing the view); list_faces=true lists faces.</li>
+<li><bdi dir="ltr"><code>amt_align_face_pattern</code></bdi> · Move a face's model surface pattern so one of its lines lines up with a target: target_grid (name), target_element_id (grid, reference plane, level, or wall + target_side exterior|interior|center, as the wall itself defines its sides) or target_point_mm. Moves the shortest distance (the pattern repeats); exact_line=true moves that very line onto the target. hatch_ref picks the pattern line (from amt_get_face_pattern_refs), default = the one parallel to the target. lock=true keeps the alignment locked. Same view rule as amt_get_face_pattern_refs. Returns before/after line positions. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_get_family_references</code></bdi> · Named references of a family instance (Left, Center (Left/Right), Front, Top, strong/weak, named reference planes): name, types, kind (plane/line), position (point_mm, normal, offset from the family origin) and the Reference (stable string) for dimensions or alignment. Weak references only with include_weak=true.</li>
+<li><bdi dir="ltr"><code>amt_find_clashes</code></bdi> · Clashes between two categories (category_a in this file against category_b in this file, or in a link: link = link instance id / name / 'all'). Optional level or view to limit A. Returns pairs with overlap volume (cm3) and center. Paged over A elements (offset/limit, next_offset); stops at ~20 s with partial=true. Filter by level/view on big models. Checks up to 2000 elements per call by default (limit up to 20000, time limited). mode='duplicates' finds exact copies on top of each other (category_a or category, optional level/view) with a keep suggestion.</li>
+<li><bdi dir="ltr"><code>amt_rehost</code></bdi> · Re-host family instances (doors, windows, face-based, hosted fixtures) on a new host: creates them again on new_host_id at the same place, copies their parameters, deletes the old ones (delete_old=false keeps them). Returns a table old_id -&gt; new_id with parameters copied / not copied. New elements get the MCP mark. Asks the user. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_get_view_crop</code></bdi> · A view's crop: the crop region element (id), crop box (transform, min/max, rectangle in view coordinates, model corners), crop shape loops, annotation crop and offsets, scope box, and the view frame (right/up/view direction, origin).</li>
+<li><bdi dir="ltr"><code>amt_save_tool</code></bdi> · Save C# code as a named tool, ONLY after the user agreed (A-M-T suggests it when the same code ran successfully 3 times: suggest_saving_as_tool). The code is a method body like amt_execute_revit_code; the changing values become arguments read with args.Str("name") / args.Num / args.Int / args.Bool / args.List / args.Ids. It is compiled first (not run); kept on this computer in %APPDATA%\A-M-T\mcp-tools, also after updates. Same name = replaced (the old version is kept). To change a few lines of a saved tool use amt_patch_tool instead of resending the whole code.</li>
+<li><bdi dir="ltr"><code>amt_list_saved_tools</code></bdi> · Saved tools on this computer: name, description, parameters, uses, last error.</li>
+<li><bdi dir="ltr"><code>amt_run_saved_tool</code></bdi> · Run a saved tool: {name, args:{...}}. Same approval, marks and revit_messages as amt_execute_revit_code. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_patch_tool</code></bdi> · Change a few lines of a saved tool instead of resending its whole code: edits=[{old_text, new_text}] (each old_text must occur exactly once). Compiled before saving (a broken result changes nothing); the previous version is kept in mcp-tools\_versions.</li>
+<li><bdi dir="ltr"><code>amt_delete_saved_tool</code></bdi> · Remove a saved tool (moved to mcp-tools\_deleted, so it can be brought back). Only when the user asks.</li>
+<li><bdi dir="ltr"><code>amt_get_sheets</code></bdi> · Sheets (number, name, title block, size) and the title block types; viewports=true adds each viewport's view, center and box (paper mm). Filter with name_contains (number or name). Paged. viewports=true also lists schedules on the sheet; positions are paper mm from the title block's lower-left corner.</li>
+<li><bdi dir="ltr"><code>amt_create_sheets</code></bdi> · Create 1-100 sheets: [{number, name, title_block?}] (title_block = 'Family : Type', type or family name; default: the first one, or the top-level title_block). All are checked first (numbers must be new): if any is wrong nothing is made. New sheets get the MCP mark. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_place_views</code></bdi> · Place 1-30 views or schedules on a sheet: views=[{view, x_mm?, y_mm?}] (center on the sheet, paper mm; without x/y they are laid out left to right, top to bottom inside the title block, biggest first; sheet_used_percent tells how full it is). A view already on a sheet can't be placed again. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_edit_sheets</code></bdi> · Renumber / rename 1-200 sheets: changes=[{sheet, number?, name?}] (sheet = id, number or name). Sheets may swap numbers. Checked first: a number used twice changes nothing. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_export_pdf</code></bdi> · Export sheets and/or views to PDF (paper size = sheet size). combine=true (default for several) makes one file. Default folder: Documents\A-M-T PDF. Does not change the model. dry_run=true lists the planned files without exporting.</li>
+<li><bdi dir="ltr"><code>amt_get_schedules</code></bdi> · Schedules: name, category, columns (name, heading, hidden), filters, sort/group. details=true (automatic for 5 or fewer). Paged.</li>
+<li><bdi dir="ltr"><code>amt_get_schedule_data</code></bdi> · The cells of a schedule as Revit shows them, each row with kind = header / data / group / grand_total / blank: add up only data rows (the others are Revit's own totals). Paged by rows (default 50).</li>
+<li><bdi dir="ltr"><code>amt_create_schedule</code></bdi> · New schedule: category (name / OST_... / 'multi'), fields = column parameter names in order, optional filters [{field, op, value}] (lengths in mm), sort [{field, descending, group}], itemize, name. A wrong field name makes nothing and lists similar names. dry_run=true previews. include_links=true adds linked models' elements; totals=true adds the grand total and column totals.</li>
+<li><bdi dir="ltr"><code>amt_edit_schedule</code></bdi> · Change a schedule: add_fields, remove_fields, hide_fields, show_fields, order (column names; the rest follow), headings {field: heading}, filters / sort (replace all), itemize, name. All or nothing. dry_run=true previews. include_links=true adds linked models' elements; totals=true adds the grand total and column totals.</li>
+<li><bdi dir="ltr"><code>amt_find_untagged</code></bdi> · Elements of a category (or ids) in a view that have no tag there. Use before amt_tag_elements.</li>
+<li><bdi dir="ltr"><code>amt_tag_elements</code></bdi> · Tag elements in a view (by ids or category; rooms get room tags): the loaded tag of the category, or tag_type; leader; position center|above|below (+offset_mm); skip_tagged (default true); max 300. Tags that land on other tags / text are moved to the nearest free spot (avoid_overlap, default true). Tags get the MCP mark. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_create_views</code></bdi> · Create 1-50 views: [{type, name?, scale?, template?, detail_level?, view_type?}]. type floor_plan / ceiling_plan / structural_plan (+level, crop_mm [x0,y0,x1,y1]); section (start_mm [x,y], end_mm [x,y] = cut line; it looks to the RIGHT of start-&gt;end, flip=true for the left; bottom_mm, top_mm, depth_mm); elevation (point_mm [x,y], plan_view, direction north/east/south/west); 3d; drafting. Returns each view_direction. All or nothing. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_duplicate_views</code></bdi> · Duplicate 1-50 views: mode duplicate | with_detailing | dependent, optional name suffix. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_set_by_filter</code></bdi> · Set ONE parameter on every element a filter picks (category / level / view / parameter test), any number of elements (max 5000 by default) in one undo step, read back after. only_if_empty=true skips elements that already have a value. Needs at least category, view or parameter. This file only (links are read-only). Recorded for amt_undo. dry_run=true previews (then plan_token applies exactly that).</li>
+<li><bdi dir="ltr"><code>amt_undo</code></bdi> · Undo one MCP change (default: the last one in this file): restores the parameter values A-M-T tools recorded and deletes the elements that task created, after checking nobody changed them since (force=true goes on anyway). Deleted elements cannot be brought back (Ctrl+Z in Revit). Scripts that modify existing elements require Revit Undo. Check undoable and why_not before undoing. amt_list_undo lists tasks.</li>
+<li><bdi dir="ltr"><code>amt_list_undo</code></bdi> · MCP changes this session: task_id, tool, time, recorded parameters, undone, undoable and why_not.</li>
+<li><bdi dir="ltr"><code>amt_audit_model</code></bdi> · Model health in sections (each says ok or failed): warnings (grouped, with element ids), rooms / areas (unplaced, not enclosed, no name), categories (counts), levels (and grids), views (not on sheets, no template, unused templates), sheets (no title block, empty), cad (imported vs linked), families (in-place), links (loaded?), unused (purgeable, Revit 2024+), groups. Only when named in sections: naming (copies, default names, spaces), coordinates (base / survey points, true north, far elements), phases, pinning (links, grids, levels), worksharing, structural (columns with nothing under them, beam ends on nothing, columns off the one below, concrete overlaps not joined). sections=[...] for some; top = list length (default 10).</li>
+<li><bdi dir="ltr"><code>amt_code_check</code></bdi> · Run A-M-T CODE CHECK on the open model (nothing changes): checks it against the Saudi, Egyptian or international code rules, opens the results window on the user's screen (show_window, default true) and returns the problems grouped by kind (status, check, actual vs required, count, element ids, rule, clause, source). Each discipline runs in its own model: section arch (architectural, incl. educational buildings with use=edu), str, elec, qa (model quality), hvac, plumb. After the result: explain the main problems and propose a fix per group; change the model only after the user agrees (dry_run first). Can take a minute on big models: follow job_id with amt_get_job_result.</li>
+<li><bdi dir="ltr"><code>amt_color_by_parameter</code></bdi> · Colour a category in a view by the values of one parameter (one view filter + solid colour per value, up to 24 values) and return the legend (value, count, colour). duplicate=true (default) works on a copy of the view without its template. Elements without a value keep their look. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_create_structural</code></bdi> · Structure in one call (mm). kind=columns: points_mm [[x,y]] or at_grids=true (grids=[names] to limit), base_level + top_level or height_mm, type, rotation_deg; skips places that already have a column. kind=beams: level, segments_mm [[[x1,y1],[x2,y2]]] or along_grids=true (one beam between neighbouring columns on each grid that reach the level). kind=walls: segments_mm, base_level, top_level or height_mm, type (structural walls). kind=floors: level, boundary_mm corners in order, type (structural). kind=footings: isolated footing under each column (column_ids, or level = columns starting there; default: lowest columns), skips columns that have one. kind=wall_footings: under wall_ids or the structural walls (level optional). Types: name or 'Family : Type' (default: the most used). dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_split_by_level</code></bdi> · Split columns AND walls at levels: at_levels=[level names] or ["all"] (every level they pass). kinds=[columns, walls] (default both). Which: element_ids, or level (those starting there), or all; architectural=false keeps architectural columns out. Each original keeps its lowest piece; doors / windows go to the piece that holds them. Skipped: rebar hosts (split before rebar), curtain / stacked walls, edited profiles, attached tops. Undo with amt_undo. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_rebar</code></bdi> · Add rebar to element_ids (bars: diameter in mm like "16" or a bar type name; cover_mm default 40). Columns: bars (count, default 8) + bar, tie_bar + tie_spacing_mm (closed ties, 135 hooks when loaded). Beams (straight): top_bars + top_bar, bottom_bars + bottom_bar, stirrup_bar + stirrup_spacing_mm; end_spacing_mm + end_zone_ratio (default 0.25) make denser stirrups at both ends. Floors: area reinforcement, bar + spacing_mm, layers both | top | bottom. dry_run=true previews.</li>
+<li><bdi dir="ltr"><code>amt_rebar_takeoff</code></bdi> · Rebar quantities: bars, length (m) and weight (kg = length x d^2/162) per group: group_by diameter (default) | bar_type | host_category | level | host. Includes bars of area / path reinforcement.</li>
+<li><bdi dir="ltr"><code>amt_batch_read</code></bdi> · 1-12 reads in order, one document. Use query_elements, get_elements, get_views, get_sheets, get_schedules or get_warnings with normal args. ids_from reuses an earlier nonempty elements page (zero based). profile=true adds timings.</li>
+<li><bdi dir="ltr"><code>amt_batch_transform</code></bdi> · Atomic geometry, 1-100 steps. move/copy use delta_mm, join/unjoin/change_type use target_id, align point locations uses target_id and axis x/y/z, wall opening uses corner1_mm and corner2_mm. XYZ arrays. Revit Undo.</li>
+<li><bdi dir="ltr"><code>amt_edit_wall_profile</code></bdi> · Edit an unpinned wall outline in Revit 2022+. Ordered XYZ vertices in mm on the wall plane, closed automatically. Revit Undo.</li>
+<li><bdi dir="ltr"><code>amt_project_status</code></bdi> · What this project has to deliver and what is left: setup (stage, LOD, disciplines), every required sheet with its percent and next step, and the model checked against its LOD. project: a project name gives the last scan of a project whose file is closed (saved at every Save and Sync), with when it was scanned. If the project was never set up, returns what the file shows and what to ask. what: summary (default: only what is left), sheets, model, sheet_list (every item and its id), setup, decisions, history, style (the agreed office / engineer drawing style). 90% = checks pass, 100% = the engineer approved it.</li>
+<li><bdi dir="ltr"><code>amt_project_setup</code></bdi> · Set up the project or note something in its memory. Never invent answers: only what the user said. action: window (opens the setup / progress / approval window in Revit, the easiest) | save {stage, lod, disciplines, packages, lod_exceptions {OST_Walls:200, 0 = not in this project}, sheets (exact ids) or sheets_add / sheets_remove, project_name, same_project_as, copy} | add_item {title, discipline, kind, words, always: engineer or office} | decide {key, value, reason, by: engineer only if the user said it, else ai = provisional} | link_sheets {item, sheets:[numbers]} | ignore_check {item, checks} | save_list {scope} (this list for next projects) | save_style {scope, style:{key:value}, style_remove}. Approval is only possible in the window.</li>
+<li><bdi dir="ltr"><code>amt_extract_style</code></bdi> · Read how an office or engineer draws and models from this (finished) project. Annotation: sheet numbering and series, title block, scales, view templates and names, dimension types and rows, text and tag types. Model: wall and floor types, finishes, wall heights, ceilings, structure, levels, grids, doors, windows, rooms, worksets, materials. part: model or annotation (default both). Each finding says how often it was seen (18 of 20). Saves nothing: agree on them with the user, then amt_project_setup save_style.</li>
+<li><bdi dir="ltr"><code>amt_workflow_plan</code></bdi> · The ordered steps of this project (CAD review, model, views, dimensions, tags, sheets, review, issue), the state of each, which taught function does it (office before engineer) and which step is next. step = one step: its functions; with_code=true also their code.</li>
+<li><bdi dir="ltr"><code>amt_workflow_run</code></bdi> · Run the taught function of one step. Its own check runs after it; if that fails everything is rolled back. The answer names the next step. Settings = the function's, then this project's exceptions, then args. use_draft=true tries the function being taught. mark: done / skipped / open sets the state of a step without running (done only after the user agreed).</li>
+<li><bdi dir="ltr"><code>amt_workflow_save</code></bdi> · Teach a workflow function (not a saved tool). action: rule {step, rule} the moment the engineer corrects something or states how they work (kept for every later draft; remove: n asks them in Revit) | draft {step, description, code, check, sources, rules_met, rules, settings, needs, when, not_when, example, stop_for_review} | fix {step, scope} when the user says this is the result they want (Revit asks them; the draft must have run successfully) | restore {step, scope, version} | exception {step, settings} for this project only. code = a method body like amt_execute_revit_code; every number the office may change is a setting read with args. check = a body that only reads and returns 'ok' or what is wrong. Write it general (by geometry and category), never for one file's names or ids. ACCURACY: read every plan on its own and never copy one level's data to another because they look alike (top floors, roofs and closed or open parts differ); read every section and find its cut line in the plan, and take from it what plans do not show (sunken or raised floors, double heights, what is closed above); elements that stand on each other stay one continuous element. sources is required: what was read and from which plan or section. LEARNING: every correction of the engineer becomes a rule (action rule) before the code is changed; a draft is refused unless rules_met says, for each rule in order, how the code follows it; the check tests the rules, not only counts. The check compares each level with its own input, not only counts. Before showing the result, look at every level and at the sections against the drawing. A fixed function is changed only after the user agreed.</li>
+<li><bdi dir="ltr"><code>amt_teach_watch</code></bdi> · Learn a step from the user working by hand: action start, then the user works in Revit, then stop returns what they added, changed and deleted (peek = without stopping). Then ask why before writing the function.</li>
+</ul></details>
+<details><summary>AutoCAD · 48 tools</summary><ul>
+<li><bdi dir="ltr"><code>cad_status</code></bdi> · Active drawing: name, units, layouts, extents, object counts.</li>
+<li><bdi dir="ltr"><code>cad_layers</code></bdi> · All layers with colour, linetype, on/frozen/locked.</li>
+<li><bdi dir="ltr"><code>cad_blocks</code></bdi> · Block definitions: times inserted, attribute tags, xref/dynamic.</li>
+<li><bdi dir="ltr"><code>cad_query</code></bdi> · Find objects with their geometry, text, length and area; or totals with group_by. Filters combine (AND). Page with next_offset. inside_blocks: also the objects inside blocks and bound xrefs (room names, areas, doors in a plan that is one block), at their place in the drawing.</li>
+<li><bdi dir="ltr"><code>cad_image</code></bdi> · Picture of the current view, or of a window [x1,y1,x2,y2]; the user's view is put back.</li>
+<li><bdi dir="ltr"><code>cad_draw</code></bdi> · Draw entities in the active drawing using its own units.</li>
+<li><bdi dir="ltr"><code>cad_edit</code></bdi> · Change objects: move, rotate, scale, copy (changes apply to the copies), layer, color, linetype, lineweight, text, block attributes. Give handles, or filter (the cad_query filters) for many at once.</li>
+<li><bdi dir="ltr"><code>cad_layer_set</code></bdi> · Create a layer, or change one that exists.</li>
+<li><bdi dir="ltr"><code>cad_delete</code></bdi> · Delete objects by handle.</li>
+<li><bdi dir="ltr"><code>cad_command</code></bdi> · Send a command sequence to AutoCAD. Review all prompts first.</li>
+<li><bdi dir="ltr"><code>cad_replace_text</code></bdi> · Find and replace in texts, dimension texts and block attributes. The filters limit where.</li>
+<li><bdi dir="ltr"><code>cad_block_create</code></bdi> · Make a block from objects and put it in their place (keep_objects: leave them as they are).</li>
+<li><bdi dir="ltr"><code>cad_layouts</code></bdi> · Paper layouts: paper size, plotter, plot style, viewports with scale.</li>
+<li><bdi dir="ltr"><code>cad_layout_set</code></bdi> · Create (copy_from = keep its title block and page setup), rename, delete a layout, or make it current.</li>
+<li><bdi dir="ltr"><code>cad_viewport</code></bdi> · Add a viewport on a layout showing a model window. Give scale (paper units per model unit: 10 = 1:100 for metres on an mm sheet), or width and height.</li>
+<li><bdi dir="ltr"><code>cad_pdf</code></bdi> · Plot the requested layouts to PDF.</li>
+<li><bdi dir="ltr"><code>cad_audit</code></bdi> · Drawing check: objects on layer 0 / Defpoints, exact duplicates, zero length, empty text, typed-over dimensions, colours not by layer, unused layers and blocks, missing xrefs.</li>
+<li><bdi dir="ltr"><code>cad_xrefs</code></bdi> · External references: path and whether they are loaded.</li>
+<li><bdi dir="ltr"><code>cad_selection</code></bdi> · Handles of what the user has selected now.</li>
+<li><bdi dir="ltr"><code>cad_select</code></bdi> · Select objects for the user and zoom to them. Changes nothing.</li>
+<li><bdi dir="ltr"><code>cad_documents</code></bdi> · Open drawings, and which one is active.</li>
+<li><bdi dir="ltr"><code>cad_activate</code></bdi> · Make another open drawing the active one.</li>
+<li><bdi dir="ltr"><code>cad_log</code></bdi> · The last requests in this AutoCAD and their errors.</li>
+<li><bdi dir="ltr"><code>cad_run_code</code></bdi> · Run custom code in AutoCAD. Inspect it before authorizing.</li>
+<li><bdi dir="ltr"><code>cad_rerun</code></bdi> · Run code of this AutoCAD session again by its script_id, changed by edits if given.</li>
+<li><bdi dir="ltr"><code>cad_scripts</code></bdi> · Code that ran in this AutoCAD session, most used first, with its script_id.</li>
+<li><bdi dir="ltr"><code>cad_saved_tools</code></bdi> · Saved C# tools of this user; give name to see the code.</li>
+<li><bdi dir="ltr"><code>cad_run_tool</code></bdi> · Run a saved tool.</li>
+<li><bdi dir="ltr"><code>cad_save_tool</code></bdi> · Save C# code (as for cad_run_code) as a tool, or replace one. Only with the user's yes.</li>
+<li><bdi dir="ltr"><code>cad_patch_tool</code></bdi> · Change a few lines of a saved tool. It must compile; the version before is kept.</li>
+<li><bdi dir="ltr"><code>cad_delete_tool</code></bdi> · Delete a saved tool.</li>
+<li><bdi dir="ltr"><code>cad_undo</code></bdi> · Undo the last change the AI made, or go back to before a task_id (with_later: also undo the changes after it). Refused if the user worked in between.</li>
+<li><bdi dir="ltr"><code>cad_list_undo</code></bdi> · The AI's changes that cad_undo can still take back.</li>
+<li><bdi dir="ltr"><code>cad_marked</code></bdi> · Objects the AI made (hidden mark, saved in the drawing): per task, or the handles of one task.</li>
+<li><bdi dir="ltr"><code>cad_delete_marked</code></bdi> · Delete what one AI task made ('all' = everything the AI made). Objects the user drew are never touched.</li>
+<li><bdi dir="ltr"><code>cad_changes_since</code></bdi> · Objects added, modified or deleted since a time, and by whom (user or AI task). Followed since the drawing was opened.</li>
+<li><bdi dir="ltr"><code>cad_job_result</code></bdi> · Result of a call that returned a job_id.</li>
+<li><bdi dir="ltr"><code>cad_sessions</code></bdi> · List the open AutoCAD windows that A-M-T can reach.</li>
+<li><bdi dir="ltr"><code>cad_review_start</code></bdi> · Start a folder review and load the saved review rules.</li>
+<li><bdi dir="ltr"><code>cad_open</code></bdi> · Open a drawing read-only (never saved) and make it the active one.</li>
+<li><bdi dir="ltr"><code>cad_close</code></bdi> · Close a drawing that cad_open opened, without saving.</li>
+<li><bdi dir="ltr"><code>cad_code_rules</code></bdi> · List code rules available for the drawing review.</li>
+<li><bdi dir="ltr"><code>cad_review_notes</code></bdi> · The notes of this review, with the engineer's decisions.</li>
+<li><bdi dir="ltr"><code>cad_review_note</code></bdi> · Record an issue for the drawing review.</li>
+<li><bdi dir="ltr"><code>cad_review_remove</code></bdi> · Remove a review note and its picture.</li>
+<li><bdi dir="ltr"><code>cad_review_decide</code></bdi> · Record a decision on a finding.</li>
+<li><bdi dir="ltr"><code>cad_review_forget</code></bdi> · Remove a saved review rule.</li>
+<li><bdi dir="ltr"><code>cad_review_report</code></bdi> · Produce a report from the review notes.</li>
+</ul></details>
+<details><summary>3ds Max · 34 tools</summary><ul>
+<li><bdi dir="ltr"><code>max_status</code></bdi> · Open scene: file, units, extents, object counts, cameras, renderer, frames.</li>
+<li><bdi dir="ltr"><code>max_layers</code></bdi> · All layers: objects, on, frozen, renderable, colour.</li>
+<li><bdi dir="ltr"><code>max_materials</code></bdi> · Materials of the scene: class, colour, maps, how many objects use each.</li>
+<li><bdi dir="ltr"><code>max_query</code></bdi> · Find objects with type, layer, material, position, size and modifiers; or totals with group_by. Filters combine (AND). Page with next_offset.</li>
+<li><bdi dir="ltr"><code>max_object</code></bdi> · All parameters of up to 10 objects and of their modifiers.</li>
+<li><bdi dir="ltr"><code>max_image</code></bdi> · Picture of the viewport. view: top, front, left, right, back, bottom, perspective or a camera name; filters zoom to those objects. The user's view is put back.</li>
+<li><bdi dir="ltr"><code>max_create</code></bdi> · Create objects from geometric definitions in the scene.</li>
+<li><bdi dir="ltr"><code>max_edit</code></bdi> · Change objects: move, turn, scale, copy (changes apply to the copies), name, layer, material, parameters, modifiers, hide, freeze, parent, group. Give handles, or filter for many at once. at_frame: move/rotate/scale as an animation key.</li>
+<li><bdi dir="ltr"><code>max_material_set</code></bdi> · Make a material (fitting the renderer: Physical, V-Ray or Corona) or change one, and give it to objects.</li>
+<li><bdi dir="ltr"><code>max_layer_set</code></bdi> · Create a layer, or change one that exists.</li>
+<li><bdi dir="ltr"><code>max_rename</code></bdi> · Find and replace in object names. The filters limit where.</li>
+<li><bdi dir="ltr"><code>max_delete</code></bdi> · Delete objects by handle.</li>
+<li><bdi dir="ltr"><code>max_import</code></bdi> · Bring a file into the scene: .max (merge), .fbx, .obj, .dwg, .skp, .3ds... Not undoable; the new objects are marked.</li>
+<li><bdi dir="ltr"><code>max_export</code></bdi> · Write the scene or some objects to .fbx, .obj, .dwg, or .max (a copy). Never overwrites a file.</li>
+<li><bdi dir="ltr"><code>max_render</code></bdi> · Render the current view or a camera with the scene's own renderer and settings. 3ds Max is busy until it is done. Never overwrites a file.</li>
+<li><bdi dir="ltr"><code>max_audit</code></bdi> · Scene check: doubled names and objects, no material, empty, very heavy, scaled or mirrored objects, far from the origin, hidden, empty layers, missing files.</li>
+<li><bdi dir="ltr"><code>max_files</code></bdi> · Pictures and xref scenes the scene uses, and whether they are found.</li>
+<li><bdi dir="ltr"><code>max_selection</code></bdi> · What the user has selected now.</li>
+<li><bdi dir="ltr"><code>max_select</code></bdi> · Select objects for the user and zoom to them. Changes nothing.</li>
+<li><bdi dir="ltr"><code>max_log</code></bdi> · The last requests in this 3ds Max and their errors.</li>
+<li><bdi dir="ltr"><code>max_run_code</code></bdi> · Run Python in 3ds Max: the body of a function with rt (pymxs.runtime), pymxs and args; end with return &lt;plain data&gt;. MAXScript: rt.execute('...'). The whole run is one undo step already: do not use pymxs.undo, and do not save, reset or open a scene.</li>
+<li><bdi dir="ltr"><code>max_rerun</code></bdi> · Run code of this 3ds Max session again by its script_id, changed by edits if given.</li>
+<li><bdi dir="ltr"><code>max_scripts</code></bdi> · Code that ran in this 3ds Max session, most used first, with its script_id.</li>
+<li><bdi dir="ltr"><code>max_saved_tools</code></bdi> · Saved Python tools of this user; give name to see the code.</li>
+<li><bdi dir="ltr"><code>max_run_tool</code></bdi> · Run a saved tool.</li>
+<li><bdi dir="ltr"><code>max_save_tool</code></bdi> · Save Python code (as for max_run_code) as a tool, or replace one. Only with the user's yes.</li>
+<li><bdi dir="ltr"><code>max_patch_tool</code></bdi> · Change a few lines of a saved tool. It must compile; the version before is kept.</li>
+<li><bdi dir="ltr"><code>max_delete_tool</code></bdi> · Delete a saved tool.</li>
+<li><bdi dir="ltr"><code>max_undo</code></bdi> · Undo the last change the AI made, or go back to before a task_id (with_later: also undo the changes after it). Refused if the user worked in between.</li>
+<li><bdi dir="ltr"><code>max_list_undo</code></bdi> · The AI's changes that max_undo can still take back.</li>
+<li><bdi dir="ltr"><code>max_marked</code></bdi> · Objects the AI made (hidden mark, saved in the scene): per task, or the handles of one task.</li>
+<li><bdi dir="ltr"><code>max_delete_marked</code></bdi> · Delete what one AI task made ('all' = everything the AI made). Objects the user made are never touched.</li>
+<li><bdi dir="ltr"><code>max_changes_since</code></bdi> · Objects added, modified or deleted since a time, and by whom (user or AI task). Followed since the AI's first call in this scene.</li>
+<li><bdi dir="ltr"><code>max_job_result</code></bdi> · Result of a call that returned a job_id.</li>
+</ul></details>
+<details><summary>Navisworks · 40 tools</summary><ul>
+<li><bdi dir="ltr"><code>nav_status</code></bdi> · Open model: program, clash_detective yes/no, files in it, units, extents, levels, counts.</li>
+<li><bdi dir="ltr"><code>nav_tree</code></bdi> · Selection tree: the models, or what is under one item.</li>
+<li><bdi dir="ltr"><code>nav_property_names</code></bdi> · Which property categories and properties the items have, with an example value.</li>
+<li><bdi dir="ltr"><code>nav_query</code></bdi> · Find items by name, type or any property, with columns; or counts and totals with group_by (file, type, name or 'Category.Property') and sum. Filters combine (AND). Page with next_offset.</li>
+<li><bdi dir="ltr"><code>nav_item</code></bdi> · All properties of up to 10 items, their box and place in the tree.</li>
+<li><bdi dir="ltr"><code>nav_export_csv</code></bdi> · Write items or totals (as nav_query) to a new CSV file for Excel.</li>
+<li><bdi dir="ltr"><code>nav_sets</code></bdi> · Saved selection and search sets.</li>
+<li><bdi dir="ltr"><code>nav_viewpoints</code></bdi> · Saved viewpoints.</li>
+<li><bdi dir="ltr"><code>nav_selection</code></bdi> · What the user has selected now.</li>
+<li><bdi dir="ltr"><code>nav_select</code></bdi> · Select items for the user.</li>
+<li><bdi dir="ltr"><code>nav_view</code></bdi> · Show something on the user's screen: a saved viewpoint, a zoom to items, a section box around them (margin mm) or section planes (below: 3000 keeps what is under z = 3000).</li>
+<li><bdi dir="ltr"><code>nav_image</code></bdi> · Picture of the screen, a saved viewpoint, some items (highlight colours them) or one clash (test + clash). The user's view is put back.</li>
+<li><bdi dir="ltr"><code>nav_clash_tests</code></bdi> · All clash tests: sides, type, tolerance, up to date or not, results by status.</li>
+<li><bdi dir="ltr"><code>nav_clashes</code></bdi> · Read clash results and totals for a test.</li>
+<li><bdi dir="ltr"><code>nav_clash_compare</code></bdi> · What came, went and stayed since an earlier run (kept automatically at each run).</li>
+<li><bdi dir="ltr"><code>nav_clash_report</code></bdi> · Write a report of clashes to a new file: html with pictures (opens in a browser, prints to PDF) or csv for Excel.</li>
+<li><bdi dir="ltr"><code>nav_clash_test</code></bdi> · Create a clash test, or change the one with this name. a and b: {set:'name'} or the filters of nav_query; a search stays up to date.</li>
+<li><bdi dir="ltr"><code>nav_clash_run</code></bdi> · Run clash tests; default all. Status, comments and groups of known clashes stay.</li>
+<li><bdi dir="ltr"><code>nav_clash_edit</code></bdi> · Set status, assign, comment or describe clashes: by name, by the filters of nav_clashes, or all=true.</li>
+<li><bdi dir="ltr"><code>nav_clash_group</code></bdi> · Organize clash results into groups.</li>
+<li><bdi dir="ltr"><code>nav_appearance</code></bdi> · Colour, transparency, hide, show, isolate or reset items. reset and show without items = the whole model.</li>
+<li><bdi dir="ltr"><code>nav_set_save</code></bdi> · Save items as a set. From name/type/where/revit_ids it is a search set that stays up to date (live=false: fixed items).</li>
+<li><bdi dir="ltr"><code>nav_viewpoint_save</code></bdi> · Save what the screen shows (camera, section, colours, hidden) as a viewpoint; with filters it zooms there first.</li>
+<li><bdi dir="ltr"><code>nav_rename</code></bdi> · Rename a set, viewpoint, clash test or clash group.</li>
+<li><bdi dir="ltr"><code>nav_delete_saved</code></bdi> · Delete sets, viewpoints or clash tests (with their results).</li>
+<li><bdi dir="ltr"><code>nav_files</code></bdi> · append files to the model, refresh the ones that changed on the disk, or remove one from the model (2023 and newer). Cannot be undone.</li>
+<li><bdi dir="ltr"><code>nav_export_nwd</code></bdi> · Write everything into a new NWD file. Never overwrites a file.</li>
+<li><bdi dir="ltr"><code>nav_audit</code></bdi> · Model check: units, missing or doubled files, models far away, empty sets, clash tests out of date or empty, open clashes nobody has.</li>
+<li><bdi dir="ltr"><code>nav_log</code></bdi> · The last requests in this Navisworks and their errors.</li>
+<li><bdi dir="ltr"><code>nav_run_code</code></bdi> · Run C# 5 in Navisworks: the body of a method with Document doc and Dictionary&lt;string, object&gt; args (Autodesk.Navisworks.Api, .DocumentParts and .Clash are imported); end with return &lt;plain data&gt;. The whole run is one undo step already: do not begin a transaction, and do not save or open a file. Values are in document units.</li>
+<li><bdi dir="ltr"><code>nav_rerun</code></bdi> · Run code of this Navisworks session again by its script_id, changed by edits if given.</li>
+<li><bdi dir="ltr"><code>nav_scripts</code></bdi> · Code that ran in this Navisworks session, most used first, with its script_id.</li>
+<li><bdi dir="ltr"><code>nav_saved_tools</code></bdi> · Saved C# tools of this user; give name to see the code.</li>
+<li><bdi dir="ltr"><code>nav_run_tool</code></bdi> · Run a saved tool.</li>
+<li><bdi dir="ltr"><code>nav_save_tool</code></bdi> · Save C# code (as for nav_run_code) as a tool, or replace one. Only with the user's yes.</li>
+<li><bdi dir="ltr"><code>nav_patch_tool</code></bdi> · Change a few lines of a saved tool. It must compile; the version before is kept.</li>
+<li><bdi dir="ltr"><code>nav_delete_tool</code></bdi> · Delete a saved tool.</li>
+<li><bdi dir="ltr"><code>nav_undo</code></bdi> · Undo the last change the AI made, or go back to before a task_id (with_later: also undo the changes after it). Refused if the user worked in between.</li>
+<li><bdi dir="ltr"><code>nav_list_undo</code></bdi> · The AI's changes that nav_undo can still take back.</li>
+<li><bdi dir="ltr"><code>nav_job_result</code></bdi> · Result of a call that returned a job_id.</li>
+</ul></details>
+<details><summary>ETABS · 30 tools</summary><ul>
+<li><bdi dir="ltr"><code>etabs_sessions</code></bdi> · List open application sessions.</li>
+<li><bdi dir="ltr"><code>etabs_overview</code></bdi> · Stories, load patterns, cases, combos, materials, sections and object counts in one call.</li>
+<li><bdi dir="ltr"><code>etabs_check</code></bdi> · Quick model check: never saved, locked, load cases not run, frames and areas without a section. It is not a design check.</li>
+<li><bdi dir="ltr"><code>etabs_image</code></bdi> · Get a picture of the model.</li>
+<li><bdi dir="ltr"><code>etabs_selection</code></bdi> · Objects the user has selected now.</li>
+<li><bdi dir="ltr"><code>etabs_select</code></bdi> · Select objects by name for the user (clears the old selection). Changes nothing in the model.</li>
+<li><bdi dir="ltr"><code>etabs_export_table</code></bdi> · Write a whole table to a new CSV file (for Excel) in the folder 'A-M-T export' next to the model.</li>
+<li><bdi dir="ltr"><code>etabs_backups</code></bdi> · Backup copies that A-M-T made of this model, newest first.</li>
+<li><bdi dir="ltr"><code>etabs_open_backup</code></bdi> · Open a copy of a saved backup.</li>
+<li><bdi dir="ltr"><code>etabs_run_code</code></bdi> · Run custom C# through the application API. Review the code first.</li>
+<li><bdi dir="ltr"><code>etabs_rerun</code></bdi> · Run code of this session again by its script_id, changed by edits if given.</li>
+<li><bdi dir="ltr"><code>etabs_scripts</code></bdi> · Code that ran in this session, most used first, with its script_id.</li>
+<li><bdi dir="ltr"><code>etabs_patch_tool</code></bdi> · Change a few lines of a saved tool. It must compile; the version before is kept.</li>
+<li><bdi dir="ltr"><code>etabs_changes</code></bdi> · What the AI changed in models through A-M-T: time, new and deleted objects, backup. Changes the user made are not in it.</li>
+<li><bdi dir="ltr"><code>etabs_job_result</code></bdi> · Result of a call that returned a job_id.</li>
+<li><bdi dir="ltr"><code>etabs_saved_tools</code></bdi> · Saved C# tools of this user; give name to see the code.</li>
+<li><bdi dir="ltr"><code>etabs_run_tool</code></bdi> · Run a saved tool.</li>
+<li><bdi dir="ltr"><code>etabs_save_tool</code></bdi> · Save C# code (as for run_code) as a tool, or replace one. Only with the user's yes.</li>
+<li><bdi dir="ltr"><code>etabs_delete_tool</code></bdi> · Delete a saved tool.</li>
+<li><bdi dir="ltr"><code>etabs_log</code></bdi> · The last requests and their errors.</li>
+<li><bdi dir="ltr"><code>etabs_host_window</code></bdi> · Open the A-M-T MCP Host window on the user's screen, where only the user can change the permissions.</li>
+<li><bdi dir="ltr"><code>etabs_status</code></bdi> · Connection, version, model file, units, locked or not, running analysis.</li>
+<li><bdi dir="ltr"><code>etabs_list_tables</code></bdi> · Names of the model and result tables that have data now.</li>
+<li><bdi dir="ltr"><code>etabs_read_table</code></bdi> · Read a table, in the model's units. where = {field: value} exact match.</li>
+<li><bdi dir="ltr"><code>etabs_select_results</code></bdi> · Choose which load cases and combos the result tables show. Does not change the structure.</li>
+<li><bdi dir="ltr"><code>etabs_edit_table</code></bdi> · Change rows of an editable table, or add rows. update = [{where:{field:value}, set:{field:value}}]; add = [{field:value}]. A copy of the saved model file is made first.</li>
+<li><bdi dir="ltr"><code>etabs_run_analysis</code></bdi> · Run the analysis. It saves nothing by itself and needs a model that was saved once. A long run returns a job_id.</li>
+<li><bdi dir="ltr"><code>etabs_api_search</code></bdi> · Find functions of the installed CSI API with their exact arguments, e.g. 'FrameObj section' or 'eUnits'.</li>
+<li><bdi dir="ltr"><code>etabs_api_read</code></bdi> · Call a Get.../Count function: path like 'FrameObj.GetSection', args = {argument: value}; ref arguments can be left out and come back in the answer.</li>
+<li><bdi dir="ltr"><code>etabs_api_change</code></bdi> · Call a function that changes the model, e.g. 'FrameObj.SetSection'. Enum arguments take their name. A copy of the saved model file is made first.</li>
+</ul></details>
+<details><summary>SAFE · 30 tools</summary><ul>
+<li><bdi dir="ltr"><code>safe_sessions</code></bdi> · List open application sessions.</li>
+<li><bdi dir="ltr"><code>safe_overview</code></bdi> · Stories, load patterns, cases, combos, materials, sections and object counts in one call.</li>
+<li><bdi dir="ltr"><code>safe_check</code></bdi> · Quick model check: never saved, locked, load cases not run, frames and areas without a section. It is not a design check.</li>
+<li><bdi dir="ltr"><code>safe_image</code></bdi> · Get a picture of the model.</li>
+<li><bdi dir="ltr"><code>safe_selection</code></bdi> · Objects the user has selected now.</li>
+<li><bdi dir="ltr"><code>safe_select</code></bdi> · Select objects by name for the user (clears the old selection). Changes nothing in the model.</li>
+<li><bdi dir="ltr"><code>safe_export_table</code></bdi> · Write a whole table to a new CSV file (for Excel) in the folder 'A-M-T export' next to the model.</li>
+<li><bdi dir="ltr"><code>safe_backups</code></bdi> · Backup copies that A-M-T made of this model, newest first.</li>
+<li><bdi dir="ltr"><code>safe_open_backup</code></bdi> · Open a copy of a saved backup.</li>
+<li><bdi dir="ltr"><code>safe_run_code</code></bdi> · Run custom C# through the application API. Review the code first.</li>
+<li><bdi dir="ltr"><code>safe_rerun</code></bdi> · Run code of this session again by its script_id, changed by edits if given.</li>
+<li><bdi dir="ltr"><code>safe_scripts</code></bdi> · Code that ran in this session, most used first, with its script_id.</li>
+<li><bdi dir="ltr"><code>safe_patch_tool</code></bdi> · Change a few lines of a saved tool. It must compile; the version before is kept.</li>
+<li><bdi dir="ltr"><code>safe_changes</code></bdi> · What the AI changed in models through A-M-T: time, new and deleted objects, backup. Changes the user made are not in it.</li>
+<li><bdi dir="ltr"><code>safe_job_result</code></bdi> · Result of a call that returned a job_id.</li>
+<li><bdi dir="ltr"><code>safe_saved_tools</code></bdi> · Saved C# tools of this user; give name to see the code.</li>
+<li><bdi dir="ltr"><code>safe_run_tool</code></bdi> · Run a saved tool.</li>
+<li><bdi dir="ltr"><code>safe_save_tool</code></bdi> · Save C# code (as for run_code) as a tool, or replace one. Only with the user's yes.</li>
+<li><bdi dir="ltr"><code>safe_delete_tool</code></bdi> · Delete a saved tool.</li>
+<li><bdi dir="ltr"><code>safe_log</code></bdi> · The last requests and their errors.</li>
+<li><bdi dir="ltr"><code>safe_host_window</code></bdi> · Open the A-M-T MCP Host window on the user's screen, where only the user can change the permissions.</li>
+<li><bdi dir="ltr"><code>safe_status</code></bdi> · Connection, version, model file, units, locked or not, running analysis.</li>
+<li><bdi dir="ltr"><code>safe_list_tables</code></bdi> · Names of the model and result tables that have data now.</li>
+<li><bdi dir="ltr"><code>safe_read_table</code></bdi> · Read a table, in the model's units. where = {field: value} exact match.</li>
+<li><bdi dir="ltr"><code>safe_select_results</code></bdi> · Choose which load cases and combos the result tables show. Does not change the structure.</li>
+<li><bdi dir="ltr"><code>safe_edit_table</code></bdi> · Change rows of an editable table, or add rows. update = [{where:{field:value}, set:{field:value}}]; add = [{field:value}]. A copy of the saved model file is made first.</li>
+<li><bdi dir="ltr"><code>safe_run_analysis</code></bdi> · Run the analysis. It saves nothing by itself and needs a model that was saved once. A long run returns a job_id.</li>
+<li><bdi dir="ltr"><code>safe_api_search</code></bdi> · Find functions of the installed CSI API with their exact arguments, e.g. 'FrameObj section' or 'eUnits'.</li>
+<li><bdi dir="ltr"><code>safe_api_read</code></bdi> · Call a Get.../Count function: path like 'FrameObj.GetSection', args = {argument: value}; ref arguments can be left out and come back in the answer.</li>
+<li><bdi dir="ltr"><code>safe_api_change</code></bdi> · Call a function that changes the model, e.g. 'FrameObj.SetSection'. Enum arguments take their name. A copy of the saved model file is made first.</li>
+</ul></details>
+<details><summary>Excel · 4 tools</summary><ul>
+<li><bdi dir="ltr"><code>excel_status</code></bdi> · Open workbooks, their sheets, the active sheet, the selection and the used range. Start here.</li>
+<li><bdi dir="ltr"><code>excel_read</code></bdi> · Read cell values and optionally formulas in a range. Specify the range to limit the response.</li>
+<li><bdi dir="ltr"><code>excel_write</code></bdi> · Writes values (rows of cells) starting at a cell; text starting with = is a formula. Returns the previous values: Excel cannot undo this with Ctrl+Z.</li>
+<li><bdi dir="ltr"><code>excel_add_sheet</code></bdi> · Adds a sheet after the last one.</li>
+</ul></details>
+<details><summary>Word · 3 tools</summary><ul>
+<li><bdi dir="ltr"><code>word_status</code></bdi> · Open documents, the active one (pages, words) and the selected text. Start here.</li>
+<li><bdi dir="ltr"><code>word_read</code></bdi> · Paragraphs of a document with their number and style, from a paragraph on, up to max_chars.</li>
+<li><bdi dir="ltr"><code>word_write</code></bdi> · Writes text. mode: replace_selection, after_selection, append (end of document) or replace_all (every 'find' becomes 'text'). One Ctrl+Z step in Word.</li>
+</ul></details>
+<details><summary>PowerPoint · 4 tools</summary><ul>
+<li><bdi dir="ltr"><code>powerpoint_status</code></bdi> · Open presentations, the active one, its slide count and the slide shown. Start here.</li>
+<li><bdi dir="ltr"><code>powerpoint_read</code></bdi> · Text of slides (each shape by name) and their notes.</li>
+<li><bdi dir="ltr"><code>powerpoint_add_slide</code></bdi> · Adds a title and text slide.</li>
+<li><bdi dir="ltr"><code>powerpoint_set_text</code></bdi> · Replaces the text of one shape on a slide.</li>
+</ul></details>
+<!--/catalog--></div><a href="/reference-mcp.json">Open catalog data (JSON)</a>
 </section>
 <section id="tokens">
 <h2>How the assistant finds the right tool</h2>
@@ -561,7 +842,7 @@ html{scroll-padding-top:90px}
 <footer>
   <div class="container">
     <strong>A-M-T — Model. Document. Automate.</strong>
-    <p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.2</span></p>
+    <p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p>
     <p>© 2026 A-M-T. All rights reserved.</p>
   <p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div>
 </footer>

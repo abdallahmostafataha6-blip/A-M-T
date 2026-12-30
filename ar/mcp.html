@@ -10,7 +10,7 @@
 
 <meta name="theme-color" content="#0d0c0b">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","softwareVersion":"3.1.4","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1"}
 </script>
 <style>
 :root{
@@ -372,7 +372,7 @@ body { animation: amt-page-enter .45s ease-out both; }
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
   <meta property="og:title" content="إصدار A-M-T MCP 3.1.2 ومكتبة ٧٠ أداة Revit">
   <meta property="og:description" content="اربط تطبيقات الذكاء الاصطناعي وراجع مدخلات أدوات Revit وعاين التعديلات وعلّم المساعد خطوات العمل في A-M-T MCP 3.1.2.">
-  <meta property="og:url" content="https://a-m-t-tools.pages.dev/ar/mcp.html">
+  <meta property="og:url" content="https://a-m-t-tools.pages.dev/ar/mcp">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:alt" content="A-M-T — أدوات النمذجة المعمارية لبرنامج Autodesk Revit">
@@ -410,10 +410,10 @@ html{scroll-padding-top:90px}
 @media(max-width:850px){.mcp-stats,.mcp-groups{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.mcp-stats,.mcp-groups{grid-template-columns:1fr}}
 </style>
-<link rel="canonical" href="https://a-m-t-tools.pages.dev/ar/mcp.html">
-<link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/mcp.html">
-<link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/mcp.html">
-<link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/mcp.html">
+<link rel="canonical" href="https://a-m-t-tools.pages.dev/ar/mcp">
+<link rel="alternate" hreflang="en" href="https://a-m-t-tools.pages.dev/mcp">
+<link rel="alternate" hreflang="ar" href="https://a-m-t-tools.pages.dev/ar/mcp">
+<link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/mcp">
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 <link rel="stylesheet" href="/reference.css?v=amber1">
 <script defer src="/reference.js"></script>
@@ -427,7 +427,7 @@ html{scroll-padding-top:90px}
 <section class="ref-lead"><span class="ref-tag">A-M-T / Model Context Protocol</span>
 <h1>اربط مساعدك الذكي ببرامجك الهندسية</h1>
 <p>ابدأ بسؤال عن الموديل المفتوح، وراجع العناصر اللي اتبنت عليها الإجابة. عاين التعديل وعلّم المساعد الخطوة التالية. كتالوج Revit فيه 70 أداة، منها 35 مصنّفة للقراءة فقط.</p>
-<p class="ref-notice">إصدار 3.1.2 محتاج تثبيت يدوي. نزّل ملف ZIP وفك الضغط وشغّل المثبّت. اختار A-M-T MCP بشكل مستقل عن أدوات Revit.</p>
+<p class="ref-notice">إصدار 3.1.4 محتاج تثبيت يدوي. نزّل ملف ZIP وفك الضغط وشغّل المثبّت. اختار A-M-T MCP بشكل مستقل عن أدوات Revit.</p>
 <div class="ref-links"><a href="#tools">دليل الأدوات</a><a href="#setup">الربط</a><a href="#safety">الصلاحيات</a><a href="#learn">علّم المساعد خطواتك</a><a href="/ar/code-check.html">استكشف CODE CHECK</a></div>
 </section>
 <section id="setup">
@@ -489,8 +489,289 @@ html{scroll-padding-top:90px}
 <section id="tools">
 <h2>استكشف كتالوج الأدوات</h2>
 <p>اختار البرنامج وابحث بالعملية. افتح أداة Revit لعرض المدخلات والمطلوب منها (*) ومثال JSON. باقي البرامج بتعرض العمليات وتصنيف الصلاحية. أداة القراءة ممكن تغيّر التحديد أو المشهد أو تصدّر ملف. الأمثلة هنا للنسخ فقط.</p>
-<div data-reference="mcp">
-<p>جارٍ تحميل الفهرس…</p></div><a href="/reference-mcp.json">افتح بيانات الفهرس (JSON)</a>
+<div data-reference="mcp"><!--catalog-->
+<details><summary>Revit · 70 أداة</summary><ul>
+<li><bdi dir="ltr"><code>amt_list_sessions</code></bdi> · اعرض نوافذ Revit والملفات المفتوحة</li>
+<li><bdi dir="ltr"><code>amt_list_documents</code></bdi> · اعرض مستندات الجلسة المحددة</li>
+<li><bdi dir="ltr"><code>amt_get_active_context</code></bdi> · حدّد الملف والمشهد والتحديد الحالي</li>
+<li><bdi dir="ltr"><code>amt_get_views</code></bdi> · استعرض المشاهد وقوالبها</li>
+<li><bdi dir="ltr"><code>amt_get_elements</code></bdi> · اقرأ عناصر محددة وخصائصها</li>
+<li><bdi dir="ltr"><code>amt_query_elements</code></bdi> · ابحث وفلتر واجمع الكميات حسب المستوى أو النوع</li>
+<li><bdi dir="ltr"><code>amt_get_room_boundaries</code></bdi> · استخرج حدود الغرف</li>
+<li><bdi dir="ltr"><code>amt_get_view_dimensions</code></bdi> · راجع الأبعاد في المشهد</li>
+<li><bdi dir="ltr"><code>amt_get_warnings</code></bdi> · اقرأ تحذيرات Revit</li>
+<li><bdi dir="ltr"><code>amt_export_view_image</code></bdi> · صدّر صورة للمشهد</li>
+<li><bdi dir="ltr"><code>amt_run_dims</code></bdi> · شغّل أداة الأبعاد</li>
+<li><bdi dir="ltr"><code>amt_read_log</code></bdi> · راجع سجل الاستدعاءات</li>
+<li><bdi dir="ltr"><code>amt_set_parameter</code></bdi> · عدّل قيمة خاصية لعنصر</li>
+<li><bdi dir="ltr"><code>amt_batch_set_parameter</code></bdi> · طبّق خاصية على عدة عناصر</li>
+<li><bdi dir="ltr"><code>amt_batch_update_parameters</code></bdi> · حدّث خصائص متعددة بقيم مختلفة</li>
+<li><bdi dir="ltr"><code>amt_delete_element</code></bdi> · احذف عنصرًا</li>
+<li><bdi dir="ltr"><code>amt_batch_delete_elements</code></bdi> · احذف مجموعة عناصر</li>
+<li><bdi dir="ltr"><code>amt_create_wall</code></bdi> · أنشئ حائطًا</li>
+<li><bdi dir="ltr"><code>amt_execute_revit_code</code></bdi> · نفّذ كود C# داخل Revit</li>
+<li><bdi dir="ltr"><code>amt_rerun</code></bdi> · أعد تشغيل سكربت الجلسة مع تعديلات اختيارية</li>
+<li><bdi dir="ltr"><code>amt_list_session_scripts</code></bdi> · اعرض سكربتات الجلسة</li>
+<li><bdi dir="ltr"><code>amt_get_job_result</code></bdi> · تابع نتيجة عملية طويلة</li>
+<li><bdi dir="ltr"><code>amt_get_marked</code></bdi> · ابحث عن العناصر التي أنشأها المساعد</li>
+<li><bdi dir="ltr"><code>amt_delete_marked</code></bdi> · احذف العناصر الموسومة</li>
+<li><bdi dir="ltr"><code>amt_changes_since</code></bdi> · راجع التغييرات منذ نقطة سابقة</li>
+<li><bdi dir="ltr"><code>amt_raycast</code></bdi> · ابحث عن تقاطعات في اتجاه محدد</li>
+<li><bdi dir="ltr"><code>amt_get_face_pattern_refs</code></bdi> · اقرأ مراجع خطوط نمط السطح</li>
+<li><bdi dir="ltr"><code>amt_align_face_pattern</code></bdi> · حاذِ نمط السطح</li>
+<li><bdi dir="ltr"><code>amt_get_family_references</code></bdi> · اعرض مراجع العائلة</li>
+<li><bdi dir="ltr"><code>amt_find_clashes</code></bdi> · اكتشف التعارضات</li>
+<li><bdi dir="ltr"><code>amt_rehost</code></bdi> · غيّر العنصر المضيف</li>
+<li><bdi dir="ltr"><code>amt_get_view_crop</code></bdi> · اقرأ حدود قص المشهد</li>
+<li><bdi dir="ltr"><code>amt_save_tool</code></bdi> · احفظ أداة لإعادة استخدامها</li>
+<li><bdi dir="ltr"><code>amt_list_saved_tools</code></bdi> · اعرض الأدوات المحفوظة</li>
+<li><bdi dir="ltr"><code>amt_run_saved_tool</code></bdi> · شغّل أداة محفوظة</li>
+<li><bdi dir="ltr"><code>amt_patch_tool</code></bdi> · عدّل أجزاء من أداة محفوظة</li>
+<li><bdi dir="ltr"><code>amt_delete_saved_tool</code></bdi> · احذف أداة محفوظة</li>
+<li><bdi dir="ltr"><code>amt_get_sheets</code></bdi> · استعرض اللوحات</li>
+<li><bdi dir="ltr"><code>amt_create_sheets</code></bdi> · أنشئ لوحات</li>
+<li><bdi dir="ltr"><code>amt_place_views</code></bdi> · وزّع المشاهد على اللوحات</li>
+<li><bdi dir="ltr"><code>amt_edit_sheets</code></bdi> · عدّل بيانات اللوحات</li>
+<li><bdi dir="ltr"><code>amt_export_pdf</code></bdi> · صدّر ملفات PDF</li>
+<li><bdi dir="ltr"><code>amt_get_schedules</code></bdi> · اعرض الجداول</li>
+<li><bdi dir="ltr"><code>amt_get_schedule_data</code></bdi> · اقرأ محتوى الجدول</li>
+<li><bdi dir="ltr"><code>amt_create_schedule</code></bdi> · أنشئ جدولًا</li>
+<li><bdi dir="ltr"><code>amt_edit_schedule</code></bdi> · عدّل إعدادات الجدول</li>
+<li><bdi dir="ltr"><code>amt_find_untagged</code></bdi> · ابحث عن عناصر بلا وسوم</li>
+<li><bdi dir="ltr"><code>amt_tag_elements</code></bdi> · أضف وسوم العناصر</li>
+<li><bdi dir="ltr"><code>amt_create_views</code></bdi> · أنشئ مشاهد</li>
+<li><bdi dir="ltr"><code>amt_duplicate_views</code></bdi> · انسخ مشاهد</li>
+<li><bdi dir="ltr"><code>amt_set_by_filter</code></bdi> · طبّق خاصية على عناصر يحددها فلتر</li>
+<li><bdi dir="ltr"><code>amt_undo</code></bdi> · تراجع عن عملية مدعومة</li>
+<li><bdi dir="ltr"><code>amt_list_undo</code></bdi> · اعرض العمليات القابلة للتراجع</li>
+<li><bdi dir="ltr"><code>amt_audit_model</code></bdi> · راجع جودة الموديل</li>
+<li><bdi dir="ltr"><code>amt_code_check</code></bdi> · افحص اشتراطات الكود</li>
+<li><bdi dir="ltr"><code>amt_color_by_parameter</code></bdi> · لوّن العناصر حسب خاصية</li>
+<li><bdi dir="ltr"><code>amt_create_structural</code></bdi> · أنشئ عناصر إنشائية</li>
+<li><bdi dir="ltr"><code>amt_split_by_level</code></bdi> · قسّم العناصر حسب المناسيب</li>
+<li><bdi dir="ltr"><code>amt_rebar</code></bdi> · أنشئ التسليح</li>
+<li><bdi dir="ltr"><code>amt_rebar_takeoff</code></bdi> · احصر التسليح</li>
+<li><bdi dir="ltr"><code>amt_batch_read</code></bdi> · اجمع عدة طلبات قراءة</li>
+<li><bdi dir="ltr"><code>amt_batch_transform</code></bdi> · حرّك أو دوّر مجموعة عناصر</li>
+<li><bdi dir="ltr"><code>amt_edit_wall_profile</code></bdi> · عدّل قطاع الحائط الجانبي</li>
+<li><bdi dir="ltr"><code>amt_project_status</code></bdi> · راجع تقدم المشروع وذاكرته</li>
+<li><bdi dir="ltr"><code>amt_project_setup</code></bdi> · اضبط بيانات المشروع وسجّل قراراته</li>
+<li><bdi dir="ltr"><code>amt_extract_style</code></bdi> · استخرج أسلوب النمذجة والتوثيق</li>
+<li><bdi dir="ltr"><code>amt_workflow_plan</code></bdi> · اعرض خطة العمل وحالة الخطوات</li>
+<li><bdi dir="ltr"><code>amt_workflow_run</code></bdi> · نفّذ خطوة متعلّمة وتحقق منها</li>
+<li><bdi dir="ltr"><code>amt_workflow_save</code></bdi> · احفظ أو صحح خطوة عمل</li>
+<li><bdi dir="ltr"><code>amt_teach_watch</code></bdi> · راقب التنفيذ اليدوي لتعليم خطوة</li>
+</ul></details>
+<details><summary>AutoCAD · 48 أداة</summary><ul>
+<li><bdi dir="ltr"><code>cad_status</code></bdi> · اعرض حالة البرنامج والملف</li>
+<li><bdi dir="ltr"><code>cad_layers</code></bdi> · استعرض الطبقات</li>
+<li><bdi dir="ltr"><code>cad_blocks</code></bdi> · اعرض البلوكات</li>
+<li><bdi dir="ltr"><code>cad_query</code></bdi> · استعلم عن العناصر والإجماليات</li>
+<li><bdi dir="ltr"><code>cad_image</code></bdi> · التقط صورة</li>
+<li><bdi dir="ltr"><code>cad_draw</code></bdi> · ارسم عناصر</li>
+<li><bdi dir="ltr"><code>cad_edit</code></bdi> · عدّل عناصر</li>
+<li><bdi dir="ltr"><code>cad_layer_set</code></bdi> · اضبط الطبقات</li>
+<li><bdi dir="ltr"><code>cad_delete</code></bdi> · احذف عناصر</li>
+<li><bdi dir="ltr"><code>cad_command</code></bdi> · شغّل أمرًا</li>
+<li><bdi dir="ltr"><code>cad_replace_text</code></bdi> · استبدل نصًا</li>
+<li><bdi dir="ltr"><code>cad_block_create</code></bdi> · أنشئ بلوك</li>
+<li><bdi dir="ltr"><code>cad_layouts</code></bdi> · اعرض اللوحات</li>
+<li><bdi dir="ltr"><code>cad_layout_set</code></bdi> · اضبط اللوحة</li>
+<li><bdi dir="ltr"><code>cad_viewport</code></bdi> · اضبط نافذة العرض</li>
+<li><bdi dir="ltr"><code>cad_pdf</code></bdi> · صدّر PDF</li>
+<li><bdi dir="ltr"><code>cad_audit</code></bdi> · راجع الملف</li>
+<li><bdi dir="ltr"><code>cad_xrefs</code></bdi> · راجع المراجع الخارجية</li>
+<li><bdi dir="ltr"><code>cad_selection</code></bdi> · اقرأ التحديد</li>
+<li><bdi dir="ltr"><code>cad_select</code></bdi> · حدّد عناصر</li>
+<li><bdi dir="ltr"><code>cad_documents</code></bdi> · اعرض الملفات المفتوحة</li>
+<li><bdi dir="ltr"><code>cad_activate</code></bdi> · نشّط ملفًا</li>
+<li><bdi dir="ltr"><code>cad_log</code></bdi> · اقرأ السجل</li>
+<li><bdi dir="ltr"><code>cad_run_code</code></bdi> · نفّذ كودًا مخصصًا</li>
+<li><bdi dir="ltr"><code>cad_rerun</code></bdi> · أعد تشغيل سكربت</li>
+<li><bdi dir="ltr"><code>cad_scripts</code></bdi> · استعرض السكربتات</li>
+<li><bdi dir="ltr"><code>cad_saved_tools</code></bdi> · اعرض الأدوات المحفوظة</li>
+<li><bdi dir="ltr"><code>cad_run_tool</code></bdi> · شغّل أداة محفوظة</li>
+<li><bdi dir="ltr"><code>cad_save_tool</code></bdi> · احفظ أداة</li>
+<li><bdi dir="ltr"><code>cad_patch_tool</code></bdi> · حدّث أداة</li>
+<li><bdi dir="ltr"><code>cad_delete_tool</code></bdi> · احذف أداة</li>
+<li><bdi dir="ltr"><code>cad_undo</code></bdi> · تراجع عن عملية</li>
+<li><bdi dir="ltr"><code>cad_list_undo</code></bdi> · اعرض سجل التراجع</li>
+<li><bdi dir="ltr"><code>cad_marked</code></bdi> · اعرض العناصر الموسومة</li>
+<li><bdi dir="ltr"><code>cad_delete_marked</code></bdi> · احذف العناصر الموسومة</li>
+<li><bdi dir="ltr"><code>cad_changes_since</code></bdi> · اعرض التغييرات الأخيرة</li>
+<li><bdi dir="ltr"><code>cad_job_result</code></bdi> · تابع نتيجة عملية</li>
+<li><bdi dir="ltr"><code>cad_sessions</code></bdi> · اعرض الجلسات</li>
+<li><bdi dir="ltr"><code>cad_review_start</code></bdi> · ابدأ مراجعة مجلد</li>
+<li><bdi dir="ltr"><code>cad_open</code></bdi> · افتح رسمة للقراءة</li>
+<li><bdi dir="ltr"><code>cad_close</code></bdi> · أغلق رسمة المراجعة</li>
+<li><bdi dir="ltr"><code>cad_code_rules</code></bdi> · اعرض قواعد الفحص</li>
+<li><bdi dir="ltr"><code>cad_review_notes</code></bdi> · اقرأ الملاحظات</li>
+<li><bdi dir="ltr"><code>cad_review_note</code></bdi> · سجّل ملاحظة</li>
+<li><bdi dir="ltr"><code>cad_review_remove</code></bdi> · احذف ملاحظة</li>
+<li><bdi dir="ltr"><code>cad_review_decide</code></bdi> · سجّل قرار المراجعة</li>
+<li><bdi dir="ltr"><code>cad_review_forget</code></bdi> · أزل قاعدة مراجعة</li>
+<li><bdi dir="ltr"><code>cad_review_report</code></bdi> · جهّز تقرير المراجعة</li>
+</ul></details>
+<details><summary>3ds Max · 34 أداة</summary><ul>
+<li><bdi dir="ltr"><code>max_status</code></bdi> · اعرض حالة البرنامج والملف</li>
+<li><bdi dir="ltr"><code>max_layers</code></bdi> · استعرض الطبقات</li>
+<li><bdi dir="ltr"><code>max_materials</code></bdi> · اعرض الخامات</li>
+<li><bdi dir="ltr"><code>max_query</code></bdi> · استعلم عن العناصر والإجماليات</li>
+<li><bdi dir="ltr"><code>max_object</code></bdi> · افحص تفاصيل مجسم</li>
+<li><bdi dir="ltr"><code>max_image</code></bdi> · التقط صورة</li>
+<li><bdi dir="ltr"><code>max_create</code></bdi> · أنشئ مجسمات</li>
+<li><bdi dir="ltr"><code>max_edit</code></bdi> · عدّل عناصر</li>
+<li><bdi dir="ltr"><code>max_material_set</code></bdi> · اضبط خامة</li>
+<li><bdi dir="ltr"><code>max_layer_set</code></bdi> · اضبط الطبقات</li>
+<li><bdi dir="ltr"><code>max_rename</code></bdi> · غيّر الاسم</li>
+<li><bdi dir="ltr"><code>max_delete</code></bdi> · احذف عناصر</li>
+<li><bdi dir="ltr"><code>max_import</code></bdi> · استورد ملفًا</li>
+<li><bdi dir="ltr"><code>max_export</code></bdi> · صدّر ملفًا</li>
+<li><bdi dir="ltr"><code>max_render</code></bdi> · ابدأ الرندر</li>
+<li><bdi dir="ltr"><code>max_audit</code></bdi> · راجع الملف</li>
+<li><bdi dir="ltr"><code>max_files</code></bdi> · إدارة الملفات</li>
+<li><bdi dir="ltr"><code>max_selection</code></bdi> · اقرأ التحديد</li>
+<li><bdi dir="ltr"><code>max_select</code></bdi> · حدّد عناصر</li>
+<li><bdi dir="ltr"><code>max_log</code></bdi> · اقرأ السجل</li>
+<li><bdi dir="ltr"><code>max_run_code</code></bdi> · نفّذ كودًا مخصصًا</li>
+<li><bdi dir="ltr"><code>max_rerun</code></bdi> · أعد تشغيل سكربت</li>
+<li><bdi dir="ltr"><code>max_scripts</code></bdi> · استعرض السكربتات</li>
+<li><bdi dir="ltr"><code>max_saved_tools</code></bdi> · اعرض الأدوات المحفوظة</li>
+<li><bdi dir="ltr"><code>max_run_tool</code></bdi> · شغّل أداة محفوظة</li>
+<li><bdi dir="ltr"><code>max_save_tool</code></bdi> · احفظ أداة</li>
+<li><bdi dir="ltr"><code>max_patch_tool</code></bdi> · حدّث أداة</li>
+<li><bdi dir="ltr"><code>max_delete_tool</code></bdi> · احذف أداة</li>
+<li><bdi dir="ltr"><code>max_undo</code></bdi> · تراجع عن عملية</li>
+<li><bdi dir="ltr"><code>max_list_undo</code></bdi> · اعرض سجل التراجع</li>
+<li><bdi dir="ltr"><code>max_marked</code></bdi> · اعرض العناصر الموسومة</li>
+<li><bdi dir="ltr"><code>max_delete_marked</code></bdi> · احذف العناصر الموسومة</li>
+<li><bdi dir="ltr"><code>max_changes_since</code></bdi> · اعرض التغييرات الأخيرة</li>
+<li><bdi dir="ltr"><code>max_job_result</code></bdi> · تابع نتيجة عملية</li>
+</ul></details>
+<details><summary>Navisworks · 40 أداة</summary><ul>
+<li><bdi dir="ltr"><code>nav_status</code></bdi> · اعرض حالة البرنامج والملف</li>
+<li><bdi dir="ltr"><code>nav_tree</code></bdi> · اعرض شجرة الموديل</li>
+<li><bdi dir="ltr"><code>nav_property_names</code></bdi> · اعرض أسماء الخصائص</li>
+<li><bdi dir="ltr"><code>nav_query</code></bdi> · استعلم عن العناصر والإجماليات</li>
+<li><bdi dir="ltr"><code>nav_item</code></bdi> · اقرأ عنصرًا</li>
+<li><bdi dir="ltr"><code>nav_export_csv</code></bdi> · صدّر CSV</li>
+<li><bdi dir="ltr"><code>nav_sets</code></bdi> · اعرض المجموعات</li>
+<li><bdi dir="ltr"><code>nav_viewpoints</code></bdi> · اعرض نقاط النظر</li>
+<li><bdi dir="ltr"><code>nav_selection</code></bdi> · اقرأ التحديد</li>
+<li><bdi dir="ltr"><code>nav_select</code></bdi> · حدّد عناصر</li>
+<li><bdi dir="ltr"><code>nav_view</code></bdi> · اضبط المشهد</li>
+<li><bdi dir="ltr"><code>nav_image</code></bdi> · التقط صورة</li>
+<li><bdi dir="ltr"><code>nav_clash_tests</code></bdi> · اعرض اختبارات التعارض</li>
+<li><bdi dir="ltr"><code>nav_clashes</code></bdi> · اعرض التعارضات</li>
+<li><bdi dir="ltr"><code>nav_clash_compare</code></bdi> · قارن النتائج</li>
+<li><bdi dir="ltr"><code>nav_clash_report</code></bdi> · صدّر تقرير التعارضات</li>
+<li><bdi dir="ltr"><code>nav_clash_test</code></bdi> · اضبط اختبار تعارض</li>
+<li><bdi dir="ltr"><code>nav_clash_run</code></bdi> · شغّل اختبار تعارض</li>
+<li><bdi dir="ltr"><code>nav_clash_edit</code></bdi> · عدّل بيانات التعارض</li>
+<li><bdi dir="ltr"><code>nav_clash_group</code></bdi> · جمّع التعارضات</li>
+<li><bdi dir="ltr"><code>nav_appearance</code></bdi> · اضبط المظهر</li>
+<li><bdi dir="ltr"><code>nav_set_save</code></bdi> · احفظ مجموعة</li>
+<li><bdi dir="ltr"><code>nav_viewpoint_save</code></bdi> · احفظ نقطة نظر</li>
+<li><bdi dir="ltr"><code>nav_rename</code></bdi> · غيّر الاسم</li>
+<li><bdi dir="ltr"><code>nav_delete_saved</code></bdi> · احذف عنصرًا محفوظًا</li>
+<li><bdi dir="ltr"><code>nav_files</code></bdi> · إدارة الملفات</li>
+<li><bdi dir="ltr"><code>nav_export_nwd</code></bdi> · صدّر NWD</li>
+<li><bdi dir="ltr"><code>nav_audit</code></bdi> · راجع الملف</li>
+<li><bdi dir="ltr"><code>nav_log</code></bdi> · اقرأ السجل</li>
+<li><bdi dir="ltr"><code>nav_run_code</code></bdi> · نفّذ كودًا مخصصًا</li>
+<li><bdi dir="ltr"><code>nav_rerun</code></bdi> · أعد تشغيل سكربت</li>
+<li><bdi dir="ltr"><code>nav_scripts</code></bdi> · استعرض السكربتات</li>
+<li><bdi dir="ltr"><code>nav_saved_tools</code></bdi> · اعرض الأدوات المحفوظة</li>
+<li><bdi dir="ltr"><code>nav_run_tool</code></bdi> · شغّل أداة محفوظة</li>
+<li><bdi dir="ltr"><code>nav_save_tool</code></bdi> · احفظ أداة</li>
+<li><bdi dir="ltr"><code>nav_patch_tool</code></bdi> · حدّث أداة</li>
+<li><bdi dir="ltr"><code>nav_delete_tool</code></bdi> · احذف أداة</li>
+<li><bdi dir="ltr"><code>nav_undo</code></bdi> · تراجع عن عملية</li>
+<li><bdi dir="ltr"><code>nav_list_undo</code></bdi> · اعرض سجل التراجع</li>
+<li><bdi dir="ltr"><code>nav_job_result</code></bdi> · تابع نتيجة عملية</li>
+</ul></details>
+<details><summary>ETABS · 30 أداة</summary><ul>
+<li><bdi dir="ltr"><code>etabs_sessions</code></bdi> · اعرض الجلسات</li>
+<li><bdi dir="ltr"><code>etabs_overview</code></bdi> · اعرض ملخص الموديل</li>
+<li><bdi dir="ltr"><code>etabs_check</code></bdi> · افحص الموديل</li>
+<li><bdi dir="ltr"><code>etabs_image</code></bdi> · التقط صورة</li>
+<li><bdi dir="ltr"><code>etabs_selection</code></bdi> · اقرأ التحديد</li>
+<li><bdi dir="ltr"><code>etabs_select</code></bdi> · حدّد عناصر</li>
+<li><bdi dir="ltr"><code>etabs_export_table</code></bdi> · صدّر جدولًا</li>
+<li><bdi dir="ltr"><code>etabs_backups</code></bdi> · اعرض النسخ الاحتياطية</li>
+<li><bdi dir="ltr"><code>etabs_open_backup</code></bdi> · افتح نسخة من النسخة الاحتياطية</li>
+<li><bdi dir="ltr"><code>etabs_run_code</code></bdi> · نفّذ كودًا مخصصًا</li>
+<li><bdi dir="ltr"><code>etabs_rerun</code></bdi> · أعد تشغيل سكربت</li>
+<li><bdi dir="ltr"><code>etabs_scripts</code></bdi> · استعرض السكربتات</li>
+<li><bdi dir="ltr"><code>etabs_patch_tool</code></bdi> · حدّث أداة</li>
+<li><bdi dir="ltr"><code>etabs_changes</code></bdi> · اعرض التغييرات</li>
+<li><bdi dir="ltr"><code>etabs_job_result</code></bdi> · تابع نتيجة عملية</li>
+<li><bdi dir="ltr"><code>etabs_saved_tools</code></bdi> · اعرض الأدوات المحفوظة</li>
+<li><bdi dir="ltr"><code>etabs_run_tool</code></bdi> · شغّل أداة محفوظة</li>
+<li><bdi dir="ltr"><code>etabs_save_tool</code></bdi> · احفظ أداة</li>
+<li><bdi dir="ltr"><code>etabs_delete_tool</code></bdi> · احذف أداة</li>
+<li><bdi dir="ltr"><code>etabs_log</code></bdi> · اقرأ السجل</li>
+<li><bdi dir="ltr"><code>etabs_host_window</code></bdi> · اعرض نافذة الاتصال</li>
+<li><bdi dir="ltr"><code>etabs_status</code></bdi> · اعرض حالة البرنامج والملف</li>
+<li><bdi dir="ltr"><code>etabs_list_tables</code></bdi> · اعرض الجداول</li>
+<li><bdi dir="ltr"><code>etabs_read_table</code></bdi> · اقرأ جدولًا</li>
+<li><bdi dir="ltr"><code>etabs_select_results</code></bdi> · حدّد حالات النتائج</li>
+<li><bdi dir="ltr"><code>etabs_edit_table</code></bdi> · عدّل جدولًا</li>
+<li><bdi dir="ltr"><code>etabs_run_analysis</code></bdi> · شغّل التحليل</li>
+<li><bdi dir="ltr"><code>etabs_api_search</code></bdi> · ابحث في واجهة البرمجة</li>
+<li><bdi dir="ltr"><code>etabs_api_read</code></bdi> · اقرأ عبر واجهة البرمجة</li>
+<li><bdi dir="ltr"><code>etabs_api_change</code></bdi> · عدّل عبر واجهة البرمجة</li>
+</ul></details>
+<details><summary>SAFE · 30 أداة</summary><ul>
+<li><bdi dir="ltr"><code>safe_sessions</code></bdi> · اعرض الجلسات</li>
+<li><bdi dir="ltr"><code>safe_overview</code></bdi> · اعرض ملخص الموديل</li>
+<li><bdi dir="ltr"><code>safe_check</code></bdi> · افحص الموديل</li>
+<li><bdi dir="ltr"><code>safe_image</code></bdi> · التقط صورة</li>
+<li><bdi dir="ltr"><code>safe_selection</code></bdi> · اقرأ التحديد</li>
+<li><bdi dir="ltr"><code>safe_select</code></bdi> · حدّد عناصر</li>
+<li><bdi dir="ltr"><code>safe_export_table</code></bdi> · صدّر جدولًا</li>
+<li><bdi dir="ltr"><code>safe_backups</code></bdi> · اعرض النسخ الاحتياطية</li>
+<li><bdi dir="ltr"><code>safe_open_backup</code></bdi> · افتح نسخة من النسخة الاحتياطية</li>
+<li><bdi dir="ltr"><code>safe_run_code</code></bdi> · نفّذ كودًا مخصصًا</li>
+<li><bdi dir="ltr"><code>safe_rerun</code></bdi> · أعد تشغيل سكربت</li>
+<li><bdi dir="ltr"><code>safe_scripts</code></bdi> · استعرض السكربتات</li>
+<li><bdi dir="ltr"><code>safe_patch_tool</code></bdi> · حدّث أداة</li>
+<li><bdi dir="ltr"><code>safe_changes</code></bdi> · اعرض التغييرات</li>
+<li><bdi dir="ltr"><code>safe_job_result</code></bdi> · تابع نتيجة عملية</li>
+<li><bdi dir="ltr"><code>safe_saved_tools</code></bdi> · اعرض الأدوات المحفوظة</li>
+<li><bdi dir="ltr"><code>safe_run_tool</code></bdi> · شغّل أداة محفوظة</li>
+<li><bdi dir="ltr"><code>safe_save_tool</code></bdi> · احفظ أداة</li>
+<li><bdi dir="ltr"><code>safe_delete_tool</code></bdi> · احذف أداة</li>
+<li><bdi dir="ltr"><code>safe_log</code></bdi> · اقرأ السجل</li>
+<li><bdi dir="ltr"><code>safe_host_window</code></bdi> · اعرض نافذة الاتصال</li>
+<li><bdi dir="ltr"><code>safe_status</code></bdi> · اعرض حالة البرنامج والملف</li>
+<li><bdi dir="ltr"><code>safe_list_tables</code></bdi> · اعرض الجداول</li>
+<li><bdi dir="ltr"><code>safe_read_table</code></bdi> · اقرأ جدولًا</li>
+<li><bdi dir="ltr"><code>safe_select_results</code></bdi> · حدّد حالات النتائج</li>
+<li><bdi dir="ltr"><code>safe_edit_table</code></bdi> · عدّل جدولًا</li>
+<li><bdi dir="ltr"><code>safe_run_analysis</code></bdi> · شغّل التحليل</li>
+<li><bdi dir="ltr"><code>safe_api_search</code></bdi> · ابحث في واجهة البرمجة</li>
+<li><bdi dir="ltr"><code>safe_api_read</code></bdi> · اقرأ عبر واجهة البرمجة</li>
+<li><bdi dir="ltr"><code>safe_api_change</code></bdi> · عدّل عبر واجهة البرمجة</li>
+</ul></details>
+<details><summary>Excel · 4 أداة</summary><ul>
+<li><bdi dir="ltr"><code>excel_status</code></bdi> · اعرض حالة البرنامج والملف</li>
+<li><bdi dir="ltr"><code>excel_read</code></bdi> · اقرأ المحتوى</li>
+<li><bdi dir="ltr"><code>excel_write</code></bdi> · اكتب المحتوى</li>
+<li><bdi dir="ltr"><code>excel_add_sheet</code></bdi> · أضف ورقة</li>
+</ul></details>
+<details><summary>Word · 3 أداة</summary><ul>
+<li><bdi dir="ltr"><code>word_status</code></bdi> · اعرض حالة البرنامج والملف</li>
+<li><bdi dir="ltr"><code>word_read</code></bdi> · اقرأ المحتوى</li>
+<li><bdi dir="ltr"><code>word_write</code></bdi> · اكتب المحتوى</li>
+</ul></details>
+<details><summary>PowerPoint · 4 أداة</summary><ul>
+<li><bdi dir="ltr"><code>powerpoint_status</code></bdi> · اعرض حالة البرنامج والملف</li>
+<li><bdi dir="ltr"><code>powerpoint_read</code></bdi> · اقرأ المحتوى</li>
+<li><bdi dir="ltr"><code>powerpoint_add_slide</code></bdi> · أضف شريحة</li>
+<li><bdi dir="ltr"><code>powerpoint_set_text</code></bdi> · عدّل النص</li>
+</ul></details>
+<!--/catalog--></div><a href="/reference-mcp.json">افتح بيانات الفهرس (JSON)</a>
 </section>
 <section id="tokens">
 <h2>إزاي المساعد بيختار الأداة</h2>
@@ -561,7 +842,7 @@ html{scroll-padding-top:90px}
 <footer>
   <div class="container">
     <strong>A-M-T — نمذجة. توثيق. أتمتة.</strong>
-    <p>تطوير عبدالله مصطفى | <span data-amt="version-text">الإصدار 3.1.2</span></p>
+    <p>تطوير عبدالله مصطفى | <span data-amt="version-text">الإصدار 3.1.4</span></p>
     <p>© 2026 A-M-T. جميع الحقوق محفوظة.</p>
   <p class="footer-links"><a href="/ar/changelog.html">سجل الإصدارات</a> · <a href="/ar/faq.html">الأسئلة الشائعة</a> · <a href="/ar/privacy.html">الخصوصية</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">أبلغ عن مشكلة</a></p></div>
 </footer>
