@@ -58,7 +58,7 @@ body{animation-fill-mode:backwards!important}
 /* Amber engineering hub */
 body{background-color:#100f0e}
 header{background:#100f0ef5;border-bottom-color:#ffb54130}
-header nav a:is([href$="/mcp.html"],[href$="/code-check.html"]){color:#ffc46a;font-weight:700}
+header nav a:is([href$="/mcp"],[href$="/code-check"]){color:#ffc46a;font-weight:700}
 header nav a:hover{color:#ffe3b4}
 .amt-hub{position:relative;direction:ltr;margin:0 auto 28px;overflow:hidden;border:1px solid #b2824366;border-radius:18px;background:#0d0c0b;box-shadow:0 15px 45px #0005}
 .amt-hub img.hero-banner{display:block;margin:0;width:100%;height:auto;aspect-ratio:2;border:0;border-radius:0}

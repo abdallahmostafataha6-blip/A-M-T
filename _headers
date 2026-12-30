@@ -6,3 +6,7 @@
 
 /amt-release.js
   Cache-Control: public, max-age=3600
+
+# guides of an old version: still open for people, not listed by search engines
+/Documentation/AMT_1.8.8_*
+  X-Robots-Tag: noindex
