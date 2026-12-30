@@ -39,6 +39,7 @@ function releaseData(text) {
     .replace(new RegExp('(Manual installation required for )' + VER, 'g'), '$1' + V)
     .replace(new RegExp('(إصدار )' + VER + '(?= محتاج تثبيت)', 'g'), '$1' + V)
     .replace(new RegExp('((?:Download|## A-M-T|Download A-M-T) )' + VER + '(?=( ZIP| ·|["<]))', 'g'), '$1' + V)
+    .replace(new RegExp('((?:تحميل A-M-T|تحميل ZIP لإصدار) )' + VER + '(?=["<])', 'g'), '$1' + V)
     .replace(new RegExp('(data-amt=\\\\?"(?:version|version-text|release-title)\\\\?"[^>]*>[^<0-9]*)' + VER, 'g'), '$1' + V)
     .replace(/(data-amt=\\?"release-size\\?"[^>]*>)[\d.]+ MB/g, '$1' + SIZE)
     .replace(/\b[0-9a-f]{64}\b/g, release.sha256)
