@@ -4,17 +4,17 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A-M-T · Revit tools, MCP and CODE CHECK</title>
-<meta name="description" content="Explore A-M-T for Revit, the published installer and the 3.1.2 release covering nine MCP integrations and six CODE CHECK sections.">
+<title>A-M-T Revit MCP · Teach it your office's workflow</title>
+<meta name="description" content="A-M-T is a free Revit add-in and MCP server. Your office teaches it its own workflow, builds its own tools and runs them in the open model. Includes CODE CHECK for Saudi, Egyptian and international rules.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
 <meta name="theme-color" content="#0d0c0b">
 <meta property="og:type" content="website"><meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-<meta property="og:title" content="A-M-T · Revit tools, MCP and CODE CHECK"><meta property="og:description" content="Explore A-M-T for Revit, the published installer and the 3.1.2 release covering nine MCP integrations and six CODE CHECK sections.">
+<meta property="og:title" content="A-M-T Revit MCP · Teach it your office's workflow"><meta property="og:description" content="A-M-T is a free Revit add-in and MCP server. Your office teaches it its own workflow, builds its own tools and runs them in the open model. Includes CODE CHECK for Saudi, Egyptian and international rules.">
 <meta property="og:url" content="https://a-m-t-tools.pages.dev/">
 <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A-M-T · Revit tools, MCP and CODE CHECK">
-<meta name="twitter:description" content="Explore A-M-T for Revit, the published installer and the 3.1.2 release covering nine MCP integrations and six CODE CHECK sections.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A-M-T Revit MCP · Teach it your office's workflow">
+<meta name="twitter:description" content="A-M-T is a free Revit add-in and MCP server. Your office teaches it its own workflow, builds its own tools and runs them in the open model. Includes CODE CHECK for Saudi, Egyptian and international rules.">
 <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","softwareVersion":"3.1.4","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1"}
@@ -411,6 +411,13 @@ html{scroll-padding-top:90px}
 <script defer src="/reference.js"></script>
 <link rel="stylesheet" href="/examples.css">
 <script defer src="/examples.js"></script>
+<style>
+#workflow{scroll-margin-top:90px;padding-top:40px}.wf-run{margin-top:20px;align-items:stretch}.wf-run h3{margin-top:0;font-size:21px}
+.wf-two{padding-top:0}.wf-two .intro-grid{align-items:stretch}.wf-two h2{margin:8px 0 10px}
+.intro-panel .wf-ask{background:#100f0d;border:1px solid #493c2e;border-inline-start:3px solid #ffb541;border-radius:10px;padding:15px 18px;color:#fff6e8;font-size:18px;font-weight:700}
+.wf-tree{background:#0d0c0b;border:1px solid #493c2e;border-radius:10px;padding:16px 18px;text-align:left}
+.wf-tree code{display:block!important;font:15px/1.9 Consolas,monospace;color:#e3dad0}.wf-tree .wf-0{color:#ffb541;font-weight:700}.wf-tree .wf-1{padding-left:22px}.wf-tree .wf-2{padding-left:46px;color:#b7aea4}
+</style>
 </head><body><header><div class="container"><nav>
 <a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" alt="A-M-T Logo"><span>A-M-T</span></a>
 <div class="navlinks">
@@ -420,15 +427,40 @@ html{scroll-padding-top:90px}
 <main>
   <section class="hero container">
     <div class="amt-hub"><img class="hero-banner" src="/Assets/A-M-T-Website-Hero.png?v=amt-mark-1" alt="A-M-T MCP and CODE CHECK for multidisciplinary BIM"><a href="/mcp.html" aria-label="MCP"></a><a href="/code-check.html" aria-label="CODE CHECK"></a></div>
-    <h1>A-M-T · AI-powered engineering toolkit</h1>
-    <p>A-M-T brings modeling, documentation, finishes and code checking tools together in one free Revit add-in, with a full MCP server that lets AI apps work inside your model — so BIM teams spend less time on repetitive tasks.</p>
+    <h1>Build your office's own engineer</h1>
+    <p>Every office has its own way of working. Teach A-M-T yours, and it runs your steps on the next project inside Revit. You review and approve.</p>
     <div class="hero-actions">
+      <a class="btn secondary" href="#workflow">See how it learns</a>
       <a class="btn secondary" href="#examples">Try the 7 examples</a>
       <a class="btn secondary" href="https://github.com/abdallahmostafataha6-blip/A-M-T" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
       <a class="btn" href="/download.html">Download 3.1.4 ZIP</a>
       <a class="btn secondary" href="/tools.html">Explore 24 Tools</a>
     </div>
   </section>
+
+<section id="workflow" class="section container">
+<div class="section-title"><span class="section-kicker">01 · Workflow</span><h2>Your functions, your standards, your office</h2><p>A-M-T does not bring another office's way of working. It learns yours.</p></div>
+<div class="features">
+<div class="feature-card"><h3>Teach</h3><p>Explain a step, or do it once in Revit while A-M-T watches. It drafts a function with its own check. Every correction you make is kept as a rule.</p></div>
+<div class="feature-card"><h3>Approve</h3><p>Review the result. When it is right, save the function for yourself or for the whole office. A saved function changes only with your approval.</p></div>
+<div class="feature-card"><h3>Run</h3><p>Run your functions in order on the next project. A-M-T checks each step and stops to ask when it needs your decision.</p></div>
+</div>
+<div class="intro-grid wf-run">
+<div class="intro-panel"><h3>One request, from the model to the submission</h3>
+<p class="wf-ask">Do the whole project and name it REV01</p>
+<p>Project Setup tells A-M-T what this project needs, such as IFC, LOD 350 and the list of sheets. Your functions tell it how to do the work. The name is whatever you say.</p>
+<ul class="check-list"><li>Model</li><li>Annotation and sheets</li><li>Print to PDF and CAD</li><li>Folders and the final ZIP</li></ul></div>
+<div class="intro-panel"><h3>Example of a submission</h3>
+<div class="wf-tree" dir="ltr"><code class="wf-0">REV01.zip</code><code class="wf-1">REV01.rvt</code><code class="wf-1">100 - FLOOR PLANS</code><code class="wf-2">PDF</code><code class="wf-2">CAD</code><code class="wf-1">200 - ELEVATIONS</code><code class="wf-1">300 - SECTIONS</code><code class="wf-1">400 - STAIRS</code></div>
+<p>Folders, names and formats follow the functions your office teaches. The result is as complete as what you teach it.</p></div>
+</div>
+</section>
+<section class="section container wf-two">
+<div class="intro-grid">
+<div class="intro-panel"><span class="section-kicker">02 · Saved Tools</span><h2>Build your own tools</h2><p>Missing a tool? Ask for it in plain words. When it works, save it under your own name for it and use it again, without the AI writing the code from the start.</p><a class="text-link" href="/mcp.html#save-tools">How saved tools work</a></div>
+<div class="intro-panel"><span class="section-kicker">03 · Fewer tokens</span><h2>A short tool list</h2><p>By default the AI sees six core Revit operations and a few helpers, not all 70. It looks up the others only when it needs them, so your tokens go to the work and not to reading tool descriptions.</p><a class="text-link" href="/mcp.html#tokens">How the short list works</a></div>
+</div>
+</section>
 
 <section id="examples" class="container lab">
 <div class="lab-intro"><h2>Seven ways to use A-M-T</h2><p>Choose a task and copy its prompt into your connected AI assistant. Copying a prompt does not run it.</p></div>
