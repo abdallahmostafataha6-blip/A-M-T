@@ -60,7 +60,7 @@ def ar_href(url):
     path, sep, frag = url.partition('#')
     if path == '/':
         return '/ar/' + sep + frag
-    if path.lstrip('/') in PAGE_SET:
+    if path.lstrip('/') in PAGE_SET or path.lstrip('/') + '.html' in PAGE_SET:
         return '/ar' + path + sep + frag
     return url
 

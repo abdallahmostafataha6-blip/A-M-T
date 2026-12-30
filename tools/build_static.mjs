@@ -6,7 +6,9 @@
 // 2. the MCP tools and CODE CHECK rules, from reference-mcp.json / reference-rules.json, as plain HTML.
 //    reference.js replaces that list with the searchable one in the browser.
 // 3. canonical, hreflang and og:url without .html (Cloudflare Pages redirects /page.html to /page), and sitemap.xml
-// 4. llms.txt and llms-full.txt
+//    Links between pages are written without .html too, and hreflang is worked out from the page's own address.
+// 4. page titles and descriptions from tools/seo.json (English and Arabic; the Arabic goes into i18n/ar.json)
+// 5. llms.txt and llms-full.txt
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -40,6 +42,7 @@ function releaseData(text) {
     .replace(new RegExp('(إصدار )' + VER + '(?= محتاج تثبيت)', 'g'), '$1' + V)
     .replace(new RegExp('((?:Download|## A-M-T|Download A-M-T) )' + VER + '(?=( ZIP| ·|["<]))', 'g'), '$1' + V)
     .replace(new RegExp('((?:تحميل A-M-T|تحميل ZIP لإصدار) )' + VER + '(?=["<])', 'g'), '$1' + V)
+    .replace(new RegExp('(Open Revit and check version |افتح Revit واتأكد من رقم )' + VER, 'g'), '$1' + V)
     .replace(new RegExp('(data-amt=\\\\?"(?:version|version-text|release-title)\\\\?"[^>]*>[^<0-9]*)' + VER, 'g'), '$1' + V)
     .replace(/(data-amt=\\?"release-size\\?"[^>]*>)[\d.]+ MB/g, '$1' + SIZE)
     .replace(/\b[0-9a-f]{64}\b/g, release.sha256)
@@ -74,23 +77,57 @@ function catalogs(text, ar) {
 
 // ---- 3. addresses
 const clean = url => url.replace(/\/index\.html$/, '/').replace(/\.html$/, '')
-function addresses(text) {
-  text = text.replace(new RegExp(SITE.replace(/\./g, '\\.') + '/[^"<>\\s]*\\.html(?=["<])', 'g'), clean)
+// also used on ar.json, where the quotes are escaped
+const pageLinks = text => text.replace(/(href=\\?")(\/(?!Documentation\/|Assets\/)[^"\\#?]*\.html)(?=[#?"\\])/g, (_, start, url) => start + clean(url))
+function addresses(text, file) {
+  text = pageLinks(text.replace(new RegExp(SITE.replace(/\./g, '\\.') + '/[^"<>\\s)]*\\.html(?=["<)])', 'g'), clean))
+  if (file) {
+    const page = clean('/' + file.replace(/^ar\//, '')), to = { en: SITE + page, ar: SITE + '/ar' + page, 'x-default': SITE + page }
+    text = text.replace(/(<link rel="alternate" hreflang="(en|ar|x-default)" href=")[^"]*/g, (_, start, lang) => start + to[lang])
+  }
   const canonical = text.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
   return canonical ? text.replace(/(<meta property="og:url" content=")[^"]*/, '$1' + canonical) : text
 }
-const structured = text => text
+const ABOUT = {
+  alternateName: ['A-M-T Revit MCP', 'A-M-T Revit Plugin'],
+  description: "A free Revit add-in with a local MCP server. An office teaches A-M-T its own workflow, saves its own tools and lets an AI app run them in the open Revit model. It includes a read-only CODE CHECK for Saudi, Egyptian and international rules.",
+  featureList: ['Teach a workflow step by explaining it or by doing it in Revit', 'Save your own tools and run them again', `MCP server with ${toolCount} operations for ${Object.keys(apps).length} apps, ${apps.Revit.length} of them for Revit`, 'Short tool list that uses fewer tokens', `CODE CHECK with ${rules.length} rule records`, 'Revit ribbon tools for modeling, dimensions, sheets, finishes and export'],
+}
+const about = text => text.replace(/(<script type="application\/ld\+json">\s*)(\{[\s\S]*?\})(\s*<\/script>)/g, (all, open, body, close) => {
+  const data = JSON.parse(body)
+  return data['@type'] === 'SoftwareApplication' ? open + JSON.stringify({ ...data, ...ABOUT }) + close : all
+})
+const structured = text => about(text)
   .replace(new RegExp('("softwareVersion":\\s*")' + VER, 'g'), '$1' + V)
   .replace(/("@type":"SoftwareApplication"(?:(?!softwareVersion|<\/script>)[\s\S])*?"operatingSystem":"[^"]*")(?!,"softwareVersion")/g, '$1,"softwareVersion":"' + V + '"')
 
+// ---- 4. titles and descriptions of the English pages; tools/build_ar.py translates them from ar.json
+const attrText = v => esc(v).replace(/"/g, '&quot;')
+const counts = { revit: apps.Revit.length, all: toolCount, apps: Object.keys(apps).length, rules: rules.length }
+const seo = JSON.parse(read('tools/seo.json').replace(/\{(revit|all|apps|rules)\}/g, (_, k) => counts[k]))
+function head(text, file) {
+  const { title, description } = seo[file] || {}
+  if (title) text = text.replace(/(<title>)[^<]*/, (_, a) => a + esc(title[0]))
+    .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*/g, (_, a) => a + attrText(title[0]))
+  if (description) text = text.replace(/(<meta (?:property="og:description"|name="twitter:description"|name="description") content=")[^"]*/g, (_, a) => a + attrText(description[0]))
+  return text
+}
+function seoArabic(text) {
+  const known = JSON.parse(text).text, end = text.lastIndexOf('"\n }\n}')
+  if (end < 0) throw Error('ar.json does not end as expected')
+  const add = Object.values(seo).flatMap(p => Object.values(p)).filter(([en]) => !(en in known)).map(([en, ar]) => ',\n  ' + JSON.stringify(en) + ': ' + JSON.stringify(ar)).join('')
+  return text.slice(0, end + 1) + add + text.slice(end + 1)
+}
+for (const f of Object.keys(seo)) if (!fs.existsSync(f)) throw Error('seo.json: no page ' + f)
+
 for (const f of [...htmlIn('.'), ...htmlIn('guides'), ...htmlIn('ar'), ...htmlIn('ar/guides')])
-  write(f, structured(addresses(catalogs(releaseData(read(f)), f.startsWith('ar/')))))
-write('README.md', releaseData(read('README.md')))
-write('i18n/ar.json', arJson(read('i18n/ar.json')))
+  write(f, head(structured(addresses(catalogs(releaseData(read(f)), f.startsWith('ar/')), f)), f))
+write('README.md', addresses(releaseData(read('README.md'))))
+write('i18n/ar.json', seoArabic(pageLinks(arJson(read('i18n/ar.json')))))
 JSON.parse(read('i18n/ar.json'))
 write('sitemap.xml', addresses(read('sitemap.xml')))
 
-// ---- 4. files for AI apps
+// ---- 5. files for AI apps
 const summary = `# A-M-T Revit MCP (Architectural Modeling Toolkit)
 
 > A free Revit add-in with a local MCP server. An architecture or engineering office teaches A-M-T its own workflow steps, saves its own tools, and lets an AI app run them inside the open model. It also has a read-only CODE CHECK for Saudi, Egyptian and international rules, in English and Arabic.

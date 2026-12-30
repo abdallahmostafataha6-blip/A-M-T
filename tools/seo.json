@@ -1,0 +1,65 @@
+{
+ "mcp.html": {
+  "title": ["A-M-T Revit MCP · {revit} Revit tools, {all} operations in {apps} apps", "A-M-T Revit MCP · {revit} أداة لـ Revit و{all} عملية في {apps} برامج"],
+  "description": ["Connect Claude and other AI apps to Revit with A-M-T MCP. Teach it your office's workflow, save your own tools, preview changes, and search every operation with its inputs.", "وصّل Claude وتطبيقات الذكاء الاصطناعي بـ Revit عن طريق A-M-T MCP. علّمه طريقة شغل مكتبك، واحفظ أدواتك، وعاين التعديلات، وابحث في كل العمليات ومدخلاتها."]
+ },
+ "code-check.html": {
+  "title": ["Revit CODE CHECK · Saudi, Egyptian and IBC rules | A-M-T", "فحص الكود في Revit · السعودي والمصري وIBC | A-M-T"],
+  "description": ["Check a Revit model against {rules} Saudi, Egyptian and international rule records. Search every rule, read the findings and run CODE CHECK through MCP. Read only.", "افحص موديل Revit على {rules} سجل قواعد من الكود السعودي والمصري والدولي. ابحث في كل قاعدة، وافهم النتائج، وشغّل CODE CHECK عن طريق MCP. قراءة فقط."]
+ },
+ "contact.html": {
+  "description": ["Contact Abdallah Mostafa, the developer of the A-M-T Revit add-in and MCP server, by phone, email or LinkedIn for questions, feedback and collaboration.", "تواصل مع عبدالله مصطفى، مطوّر إضافة A-M-T لـ Revit وخادم MCP، بالتليفون أو الإيميل أو LinkedIn للأسئلة والملاحظات والتعاون."]
+ },
+ "gallery.html": {
+  "description": ["Screenshots of A-M-T inside Revit: curtain wall sheets, dimensions, room finishes, printing, CODE CHECK reports, MCP Host and saved tools.", "صور A-M-T من جوه Revit: لوحات الحوائط الساترة، والأبعاد، وتشطيبات الغرف، والطباعة، وتقارير CODE CHECK، وMCP Host، والأدوات المحفوظة."]
+ },
+ "guides/code-check.html": { "title": ["How to run a building code check in Revit | A-M-T CODE CHECK", "إزاي تفحص الكود في Revit | A-M-T CODE CHECK"] },
+ "guides/column-dims.html": { "title": ["Dimension columns to grids in Revit | A-M-T Column Dims", "أبعاد الأعمدة للمحاور في Revit | A-M-T Column Dims"] },
+ "guides/create-sheets.html": { "title": ["Create Revit sheets and place views in bulk | A-M-T", "إنشاء Sheets في Revit ووضع الـ Views عليها | A-M-T"] },
+ "guides/create-threshold.html": {
+  "title": ["Create door thresholds automatically in Revit | A-M-T", "إنشاء عتبات الأبواب تلقائيًا في Revit | A-M-T"],
+  "description": ["Create threshold floors under Revit doors with A-M-T Create Threshold. Choose the floor type, the minimum door width and the scope. Doors that already have one are skipped.", "أنشئ أرضيات العتبات تحت أبواب Revit باستخدام Create Threshold من A-M-T. اختار نوع الأرضية وأقل عرض للباب والنطاق. الأبواب اللي تحتها أرضية بتتساب."]
+ },
+ "guides/curtain-wall.html": {
+  "title": ["Curtain wall plans, elevations and sheets in Revit | A-M-T", "مساقط وواجهات ولوحات الحوائط الساترة في Revit | A-M-T"],
+  "description": ["Generate plans, elevations, sections and a sheet for each curtain wall type in Revit with A-M-T Curtain Wall. Linked curtain walls can be included.", "أنشئ المساقط والواجهات والقطاعات واللوحات لأنواع الحوائط الساترة في Revit باستخدام Curtain Wall من A-M-T، وممكن تضم الحوائط من الموديلات المرتبطة."]
+ },
+ "guides/cw-types.html": {
+  "title": ["Create curtain wall types by size in Revit | A-M-T CW Types", "إنشاء أنواع الحوائط الساترة بالمقاس في Revit | A-M-T"],
+  "description": ["Group Revit curtain walls by length and height, and create and assign a separate type for each group with A-M-T CW Types. Existing types are left unchanged.", "جمّع الحوائط الساترة في Revit بالطول والارتفاع، وأنشئ نوع مستقل لكل مجموعة باستخدام CW Types من A-M-T. الأنواع الموجودة بتفضل زي ما هي."]
+ },
+ "guides/dims-ex-in.html": { "title": ["Automatic interior and exterior dimensions in Revit | A-M-T", "أبعاد داخلية وخارجية تلقائية في Revit | A-M-T"] },
+ "guides/finishes-by-room.html": {
+  "title": ["Create floors and ceilings by room in Revit | A-M-T", "إنشاء الأرضيات والأسقف حسب الغرف في Revit | A-M-T"],
+  "description": ["Create floors, ceilings and cove-light details for chosen Revit rooms with A-M-T Finishes by Room. Set the types, heights and offsets in one workflow.", "أنشئ الأرضيات والأسقف وتفاصيل الإضاءة المخفية لغرف Revit المختارة باستخدام Finishes by Room من A-M-T. حدد الأنواع والارتفاعات والإزاحات مرة واحدة."]
+ },
+ "guides/installation.html": { "title": ["Install A-M-T for Revit 2023 to 2027 | Installation guide", "تثبيت A-M-T على Revit من 2023 إلى 2027 | دليل التثبيت"] },
+ "guides/join-in-views.html": { "title": ["Join geometry in several Revit views at once | A-M-T", "وصل العناصر في عدة Views مرة واحدة في Revit | A-M-T"] },
+ "guides/language.html": {
+  "title": ["Switch the A-M-T Revit add-in to Arabic or English", "تحويل واجهة A-M-T في Revit للعربي أو الإنجليزي"],
+  "description": ["Switch the A-M-T ribbon, dialogs and messages in Revit between English and Arabic. Restart Revit to refresh the ribbon text.", "حوّل شريط A-M-T ونوافذه ورسائله في Revit بين العربي والإنجليزي. أعد تشغيل Revit عشان نص الشريط يتحدث."]
+ },
+ "guides/master-and-parts.html": {
+  "title": ["Split large Revit floor plans into part plans | A-M-T", "تقسيم المساقط الكبيرة لأجزاء في Revit | A-M-T"],
+  "description": ["Create an overall master floor plan and its PART views in Revit with A-M-T Master & Parts. Choose source plans by template and scale, and set the names and scope boxes.", "أنشئ مسقط رئيسي (Master) وأجزاءه (PART) في Revit باستخدام Master & Parts من A-M-T. اختار المساقط بالـ Template والمقياس، وحدد الأسماء والـ Scope Boxes."]
+ },
+ "guides/mcp-host.html": { "title": ["Connect Claude and other AI apps to Revit | A-M-T MCP Host", "توصيل Claude وتطبيقات الذكاء الاصطناعي بـ Revit | A-M-T"] },
+ "guides/numbering-with-line.html": { "title": ["Number Revit elements along a line | A-M-T", "ترقيم عناصر Revit بترتيب خط مرسوم | A-M-T"] },
+ "guides/print.html": {
+  "title": ["Export Revit sheets to PDF and DWG in bulk | A-M-T Print", "تصدير لوحات Revit إلى PDF وDWG مرة واحدة | A-M-T Print"],
+  "description": ["Export the Revit sheets and views you select to PDF and DWG with A-M-T Print: choose the sheets, set the formats, then pick the output folder.", "صدّر لوحات ومشاهد Revit اللي تختارها إلى PDF وDWG باستخدام Print من A-M-T: اختار اللوحات، وحدد الصيغ، وبعدها فولدر الحفظ."]
+ },
+ "guides/rename.html": { "title": ["Find and replace parameter values in Revit | A-M-T Rename", "بحث واستبدال في قيم الباراميتر في Revit | A-M-T Rename"] },
+ "guides/renumber.html": { "title": ["Renumber Revit elements and sheets | A-M-T Renumber", "إعادة ترقيم عناصر ولوحات Revit | A-M-T Renumber"] },
+ "guides/room-finish.html": { "title": ["Fill room finish parameters in Revit | A-M-T Room Finish", "ملء بيانات تشطيب الغرف في Revit | A-M-T Room Finish"] },
+ "guides/room-spot-elevation.html": { "title": ["Add spot elevations to every room in Revit | A-M-T", "إضافة Spot Elevation لكل غرفة في Revit | A-M-T"] },
+ "guides/snap-walls-to-grid.html": { "title": ["Align Revit walls to grids | A-M-T Snap Walls to Grid", "محاذاة حوائط Revit مع المحاور | A-M-T Snap Walls to Grid"] },
+ "guides/tap-coloring.html": {
+  "title": ["Color open document tabs in Revit | A-M-T TAP Coloring", "تلوين تبويبات الملفات المفتوحة في Revit | A-M-T"],
+  "description": ["Group and color the tabs of open Revit documents by their order with A-M-T TAP Coloring, so it is easier to tell the open files apart.", "جمّع تبويبات ملفات Revit المفتوحة ولوّنها حسب ترتيبها باستخدام TAP Coloring من A-M-T، عشان تفرّق بين الملفات بسهولة."]
+ },
+ "guides/wall-finish-by-rooms.html": { "title": ["Create wall finishes by room in Revit | A-M-T", "إنشاء تشطيب الحوائط حسب الغرف في Revit | A-M-T"] },
+ "guides/walls-from-cad.html": { "title": ["Create Revit walls from a CAD drawing | A-M-T Walls From CAD", "إنشاء حوائط Revit من رسمة CAD | A-M-T Walls From CAD"] },
+ "guides/walls-structure.html": { "title": ["Fit architectural walls to the structure in Revit | A-M-T", "ضبط الحوائط المعمارية على الإنشائي في Revit | A-M-T"] },
+ "guides/wet-area-views.html": { "title": ["Wet area callouts, elevations and sheets in Revit | A-M-T", "تفاصيل وواجهات ولوحات المناطق الرطبة في Revit | A-M-T"] }
+}
