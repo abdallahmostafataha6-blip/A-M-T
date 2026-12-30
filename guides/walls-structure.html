@@ -3,7 +3,7 @@
   <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
-<title>Walls ↔ Structure Guide | A-M-T Revit Toolkit</title>
+<title>Fit architectural walls to the structure in Revit | A-M-T</title>
 <meta name="description" content="Make architectural walls follow the structural model with A-M-T Walls ↔ Structure: walls stop at columns, and their top and base follow slabs, beams and foundations."/>
 <meta name="robots" content="index, follow"/><meta name="theme-color" content="#0d0c0b"/>
 <style>
@@ -13,7 +13,7 @@
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="Walls ↔ Structure Guide | A-M-T Revit Toolkit">
+  <meta property="og:title" content="Fit architectural walls to the structure in Revit | A-M-T">
   <meta property="og:description" content="Architectural walls follow the structure: columns, slabs, beams and drop panels.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/guides/walls-structure">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Walls ↔ Structure Guide | A-M-T Revit Toolkit">
+  <meta name="twitter:title" content="Fit architectural walls to the structure in Revit | A-M-T">
   <meta name="twitter:description" content="Architectural walls follow the structure: columns, slabs, beams and drop panels.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 
@@ -55,7 +55,7 @@ html{scroll-padding-top:90px}
 <style>.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.field{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px}.field h3{color:var(--cyan);margin:0 0 6px}.field p{margin:0}@media(max-width:760px){.field-grid{grid-template-columns:1fr}}</style>
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 </head><body>
-<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a><a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/walls-structure.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/walls-structure.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
+<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features">Features</a><a href="/tools">Tools</a><a href="/mcp">MCP</a><a href="/code-check">CODE CHECK</a><a href="/gallery">Gallery</a><a href="/documentation">Documentation</a><a href="/download">Download</a><a href="/contact">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/walls-structure" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/walls-structure" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
 <main class="container"><section class="hero"><div class="eyebrow">A-M-T Command Guide · 22</div><h1>Walls ↔ Structure</h1><p>Architectural walls follow the structural model: they stop at columns and structural walls, and their top and base meet the slabs, beams, drop panels and foundations.</p><span class="pill">Structural link or this model</span><span class="pill">Columns, slabs and beams</span><span class="pill">Preview with selection</span></section>
 <section class="section"><div class="panel"><h2>How the command works</h2><p>Open Walls ↔ Structure, choose which walls to check, set the maximum top and base extension and click <b>Preview</b>. The walls in the list are selected in the model so you can see them; <b>Run</b> applies the changes.</p><div class="steps"><div class="step"><b>01 · Choose the walls</b>Selected, Current view, Choose views or Whole project.</div><div class="step"><b>02 · Set the limits</b>Max. top extension (1000 mm by default) and max. base extension (300 mm by default).</div><div class="step"><b>03 · Preview &amp; run</b>Every wall with what changes, its base and top now and after. Walls with a problem are marked.</div></div></div></section>
 <section class="section"><h2>The Walls ↔ Structure window</h2><div class="field-grid">
@@ -71,7 +71,7 @@ html{scroll-padding-top:90px}
 <div class="field"><h3>Not changed</h3><p>A wall that is fully inside the structure, or one with a door or window inside a column, is listed and left as it is.</p></div>
 <div class="field"><h3>Result</h3><p>Walls checked, changed, split at columns and with an edited profile, and how many still need attention.</p></div>
 </div></section>
-<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Link the structural model, or have the structural elements in this model.</li><li>Start with a small scope such as the current view.</li><li>Review the walls marked with a problem in the list.</li></ul><a class="btn secondary" href="/tools.html">Back to All Tools</a></div></section></main>
-<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
+<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Link the structural model, or have the structural elements in this model.</li><li>Start with a small scope such as the current view.</li><li>Review the walls marked with a problem in the list.</li></ul><a class="btn secondary" href="/tools">Back to All Tools</a></div></section></main>
+<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog">Changelog</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
 <div class="lightbox" id="lightbox"><button aria-label="Close" type="button">×</button><img alt="Expanded screenshot" src=""/></div><script>const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');document.querySelectorAll('[data-zoom]').forEach(img=>img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('open')}));lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});</script><script src="/amt-release.js?v=312" defer></script><script src="/amt-zoom.js" defer></script>
 </body></html>

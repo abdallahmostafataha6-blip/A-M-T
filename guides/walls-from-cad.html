@@ -3,7 +3,7 @@
   <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
-<title>Walls From CAD Guide | A-M-T Revit Toolkit</title>
+<title>Create Revit walls from a CAD drawing | A-M-T Walls From CAD</title>
 <meta name="description" content="Create Revit walls from the parallel lines of a CAD layer with A-M-T Walls From CAD: thickness from the line pairs, walls joined only across door and window openings."/>
 <meta name="robots" content="index, follow"/><meta name="theme-color" content="#0d0c0b"/>
 <style>
@@ -13,7 +13,7 @@
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="Walls From CAD Guide | A-M-T Revit Toolkit">
+  <meta property="og:title" content="Create Revit walls from a CAD drawing | A-M-T Walls From CAD">
   <meta property="og:description" content="Revit walls from the parallel lines of a CAD layer.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/guides/walls-from-cad">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Walls From CAD Guide | A-M-T Revit Toolkit">
+  <meta name="twitter:title" content="Create Revit walls from a CAD drawing | A-M-T Walls From CAD">
   <meta name="twitter:description" content="Revit walls from the parallel lines of a CAD layer.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 
@@ -55,7 +55,7 @@ html{scroll-padding-top:90px}
 <style>.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.field{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px}.field h3{color:var(--cyan);margin:0 0 6px}.field p{margin:0}@media(max-width:760px){.field-grid{grid-template-columns:1fr}}</style>
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 </head><body>
-<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a><a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/walls-from-cad.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/walls-from-cad.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
+<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features">Features</a><a href="/tools">Tools</a><a href="/mcp">MCP</a><a href="/code-check">CODE CHECK</a><a href="/gallery">Gallery</a><a href="/documentation">Documentation</a><a href="/download">Download</a><a href="/contact">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/walls-from-cad" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/walls-from-cad" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
 <main class="container"><section class="hero"><div class="eyebrow">A-M-T Command Guide · 21</div><h1>Walls From CAD</h1><p>Model walls from the parallel lines of a wall layer in an imported or linked CAD drawing. The thickness comes from each pair of lines, and the walls are created on the level of the open plan.</p><span class="pill">CAD import or link</span><span class="pill">Thickness from line pairs</span><span class="pill">Doors and windows bridged</span></section>
 <section class="section"><div class="panel"><h2>How the command works</h2><p>Open a floor plan that shows the CAD drawing: its level is the base of the walls. Open Walls From CAD, choose the CAD file (when there are several) and the wall layer, then click <b>Preview</b> or <b>Run</b>.</p><div class="steps"><div class="step"><b>01 · Open the plan</b>The level of the open plan is the base of the new walls.</div><div class="step"><b>02 · Choose the layer</b>A layer with WALL in its name is chosen for you, and your last layer is remembered.</div><div class="step"><b>03 · Preview &amp; run</b>The preview groups the walls by thickness and type with their count and length. The new walls are selected after the run.</div></div></div></section>
 <section class="section"><h2>The Walls From CAD window</h2><div class="explain-row"><div class="visual"><figure class="large-figure"><img alt="Walls From CAD window with the CAD file and the wall layer" data-zoom loading="lazy" src="/Assets/Screenshots/28-Walls-From-CAD.png?v=312"/><figcaption>Walls From CAD — CAD file and wall layer</figcaption></figure></div><div class="panel screenshot-explanation"><h3>01 · CAD file</h3><p>Shown when there is more than one CAD drawing. Choosing another file reloads its layers.</p><h3>02 · Wall layer</h3><p>The layer that holds the wall lines. Every layer of the drawing is in the list.</p><h3>03 · Wall types and height</h3><p>Each thickness uses an existing basic wall type of the same thickness, or a new type named CAD-Wall-&lt;mm&gt;. The top of the walls is the level above, or 3000 mm when there is none.</p></div></div></section>
@@ -65,7 +65,7 @@ html{scroll-padding-top:90px}
 <div class="field"><h3>Never extended</h3><p>Walls are not extended past the lines, so the plan stays as the CAD drawing shows it.</p></div>
 <div class="field"><h3>Result</h3><p>Walls created, new wall types and openings the walls run through; walls that could not be created are listed.</p></div>
 </div></section>
-<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Clean the wall layer: walls should be drawn as pairs of parallel lines.</li><li>Draw the doors and windows in the CAD where a wall must run through an opening.</li><li>Check the preview: an odd thickness usually means a stray line on the layer.</li></ul><a class="btn secondary" href="/tools.html">Back to All Tools</a></div></section></main>
-<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
+<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Clean the wall layer: walls should be drawn as pairs of parallel lines.</li><li>Draw the doors and windows in the CAD where a wall must run through an opening.</li><li>Check the preview: an odd thickness usually means a stray line on the layer.</li></ul><a class="btn secondary" href="/tools">Back to All Tools</a></div></section></main>
+<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog">Changelog</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
 <div class="lightbox" id="lightbox"><button aria-label="Close" type="button">×</button><img alt="Expanded screenshot" src=""/></div><script>const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');document.querySelectorAll('[data-zoom]').forEach(img=>img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('open')}));lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});</script><script src="/amt-release.js?v=312" defer></script><script src="/amt-zoom.js" defer></script>
 </body></html>

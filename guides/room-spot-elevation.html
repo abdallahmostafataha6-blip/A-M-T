@@ -3,7 +3,7 @@
   <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
-<title>Room Spot Elevation Guide | A-M-T Revit Toolkit</title>
+<title>Add spot elevations to every room in Revit | A-M-T</title>
 <meta name="description" content="Place a spot elevation on the floor of every room, right under the room tag and clear of other annotations, on several Revit plans at once with A-M-T Room Spot Elevation."/>
 <meta name="robots" content="index, follow"/><meta name="theme-color" content="#0d0c0b"/>
 <style>
@@ -13,7 +13,7 @@
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="Room Spot Elevation Guide | A-M-T Revit Toolkit">
+  <meta property="og:title" content="Add spot elevations to every room in Revit | A-M-T">
   <meta property="og:description" content="A spot elevation on the floor of every room, right under the room tag.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/guides/room-spot-elevation">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Room Spot Elevation Guide | A-M-T Revit Toolkit">
+  <meta name="twitter:title" content="Add spot elevations to every room in Revit | A-M-T">
   <meta name="twitter:description" content="A spot elevation on the floor of every room, right under the room tag.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 
@@ -55,7 +55,7 @@ html{scroll-padding-top:90px}
 <style>.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.field{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px}.field h3{color:var(--cyan);margin:0 0 6px}.field p{margin:0}@media(max-width:760px){.field-grid{grid-template-columns:1fr}}</style>
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 </head><body>
-<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a><a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/room-spot-elevation.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/room-spot-elevation.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
+<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features">Features</a><a href="/tools">Tools</a><a href="/mcp">MCP</a><a href="/code-check">CODE CHECK</a><a href="/gallery">Gallery</a><a href="/documentation">Documentation</a><a href="/download">Download</a><a href="/contact">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/room-spot-elevation" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/room-spot-elevation" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
 <main class="container"><section class="hero"><div class="eyebrow">A-M-T Command Guide · 20</div><h1>Room Spot Elevation</h1><p>A spot elevation on the floor of every room, placed right under the room tag and clear of tags, dimensions, texts and other spots. Run it on several plans at once.</p><span class="pill">Several plans at once</span><span class="pill">Under the room tag</span><span class="pill">Clear of other annotations</span></section>
 <section class="section"><div class="panel"><h2>How the command works</h2><p>Open Room Spot Elevation, choose the spot elevation type, tick the plans and click <b>Preview</b> or <b>Run</b>. The preview lists every room with the floor it is measured on and where its spot goes.</p><div class="steps"><div class="step"><b>01 · Choose the type</b>Any spot elevation type of the project. Your last choice is kept.</div><div class="step"><b>02 · Choose the plans</b>Search the list of floor plans, or press Current view to keep only the open plan.</div><div class="step"><b>03 · Preview &amp; run</b>Skipped rooms are marked with the reason. A message gives the spots placed, moved, replaced and skipped.</div></div></div></section>
 <section class="section"><h2>The Room Spot Elevation window</h2><div class="explain-row"><div class="visual"><figure class="large-figure"><img alt="Room Spot Elevation window with the spot type and the list of plans" data-zoom loading="lazy" src="/Assets/Screenshots/30-Room-Spot-Elevation.png?v=312"/><figcaption>Room Spot Elevation — spot type and plans</figcaption></figure></div><div class="panel screenshot-explanation"><h3>01 · Spot elevation type</h3><p>Choose the spot elevation type to place. The list shows every spot elevation type of the project.</p><h3>02 · Plans</h3><p>Tick the floor plans to work on. The open plan is ticked when the window opens. <b>Current view</b> keeps only the open plan; <b>Clear</b> removes every tick.</p><h3>03 · Where the spot goes</h3><p>The spot is placed on the floor shown in the view under the room, right under the room tag. If that place is taken, it moves to the nearest free place. A room with no tag gets its spot at the room point.</p></div></div></section>
@@ -65,7 +65,7 @@ html{scroll-padding-top:90px}
 <div class="field"><h3>Skipped rooms</h3><p>A room is skipped when no floor is shown under it in the view, or when there is no free place near its tag.</p></div>
 <div class="field"><h3>Result</h3><p>Spots placed (and how many moved to a free place), replaced and skipped, with the reason for every skipped room.</p></div>
 </div></section>
-<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Show the floors in the plans: the spot is measured on the floor element.</li><li>Tag the rooms first so the spots sit right under the tags.</li><li>Run on one plan first, check the result, then run on the rest.</li></ul><a class="btn secondary" href="/tools.html">Back to All Tools</a></div></section></main>
-<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
+<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Show the floors in the plans: the spot is measured on the floor element.</li><li>Tag the rooms first so the spots sit right under the tags.</li><li>Run on one plan first, check the result, then run on the rest.</li></ul><a class="btn secondary" href="/tools">Back to All Tools</a></div></section></main>
+<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog">Changelog</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
 <div class="lightbox" id="lightbox"><button aria-label="Close" type="button">×</button><img alt="Expanded screenshot" src=""/></div><script>const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');document.querySelectorAll('[data-zoom]').forEach(img=>img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('open')}));lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});</script><script src="/amt-release.js?v=312" defer></script><script src="/amt-zoom.js" defer></script>
 </body></html>

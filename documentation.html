@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="Installation help, the A-M-T quick guide, and 24 individual Revit command guides.">
 <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","softwareVersion":"3.1.4","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":["A-M-T Revit MCP","A-M-T Revit Plugin"],"applicationCategory":"DesignApplication","description":"A free Revit add-in with a local MCP server. An office teaches A-M-T its own workflow, saves its own tools and lets an AI app run them in the open Revit model. It includes a read-only CODE CHECK for Saudi, Egyptian and international rules.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","softwareVersion":"3.1.4","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1","featureList":["Teach a workflow step by explaining it or by doing it in Revit","Save your own tools and run them again","MCP server with 263 operations for 9 apps, 70 of them for Revit","Short tool list that uses fewer tokens","CODE CHECK with 369 rule records","Revit ribbon tools for modeling, dimensions, sheets, finishes and export"]}
 </script>
 <style>
 :root{
@@ -388,9 +388,9 @@ html{scroll-padding-top:90px}
 </head><body><header><div class="container"><nav>
 <a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" alt="A-M-T Logo"><span>A-M-T</span></a>
 <div class="navlinks">
-<a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a>
-<a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a>
-</div><div class="language-switch" role="group" aria-label="Language"><a href="/documentation.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/documentation.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
+<a href="/">Home</a><a href="/features">Features</a><a href="/tools">Tools</a><a href="/mcp">MCP</a><a href="/code-check">CODE CHECK</a>
+<a href="/gallery">Gallery</a><a href="/documentation">Documentation</a><a href="/download">Download</a><a href="/contact">Contact</a>
+</div><div class="language-switch" role="group" aria-label="Language"><a href="/documentation" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/documentation" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
 <main>
   <section class="docs-hero container">
     <span class="eyebrow">A-M-T Knowledge Center</span>
@@ -401,7 +401,7 @@ html{scroll-padding-top:90px}
       <div class="docs-stat"><strong data-amt="version">3.1.4</strong><span>Documented toolkit version</span></div>
       <div class="docs-stat"><strong>PDF + Online</strong><span>Guides and installation help</span></div>
     </div>
-  </section><div class="ref container"><div class="ref-panel"><span class="ref-tag">A-M-T / 3.1.2</span><h2>Engineering tools in 3.1.2</h2><p class="ref-notice">Manual installation required for 3.1.4. Download the ZIP, extract it and run setup. Select A-M-T MCP separately from the Revit tools.</p><div class="ref-links"><a href="/mcp.html">Explore MCP</a><a href="/code-check.html">Explore CODE CHECK</a></div></div></div>
+  </section><div class="ref container"><div class="ref-panel"><span class="ref-tag">A-M-T / 3.1.2</span><h2>Engineering tools in 3.1.2</h2><p class="ref-notice">Manual installation required for 3.1.4. Download the ZIP, extract it and run setup. Select A-M-T MCP separately from the Revit tools.</p><div class="ref-links"><a href="/mcp">Explore MCP</a><a href="/code-check">Explore CODE CHECK</a></div></div></div>
 
   <section class="section container">
     <div class="docs-section-head">
@@ -426,7 +426,7 @@ html{scroll-padding-top:90px}
         <div class="doc-icon">⌘</div>
         <h3>Online Installation Guide</h3>
         <p>Read the installation instructions as a text document directly from the project documentation.</p>
-        <a href="/guides/installation.html">Read Online Guide →</a>
+        <a href="/guides/installation">Read Online Guide →</a>
       </article>
       <article class="docs-primary-card">
         <div class="doc-icon">▦</div>
@@ -449,30 +449,30 @@ html{scroll-padding-top:90px}
         <a class="btn" href="#command-guide-links">Browse All 24 Online Guides</a>
       </div>
       <div class="docs-command-list" id="command-guide-links">
-<a href="/guides/renumber.html">Renumber</a>
-<a href="/guides/create-sheets.html">Create Sheets</a>
-<a href="/guides/wet-area-views.html">Wet Area Views</a>
-<a href="/guides/curtain-wall.html">Curtain Wall</a>
-<a href="/guides/master-and-parts.html">Master &amp; Parts</a>
-<a href="/guides/snap-walls-to-grid.html">Snap Walls to Grid</a>
-<a href="/guides/cw-types.html">CW Types</a>
-<a href="/guides/join-in-views.html">Join in Views</a>
-<a href="/guides/dims-ex-in.html">DIMS EX&amp;IN</a>
-<a href="/guides/print.html">Print</a>
-<a href="/guides/column-dims.html">Column Dims</a>
-<a href="/guides/finishes-by-room.html">Finishes by Room</a>
-<a href="/guides/room-finish.html">Room Finish</a>
-<a href="/guides/create-threshold.html">Create Threshold</a>
-<a href="/guides/language.html">Language</a>
-<a href="/guides/tap-coloring.html">TAP Coloring</a>
-<a href="/guides/mcp-host.html">MCP Host</a>
-<a href="/guides/rename.html">Rename</a>
-<a href="/guides/numbering-with-line.html">Numbering With Line</a>
-<a href="/guides/room-spot-elevation.html">Room Spot Elevation</a>
-<a href="/guides/walls-from-cad.html">Walls From CAD</a>
-<a href="/guides/walls-structure.html">Walls ↔ Structure</a>
-<a href="/guides/wall-finish-by-rooms.html">Wall Finish by Rooms</a>
-<a href="/guides/code-check.html">CODE CHECK</a>
+<a href="/guides/renumber">Renumber</a>
+<a href="/guides/create-sheets">Create Sheets</a>
+<a href="/guides/wet-area-views">Wet Area Views</a>
+<a href="/guides/curtain-wall">Curtain Wall</a>
+<a href="/guides/master-and-parts">Master &amp; Parts</a>
+<a href="/guides/snap-walls-to-grid">Snap Walls to Grid</a>
+<a href="/guides/cw-types">CW Types</a>
+<a href="/guides/join-in-views">Join in Views</a>
+<a href="/guides/dims-ex-in">DIMS EX&amp;IN</a>
+<a href="/guides/print">Print</a>
+<a href="/guides/column-dims">Column Dims</a>
+<a href="/guides/finishes-by-room">Finishes by Room</a>
+<a href="/guides/room-finish">Room Finish</a>
+<a href="/guides/create-threshold">Create Threshold</a>
+<a href="/guides/language">Language</a>
+<a href="/guides/tap-coloring">TAP Coloring</a>
+<a href="/guides/mcp-host">MCP Host</a>
+<a href="/guides/rename">Rename</a>
+<a href="/guides/numbering-with-line">Numbering With Line</a>
+<a href="/guides/room-spot-elevation">Room Spot Elevation</a>
+<a href="/guides/walls-from-cad">Walls From CAD</a>
+<a href="/guides/walls-structure">Walls ↔ Structure</a>
+<a href="/guides/wall-finish-by-rooms">Wall Finish by Rooms</a>
+<a href="/guides/code-check">CODE CHECK</a>
 </div>
       <p class="docs-note">Open the Command Guides collection above to access the individual PDF files.</p>
     </div>
@@ -509,7 +509,7 @@ html{scroll-padding-top:90px}
       <h2>Need the latest A-M-T release?</h2>
       <p>Visit the official releases page to download the current version.</p>
       <a class="btn" href="https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest" target="_blank" rel="noopener">Download A-M-T</a>
-      <a class="btn secondary" href="/tools.html">Explore All Tools</a>
+      <a class="btn secondary" href="/tools">Explore All Tools</a>
     </div>
   </section>
 </main>
@@ -518,7 +518,7 @@ html{scroll-padding-top:90px}
     <strong>A-M-T — Model. Document. Automate.</strong>
     <p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p>
     <p>© 2026 A-M-T. All rights reserved.</p>
-  <p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div>
+  <p class="footer-links"><a href="/changelog">Changelog</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div>
 </footer>
 <script>
 (() => {

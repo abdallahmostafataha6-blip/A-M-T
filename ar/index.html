@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="A-M-T إضافة مجانية لـ Revit ومعاها MCP. مكتبك يعلّمها طريقة شغله، ويبني أدواته، ويشغّلها جوه الموديل. ومعاها CODE CHECK للكود السعودي والمصري والدولي.">
 <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":"A-M-T Revit Plugin","applicationCategory":"DesignApplication","description":"A free Revit add-in with 24 tools for modeling, documentation, finishes and code checking, and a local MCP server that lets AI apps read, check and change Revit models safely.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","softwareVersion":"3.1.4","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A-M-T — Architectural Modeling Toolkit","alternateName":["A-M-T Revit MCP","A-M-T Revit Plugin"],"applicationCategory":"DesignApplication","description":"A free Revit add-in with a local MCP server. An office teaches A-M-T its own workflow, saves its own tools and lets an AI app run them in the open Revit model. It includes a read-only CODE CHECK for Saudi, Egyptian and international rules.","url":"https://a-m-t-tools.pages.dev/","author":{"@type":"Person","name":"Abdallah Mostafa"},"downloadUrl":"https://github.com/abdallahmostafataha6-blip/A-M-T/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"softwareRequirements":"Autodesk Revit 2023, 2024, 2025, 2026 or 2027","operatingSystem":"Windows 10, Windows 11","softwareVersion":"3.1.4","image":"https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1","featureList":["Teach a workflow step by explaining it or by doing it in Revit","Save your own tools and run them again","MCP server with 263 operations for 9 apps, 70 of them for Revit","Short tool list that uses fewer tokens","CODE CHECK with 369 rule records","Revit ribbon tools for modeling, dimensions, sheets, finishes and export"]}
 </script>
 <style>
 :root{
@@ -421,20 +421,20 @@ html{scroll-padding-top:90px}
 </head><body><header><div class="container"><nav>
 <a class="brand" href="/ar/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" alt="شعار A-M-T"><span>A-M-T</span></a>
 <div class="navlinks">
-<a href="/ar/">الرئيسية</a><a href="/ar/features.html">المميزات</a><a href="/ar/tools.html">الأدوات</a><a href="/ar/mcp.html">MCP</a><a href="/ar/code-check.html">CODE CHECK</a>
-<a href="/ar/gallery.html">المعرض</a><a href="/ar/documentation.html">التوثيق</a><a href="/ar/download.html">تحميل</a><a href="/ar/contact.html">تواصل معنا</a>
+<a href="/ar/">الرئيسية</a><a href="/ar/features">المميزات</a><a href="/ar/tools">الأدوات</a><a href="/ar/mcp">MCP</a><a href="/ar/code-check">CODE CHECK</a>
+<a href="/ar/gallery">المعرض</a><a href="/ar/documentation">التوثيق</a><a href="/ar/download">تحميل</a><a href="/ar/contact">تواصل معنا</a>
 </div><div class="language-switch" role="group" aria-label="اللغة"><a href="/" hreflang="en" lang="en">EN</a><span aria-hidden="true">|</span><a href="/ar/" hreflang="ar" class="active" aria-current="true">عربي</a></div></nav></div></header>
 <main>
   <section class="hero container">
-    <div class="amt-hub"><img class="hero-banner" src="/Assets/A-M-T-Website-Hero.png?v=amt-mark-1" alt="A-M-T MCP وCODE CHECK لنماذج المباني متعددة التخصصات"><a href="/ar/mcp.html" aria-label="MCP"></a><a href="/ar/code-check.html" aria-label="CODE CHECK"></a></div>
+    <div class="amt-hub"><img class="hero-banner" src="/Assets/A-M-T-Website-Hero.png?v=amt-mark-1" alt="A-M-T MCP وCODE CHECK لنماذج المباني متعددة التخصصات"><a href="/ar/mcp" aria-label="MCP"></a><a href="/ar/code-check" aria-label="CODE CHECK"></a></div>
     <h1>ابنِ مهندس مكتبك</h1>
     <p>كل مكتب ليه طريقته. علّم A-M-T طريقتك إنت، وهو يشغّل خطواتك على المشروع الجديد جوه Revit. وإنت تراجع وتعتمد.</p>
     <div class="hero-actions">
       <a class="btn secondary" href="#workflow">شوف بيتعلم إزاي</a>
       <a class="btn secondary" href="#examples">جرّب الأمثلة السبعة</a>
       <a class="btn secondary" href="https://github.com/abdallahmostafataha6-blip/A-M-T" target="_blank" rel="noopener noreferrer">عرض المشروع على GitHub ↗</a>
-      <a class="btn" href="/ar/download.html">تحميل ZIP لإصدار 3.1.4</a>
-      <a class="btn secondary" href="/ar/tools.html">استكشف الأدوات الـ24</a>
+      <a class="btn" href="/ar/download">تحميل ZIP لإصدار 3.1.4</a>
+      <a class="btn secondary" href="/ar/tools">استكشف الأدوات الـ24</a>
     </div>
   </section>
 
@@ -457,8 +457,8 @@ html{scroll-padding-top:90px}
 </section>
 <section class="section container wf-two">
 <div class="intro-grid">
-<div class="intro-panel"><span class="section-kicker">٠٢ · Saved Tools</span><h2>ابنِ أدواتك بنفسك</h2><p>مش لاقي الأداة اللي محتاجها؟ اطلبها بالكلام. ولما تنجح، احفظها بالاسم اللي يعجبك وشغّلها تاني، من غير ما الـ AI يكتب الكود من الأول.</p><a class="text-link" href="/ar/mcp.html#save-tools">الأدوات المحفوظة بتشتغل إزاي</a></div>
-<div class="intro-panel"><span class="section-kicker">٠٣ · توكنز أقل</span><h2>أدوات قليلة قدام الـ AI</h2><p>الـ AI بيشوف ست عمليات أساسية لـ Revit وكام أداة مساعدة، مش الـ 70 كلهم. والباقي بيدوّر عليه وقت الحاجة بس، فالتوكنز تروح لشغلك مش لقراية وصف الأدوات.</p><a class="text-link" href="/ar/mcp.html#tokens">القايمة القصيرة بتشتغل إزاي</a></div>
+<div class="intro-panel"><span class="section-kicker">٠٢ · Saved Tools</span><h2>ابنِ أدواتك بنفسك</h2><p>مش لاقي الأداة اللي محتاجها؟ اطلبها بالكلام. ولما تنجح، احفظها بالاسم اللي يعجبك وشغّلها تاني، من غير ما الـ AI يكتب الكود من الأول.</p><a class="text-link" href="/ar/mcp#save-tools">الأدوات المحفوظة بتشتغل إزاي</a></div>
+<div class="intro-panel"><span class="section-kicker">٠٣ · توكنز أقل</span><h2>أدوات قليلة قدام الـ AI</h2><p>الـ AI بيشوف ست عمليات أساسية لـ Revit وكام أداة مساعدة، مش الـ 70 كلهم. والباقي بيدوّر عليه وقت الحاجة بس، فالتوكنز تروح لشغلك مش لقراية وصف الأدوات.</p><a class="text-link" href="/ar/mcp#tokens">القايمة القصيرة بتشتغل إزاي</a></div>
 </div>
 </section>
 
@@ -476,7 +476,7 @@ html{scroll-padding-top:90px}
 <ol><li>ابدأ التسجيل على نسخة تجريبية. حط سلسلة أبعاد واحدة بإيدك، وبعدها وقّف التسجيل وراجع التغييرات.</li><li>حدّد المحاور المستخدمة والفتحات اللي لازم يتخطّاها. اطلب مسودة فيها اختبار يمنع تكرار الأبعاد.</li><li>اختبر المسودة على مشهد تاني. لو الاختبار فشل، تغييرات الخطوة بترجع. راجع النتيجة قبل اعتمادها ليك أو للمكتب.</li></ol>
 <div class="lab-example"><strong>جرّب الطلب ده</strong><p>ابدأ تسجيل طريقة وضع الأبعاد في المشهد التجريبي ده. استنى لحد ما أخلص، وبعدها اسألني اخترت أنهي مراجع وليه. جهّز مسودة خطوة قابلة للتكرار فيها اختبار للأبعاد المكررة، من غير تشغيل أو اعتماد.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
 <div class="lab-ops" dir="ltr"><code>amt_teach_watch</code><code>amt_workflow_save</code><code>amt_workflow_plan</code><code>amt_workflow_run</code></div>
-<a class="lab-link" href="/ar/mcp.html#learn">افتح دليل MCP</a>
+<a class="lab-link" href="/ar/mcp#learn">افتح دليل MCP</a>
 </article>
 <article id="project-memory" tabindex="-1">
 <div class="lab-meta"><span dir="ltr">02 / 07</span><strong>ذاكرة المشروع</strong></div>
@@ -484,7 +484,7 @@ html{scroll-padding-top:90px}
 <ol><li>افتح Project setup and progress من MCP Host. راجع بيانات المشروع واتفق على قائمة اللوحات قبل الحفظ.</li><li>اطلب اللوحات الناقصة والفحوصات المتبقية والخطوة الجاية. وصول اللوحة لـ90% معناه إنها اجتازت الفحوصات. اعتماد المهندس بيوصلها لـ100%.</li><li>راجع مين صاحب كل قرار. خلي اقتراحات المساعد مبدئية لحد ما المهندس يعتمدها.</li></ol>
 <div class="lab-example"><strong>جرّب الطلب ده</strong><p>اقرأ قائمة تسليم المشروع. لكل لوحة معمارية ناقصة، اعرض نسبة الإنجاز والفحص المتبقي والمهمة الجاية. افصل اللوحات المستنية اعتماد عن اللوحات اللي محتاجة شغل، من غير تعديل السجل.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
 <div class="lab-ops" dir="ltr"><code>amt_project_status</code><code>amt_project_setup</code></div>
-<a class="lab-link" href="/ar/mcp.html#learn">افتح دليل MCP</a>
+<a class="lab-link" href="/ar/mcp#learn">افتح دليل MCP</a>
 </article>
 <article id="saved-tools" tabindex="-1">
 <div class="lab-meta"><span dir="ltr">03 / 07</span><strong>الأدوات المحفوظة</strong></div>
@@ -492,7 +492,7 @@ html{scroll-padding-top:90px}
 <ol><li>راجع السكربت وخلي الدور وبادئة الترقيم مدخلات متغيرة عشان تعيد استخدام نفس المنطق.</li><li>بعد الموافقة، افتح Saved Tools في MCP Host لمراجعة الوصف وعدد مرات الاستخدام. السجلات المحمية مرتبطة بحساب ويندوز بتاعك.</li><li>راجع الأرقام الموجودة وعاين الترقيم المقترح. تقدر تعدّل الأداة المحفوظة أو تحذفها بشكل مستقل.</li></ol>
 <div class="lab-example"><strong>جرّب الطلب ده</strong><p>اعرض أدوات ترقيم الأبواب المحفوظة عندي. لو فيه أداة بتقبل الدور والبادئة، عاين الدور التاني بالبادئة D2-. اعرض الرقم القديم والمقترح وعلّم على التعارضات. توقف قبل التنفيذ.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
 <div class="lab-ops" dir="ltr"><code>amt_list_saved_tools</code><code>amt_save_tool</code><code>amt_run_saved_tool</code><code>amt_patch_tool</code><code>amt_delete_saved_tool</code></div>
-<a class="lab-link" href="/ar/mcp.html#save-tools">افتح دليل MCP</a>
+<a class="lab-link" href="/ar/mcp#save-tools">افتح دليل MCP</a>
 </article>
 <article id="extract-style" tabindex="-1">
 <div class="lab-meta"><span dir="ltr">04 / 07</span><strong>استخراج أسلوب المكتب</strong></div>
@@ -500,7 +500,7 @@ html{scroll-padding-top:90px}
 <ol><li>اختار annotation لإطارات اللوحات وقوالب المشاهد والمقاييس والوسوم والأبعاد. اختار model لأنواع الحوائط والتشطيبات والمناسيب والخامات.</li><li>مثلًا، لو 18 من 20 بلان بنفس المقياس، راجع الاتنين الباقيين قبل اقتراح معيار موحّد.</li><li>الاستخراج بيقرأ المشروع فقط. راجع القواعد اللي عايز تحفظها وحدّد إذا كانت ليك أو للمكتب كله.</li></ol>
 <div class="lab-example"><strong>جرّب الطلب ده</strong><p>اقرأ أسلوب التوثيق في المشروع المكتمل ده. جمّع البلانات حسب المقياس وقالب المشهد، واحسب تكرار كل مجموعة واعرض الاستثناءات. اقترح معيار من غير حفظ.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
 <div class="lab-ops" dir="ltr"><code>amt_extract_style</code><code>amt_project_setup</code></div>
-<a class="lab-link" href="/ar/mcp.html#learn">افتح دليل MCP</a>
+<a class="lab-link" href="/ar/mcp#learn">افتح دليل MCP</a>
 </article>
 <article id="dry-run" tabindex="-1">
 <div class="lab-meta"><span dir="ltr">05 / 07</span><strong>معاينة التغييرات</strong></div>
@@ -508,7 +508,7 @@ html{scroll-padding-top:90px}
 <ol><li>اقرأ معرّفات العناصر والقيم الحالية. احصر التعديل المقترح في الأبواب اللي خانة Comments فيها فاضية.</li><li>اطلب معاينة وتأكد من ظهور preview_rolled_back. راجع العناصر المتأثرة والتحذيرات وأي حذف لعناصر مرتبطة.</li><li>بعد الموافقة، استخدم نفس المدخلات برمز الخطة لمرة واحدة خلال 30 دقيقة. لو الموديل اتغيّر اعمل معاينة جديدة. اقرأ القيم بعد التنفيذ.</li></ol>
 <div class="lab-example"><strong>جرّب الطلب ده</strong><p>عاين كتابة «مراجعة الإكسسوارات» في Comments لأبواب الدور الأول اللي الخانة فيها فاضية. اعرض المعرّفات والقيم قبل وبعد والتحذيرات. ارجع عن التجربة واستنى موافقتي.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
 <div class="lab-ops" dir="ltr"><code>amt_query_elements</code><code>amt_batch_set_parameter</code></div>
-<a class="lab-link" href="/ar/mcp.html#preview">افتح دليل MCP</a>
+<a class="lab-link" href="/ar/mcp#preview">افتح دليل MCP</a>
 </article>
 <article id="ai-code-check" tabindex="-1">
 <div class="lab-meta"><span dir="ltr">06 / 07</span><strong>فحص الكود بالذكاء الاصطناعي</strong></div>
@@ -516,7 +516,7 @@ html{scroll-padding-top:90px}
 <ol><li>حدّد الكود واستخدام المبنى والأدوار والبنود. لو هتفحص عناصر خرسانية، اتأكد من إصدار الكود الإنشائي.</li><li>جمّع النتائج المتشابهة. قارن القيم الموجودة بالمطلوبة، وراجع معرّفات العناصر والبنود والمصادر وعلامات القواعد المبدئية.</li><li>افصل Review وNot checked عن Pass. اطلب البيانات الناقصة وحل مقترح، وخلي المهندس يراجع الأدلة قبل أي تعديل.</li></ol>
 <div class="lab-example"><strong>جرّب الطلب ده</strong><p>شغّل الفحص المعماري بالكود السعودي على الموديل السكني ده. جمّع النتائج حسب القاعدة واعرض المعرّفات والقيم المقاسة والمطلوبة والمصادر. افصل البنود اللي ما اتفحصتش واقترح خطوات المراجعة من غير تعديل الموديل.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
 <div class="lab-ops" dir="ltr"><code>amt_code_check</code><code>amt_get_job_result</code></div>
-<a class="lab-link" href="/ar/code-check.html#ai">استكشف CODE CHECK</a>
+<a class="lab-link" href="/ar/code-check#ai">استكشف CODE CHECK</a>
 </article>
 <article id="nine-apps" tabindex="-1">
 <div class="lab-meta"><span dir="ltr">07 / 07</span><strong>9 برامج · 263 عملية</strong></div>
@@ -524,7 +524,7 @@ html{scroll-padding-top:90px}
 <ol><li>اتأكد من موديل Revit وملف Excel وورقة العمل المفتوحة. راجع تطابق أسماء الأدوار وأنواع الأبواب في القائمتين.</li><li>احصر أبواب Revit حسب الدور والنوع. اقرأ النطاق المقابل في Excel وراجع التكرارات وقارن الإجماليات بنفس التقسيم.</li><li>راجع الفروق في المحادثة قبل الكتابة. لو وافقت بعد كده على تعديل Excel، احتفظ بالقيم القديمة عشان تقدر ترجعها.</li></ol>
 <div class="lab-example"><strong>جرّب الطلب ده</strong><p>اتأكد من الملفين الأول. قارن عدد أبواب Revit بالنطاق A2:C100 في ورقة Doors في Excel. طابق الدور والنوع واعرض الفروق والصفوف غير المتطابقة. سيب الملفين من غير تعديل.</p><button class="ref-copy" type="button" aria-live="polite">نسخ</button></div>
 <div class="lab-ops" dir="ltr"><code>amt_query_elements</code><code>excel_status</code><code>excel_read</code></div>
-<a class="lab-link" href="/ar/mcp.html#tools">ابحث في الـ263 عملية</a>
+<a class="lab-link" href="/ar/mcp#tools">ابحث في الـ263 عملية</a>
 </article></div></div>
 </section>
   <section class="section container">
@@ -545,7 +545,7 @@ html{scroll-padding-top:90px}
 <h2>جرّب طلب قراءة فقط</h2>
 <div class="ref-card">
 <p>احصر الأبواب لكل دور وحدّد اللي ملوش رقم واعرض المعرّفات قبل أي تعديل.</p><button class="ref-copy">نسخ</button></div>
-<div class="ref-links"><a href="/ar/mcp.html">استكشف MCP</a><a href="/ar/mcp.html#tools">استعرض ٧٠ أداة Revit</a><a href="/ar/mcp.html#learn">علّم المساعد خطواتك</a></div></div>
+<div class="ref-links"><a href="/ar/mcp">استكشف MCP</a><a href="/ar/mcp#tools">استعرض ٧٠ أداة Revit</a><a href="/ar/mcp#learn">علّم المساعد خطواتك</a></div></div>
 <img class="feature-image" loading="lazy" src="/Assets/Screenshots/21-MCP-Host-Status.png?v=312" alt="حالة اتصال MCP Host"></div>
 <p class="ref-notice">إصدار 3.1.4 محتاج تثبيت يدوي. نزّل ملف ZIP وفك الضغط وشغّل المثبّت. اختار A-M-T MCP بشكل مستقل عن أدوات Revit.</p>
 </section>
@@ -554,7 +554,7 @@ html{scroll-padding-top:90px}
 <div>
 <h2>راجع التصميم وتتبع كل ملاحظة</h2>
 <p>راجع المعماري والإنشائي والكهرباء والتكييف والصحي وجودة الموديل. ابحث في ٣٦٩ سجل وراجع المصادر وفرّق بين المخالفات والبيانات الناقصة.</p>
-<div class="ref-links"><a href="/ar/code-check.html">استكشف CODE CHECK</a><a href="/ar/code-check.html#sources">تصفّح القواعد</a></div></div>
+<div class="ref-links"><a href="/ar/code-check">استكشف CODE CHECK</a><a href="/ar/code-check#sources">تصفّح القواعد</a></div></div>
 <img class="feature-image" loading="lazy" src="/Assets/Screenshots/26-Code-Check-Results.png?v=312" alt="النتائج المجمعة في Revit"></div>
 </section></div>
 
@@ -569,7 +569,7 @@ html{scroll-padding-top:90px}
           <li>الحفاظ على اتساق أعمال التوثيق</li>
           <li>الوصول إلى الأدوات من شريط أدوات واحد مخصص</li>
         </ul>
-        <a class="text-link" href="/ar/features.html">اكتشف إمكانيات A-M-T ←</a>
+        <a class="text-link" href="/ar/features">اكتشف إمكانيات A-M-T ←</a>
       </div>
       <div>
         <img class="feature-image" src="/Assets/Screenshots/19-Curtain-Wall-Sheet.png" alt="أنواع الحوائط الساترة موثّقة على Sheet بواسطة A-M-T" loading="lazy">
@@ -589,19 +589,19 @@ html{scroll-padding-top:90px}
         <img src="/Assets/Screenshots/18-DIMS-EX-IN-Plan.png" alt="مسقط أفقي بأبعاد من DIMS EX&amp;IN" loading="lazy">
         <div class="showcase-copy">
 <h3>الأبعاد في تشغيل واحد</h3>
-<p>أبعاد داخلية وخارجية للمساقط والقطاعات والواجهات، تُقاس من أوجه الحوائط الحقيقية.</p><a href="/ar/guides/dims-ex-in.html">اقرأ الدليل ←</a></div>
+<p>أبعاد داخلية وخارجية للمساقط والقطاعات والواجهات، تُقاس من أوجه الحوائط الحقيقية.</p><a href="/ar/guides/dims-ex-in">اقرأ الدليل ←</a></div>
       </article>
       <article class="showcase-card">
         <img src="/Assets/Screenshots/26-Code-Check-Results.png?v=312" alt="نتائج CODE CHECK داخل Revit" loading="lazy">
         <div class="showcase-copy">
 <h3>CODE CHECK</h3>
-<p>راجع الموديل على الكود السعودي أو المصري أو العالمي، مع تقارير ومقارنة وBCF.</p><a href="/ar/code-check.html">شاهد CODE CHECK ←</a></div>
+<p>راجع الموديل على الكود السعودي أو المصري أو العالمي، مع تقارير ومقارنة وBCF.</p><a href="/ar/code-check">شاهد CODE CHECK ←</a></div>
       </article>
       <article class="showcase-card">
         <img src="/Assets/Screenshots/21-MCP-Host-Connect.png?v=312" alt="MCP Host" loading="lazy">
         <div class="showcase-copy">
 <h3>خادم MCP كامل للذكاء الاصطناعي</h3>
-<p>اربط Claude أو Cursor أو Codex. استكشف الأدوات المحفوظة والمعاينة الاختيارية.</p><a href="/ar/mcp.html">استكشف خادم MCP ←</a></div>
+<p>اربط Claude أو Cursor أو Codex. استكشف الأدوات المحفوظة والمعاينة الاختيارية.</p><a href="/ar/mcp">استكشف خادم MCP ←</a></div>
       </article>
     </div>
   </section>
@@ -616,28 +616,28 @@ html{scroll-padding-top:90px}
       <article class="showcase-card">
 <div class="showcase-copy">
 <h3>CODE CHECK</h3>
-<p>المعماري والإنشائي والكهرباء والتكييف والصحي تتم مراجعتها على الكود، قراءة فقط، مع تقارير Excel وHTML وBCF.</p><a href="/ar/code-check.html">شاهد CODE CHECK ←</a></div>
+<p>المعماري والإنشائي والكهرباء والتكييف والصحي تتم مراجعتها على الكود، قراءة فقط، مع تقارير Excel وHTML وBCF.</p><a href="/ar/code-check">شاهد CODE CHECK ←</a></div>
 </article>
       <article class="showcase-card">
 <div class="showcase-copy">
 <h3>أدوات جديدة للحوائط والتشطيبات</h3>
-<p>Walls From CAD وWalls ↔ Structure وWall Finish by Rooms وRoom Spot Elevation.</p><a href="/ar/tools.html">شاهد كل الأدوات ←</a></div>
+<p>Walls From CAD وWalls ↔ Structure وWall Finish by Rooms وRoom Spot Elevation.</p><a href="/ar/tools">شاهد كل الأدوات ←</a></div>
 </article>
       <article class="showcase-card">
 <div class="showcase-copy">
 <h3>Save Tools للذكاء الاصطناعي</h3>
-<p>المهام التي يكررها الذكاء الاصطناعي تصبح أدوات محفوظة تعمل بخطوة واحدة، حتى مع نموذج ذكاء اصطناعي أصغر وأرخص.</p><a href="/ar/mcp.html#save-tools">اقرأ عن Save Tools ←</a></div>
+<p>المهام التي يكررها الذكاء الاصطناعي تصبح أدوات محفوظة تعمل بخطوة واحدة، حتى مع نموذج ذكاء اصطناعي أصغر وأرخص.</p><a href="/ar/mcp#save-tools">اقرأ عن Save Tools ←</a></div>
 </article>
     </div>
-    <p style="text-align:center;margin-top:18px"><a class="text-link" href="/ar/changelog.html">اطّلع على كل التغييرات ←</a></p>
+    <p style="text-align:center;margin-top:18px"><a class="text-link" href="/ar/changelog">اطّلع على كل التغييرات ←</a></p>
   </section>
   <section class="section container">
     <div class="center-cta">
       <span class="section-kicker">ابدأ الاستكشاف</span>
       <h2>اجمع سير عملك في Revit مع A-M-T.</h2>
       <p>استكشف الأدوات كاملة، وتصفح الأدلة، أو حمّل أحدث إصدار.</p>
-      <a class="btn" href="/ar/tools.html">عرض كل الأدوات</a>
-      <a class="btn secondary" href="/ar/documentation.html">اقرأ التوثيق</a>
+      <a class="btn" href="/ar/tools">عرض كل الأدوات</a>
+      <a class="btn secondary" href="/ar/documentation">اقرأ التوثيق</a>
     </div>
   </section>
 </main>
@@ -646,7 +646,7 @@ html{scroll-padding-top:90px}
     <strong>A-M-T — نمذجة. توثيق. أتمتة.</strong>
     <p>تطوير عبدالله مصطفى | <span data-amt="version-text">الإصدار 3.1.4</span></p>
     <p>© 2026 A-M-T. جميع الحقوق محفوظة.</p>
-  <p class="footer-links"><a href="/ar/changelog.html">سجل الإصدارات</a> · <a href="/ar/faq.html">الأسئلة الشائعة</a> · <a href="/ar/privacy.html">الخصوصية</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">أبلغ عن مشكلة</a></p></div>
+  <p class="footer-links"><a href="/ar/changelog">سجل الإصدارات</a> · <a href="/ar/faq">الأسئلة الشائعة</a> · <a href="/ar/privacy">الخصوصية</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">أبلغ عن مشكلة</a></p></div>
 </footer>
 <script>
 (() => {

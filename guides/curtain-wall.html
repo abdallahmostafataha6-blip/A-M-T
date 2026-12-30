@@ -4,7 +4,7 @@
   <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
-<title>Curtain Wall Guide | A-M-T Revit Toolkit</title>
+<title>Curtain wall plans, elevations and sheets in Revit | A-M-T</title>
 <meta content="Visual guide for the A-M-T Curtain Wall Revit command, with screenshots and a practical walkthrough." name="description"/>
 <meta content="index, follow" name="robots"/>
 <meta content="#071824" name="theme-color"/>
@@ -48,16 +48,16 @@ body{background:var(--bg)!important;color:var(--text)!important;font:16px/1.65 A
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="Curtain Wall Guide | A-M-T Revit Toolkit">
-  <meta property="og:description" content="Visual guide for the A-M-T Curtain Wall Revit command, with screenshots and a practical walkthrough.">
+  <meta property="og:title" content="Curtain wall plans, elevations and sheets in Revit | A-M-T">
+  <meta property="og:description" content="Generate plans, elevations, sections and a sheet for each curtain wall type in Revit with A-M-T Curtain Wall. Linked curtain walls can be included.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/guides/curtain-wall">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Curtain Wall Guide | A-M-T Revit Toolkit">
-  <meta name="twitter:description" content="Visual guide for the A-M-T Curtain Wall Revit command, with screenshots and a practical walkthrough.">
+  <meta name="twitter:title" content="Curtain wall plans, elevations and sheets in Revit | A-M-T">
+  <meta name="twitter:description" content="Generate plans, elevations, sections and a sheet for each curtain wall type in Revit with A-M-T Curtain Wall. Linked curtain walls can be included.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 
 <style>
@@ -89,7 +89,7 @@ html{scroll-padding-top:90px}
 <link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/guides/curtain-wall">
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 </head><body>
-<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a><a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/curtain-wall.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/curtain-wall.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
+<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features">Features</a><a href="/tools">Tools</a><a href="/mcp">MCP</a><a href="/code-check">CODE CHECK</a><a href="/gallery">Gallery</a><a href="/documentation">Documentation</a><a href="/download">Download</a><a href="/contact">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/curtain-wall" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/curtain-wall" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
 <main class="container">
 <section class="hero"><div class="eyebrow">A-M-T Command Guide · 04</div><h1>Curtain Wall</h1><p>Generate coordinated curtain wall plans, elevations, sections and sheets.</p><span class="pill">Walls &amp; Structure</span><span class="pill">Visual walkthrough</span></section>
 <section class="section"><div class="panel"><h2>How the command works</h2><p>The Curtain Wall command creates documentation views for curtain wall types and organizes them on a dedicated sheet. Set the view templates, naming and sheet details, choose whether linked curtain walls are included, then run the command and review its report.</p><ol><li>Choose the plan, elevation and section view templates.</li><li>Set the first type mark, first sheet number, sheet name and title block.</li><li>Choose whether curtain walls from linked models should be included, then click <strong>Create</strong>.</li><li>Review the creation report and open the generated sheet.</li></ol></div></section>
@@ -100,8 +100,8 @@ html{scroll-padding-top:90px}
 <section class="section"><h2>Inspect the generated curtain wall sheet</h2><div class="explain-row screenshot-row"><div class="visual"><figure class="large-figure"><img alt="Generated curtain wall documentation sheet in Revit" data-zoom="" loading="lazy" src="/Assets/Screenshots/04-Curtain-Wall-03.png"/><figcaption>Generated A-701 sheet — curtain wall plans, elevations and sections</figcaption></figure></div><div class="panel screenshot-explanation"><h3>03 · Review the drawing layout</h3><p>Open the generated sheet to inspect the documentation placed on it. The example shows several curtain wall types arranged with their related views:</p><ul><li>Plan views along the lower part of the sheet.</li><li>Elevation views showing the curtain wall configuration.</li><li>Section views alongside the corresponding elevations.</li></ul><p>Check that the views are legible, correctly arranged and associated with the intended curtain wall types. The example sheet is numbered <strong>A-701</strong> and named <strong>CURTAIN WALL TYPES</strong>.</p></div></div></section>
 <section class="section"><div class="panel"><h2>Before you run the command</h2><ul><li>Confirm that the required plan, elevation and section view templates exist in the project.</li><li>Choose a starting type mark and sheet number that fit your project naming convention.</li><li>Select the correct title block type for the intended sheet layout.</li><li>Enable linked curtain walls only when linked-model elements should be included.</li><li>After creation, review the report and inspect the generated sheet in Revit.</li></ul></div></section>
 <section class="section" id="video-demo"><h2>Watch Curtain Wall in Action</h2><p class="muted">Follow the command workflow inside Autodesk Revit.</p><div class="panel"><video controls="" playsinline="" preload="metadata" style="width:100%;max-height:680px;background:#020b12;border-radius:12px"><source src="/Assets/Videos/04-Curtain-Wall-Demo.mp4" type="video/mp4"/>Your browser does not support video playback.</video></div></section>
-<section class="section"><div class="panel"><h2>More help</h2><p>Use the walkthrough and demonstration video as a reference when generating curtain wall documentation.</p><a class="btn secondary" href="/Documentation/Command-Guides/AMT_Curtain_Wall_Guide_EN.pdf">Open PDF Guide</a><a class="btn secondary" href="/tools.html">Back to All Tools</a></div></section>
-</main><footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
+<section class="section"><div class="panel"><h2>More help</h2><p>Use the walkthrough and demonstration video as a reference when generating curtain wall documentation.</p><a class="btn secondary" href="/Documentation/Command-Guides/AMT_Curtain_Wall_Guide_EN.pdf">Open PDF Guide</a><a class="btn secondary" href="/tools">Back to All Tools</a></div></section>
+</main><footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog">Changelog</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
 <div class="lightbox" id="lightbox"><button aria-label="Close" type="button">×</button><img alt="Expanded screenshot" src=""/></div>
 <script>
 const lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img');

@@ -3,7 +3,7 @@
   <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
-<title>Numbering With Line Guide | A-M-T Revit Toolkit</title>
+<title>Number Revit elements along a line | A-M-T</title>
 <meta name="description" content="Number a parameter of Revit elements in the order a drawn line crosses them with A-M-T Numbering With Line: prefix, start, step, suffix and digits, with a preview."/>
 <meta name="robots" content="index, follow"/><meta name="theme-color" content="#0d0c0b"/>
 <style>
@@ -13,7 +13,7 @@
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="Numbering With Line Guide | A-M-T Revit Toolkit">
+  <meta property="og:title" content="Number Revit elements along a line | A-M-T">
   <meta property="og:description" content="Number Revit elements in the order a drawn line crosses them.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/guides/numbering-with-line">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Numbering With Line Guide | A-M-T Revit Toolkit">
+  <meta name="twitter:title" content="Number Revit elements along a line | A-M-T">
   <meta name="twitter:description" content="Number Revit elements in the order a drawn line crosses them.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 
@@ -55,7 +55,7 @@ html{scroll-padding-top:90px}
 <style>.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.field{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px}.field h3{color:var(--cyan);margin:0 0 6px}.field p{margin:0}@media(max-width:760px){.field-grid{grid-template-columns:1fr}}</style>
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 </head><body>
-<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a><a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/numbering-with-line.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/numbering-with-line.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
+<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features">Features</a><a href="/tools">Tools</a><a href="/mcp">MCP</a><a href="/code-check">CODE CHECK</a><a href="/gallery">Gallery</a><a href="/documentation">Documentation</a><a href="/download">Download</a><a href="/contact">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/numbering-with-line" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/numbering-with-line" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
 <main class="container"><section class="hero"><div class="eyebrow">A-M-T Command Guide · 19</div><h1>Numbering With Line</h1><p>Draw a line through the elements, pick it, and A-M-T numbers a parameter of every element the line crosses, in the order the line crosses them.</p><span class="pill">Model or detail line</span><span class="pill">Any category</span><span class="pill">Prefix, start and step</span></section>
 <section class="section"><div class="panel"><h2>How the command works</h2><p>Draw a model or detail line that passes through the elements in the order you want them numbered. Open Numbering With Line, click <b>Pick Line</b> and select the line, choose the category and the parameter to write, set the numbering, then click <b>Preview</b> or <b>Number</b>.</p><div class="steps"><div class="step"><b>01 · Draw and pick the line</b>Draw the line in the direction the numbers should run, then click Pick Line and select it.</div><div class="step"><b>02 · Choose what to number</b>Choose the category and the text parameter to write, then the prefix, start, step, suffix and digits.</div><div class="step"><b>03 · Preview &amp; number</b>Check the current and new values, then click Apply in the preview or Number in the window.</div></div></div></section>
 <section class="section"><h2>The Numbering With Line window</h2><div class="field-grid">
@@ -70,7 +70,7 @@ html{scroll-padding-top:90px}
 <div class="field"><h3>Result</h3><p>A message gives how many elements were updated and lists the ones that failed: a missing, read-only or non-text parameter.</p></div>
 <div class="field"><h3>One undo</h3><p>All the numbers are written in one step, so one Undo (Ctrl+Z) in Revit reverses them.</p></div>
 </div></section>
-<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Draw the line in the direction you want the numbers to run.</li><li>Make sure the line passes through every element you want numbered.</li><li>Click Preview first and check the order.</li></ul><a class="btn secondary" href="/tools.html">Back to All Tools</a></div></section></main>
-<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
+<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Draw the line in the direction you want the numbers to run.</li><li>Make sure the line passes through every element you want numbered.</li><li>Click Preview first and check the order.</li></ul><a class="btn secondary" href="/tools">Back to All Tools</a></div></section></main>
+<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog">Changelog</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
 <div class="lightbox" id="lightbox"><button aria-label="Close" type="button">×</button><img alt="Expanded screenshot" src=""/></div><script>const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');document.querySelectorAll('[data-zoom]').forEach(img=>img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('open')}));lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});</script><script src="/amt-release.js?v=312" defer></script><script src="/amt-zoom.js" defer></script>
 </body></html>

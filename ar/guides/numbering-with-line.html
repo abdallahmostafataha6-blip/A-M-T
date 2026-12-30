@@ -3,7 +3,7 @@
   <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
-<title>دليل Numbering With Line | أدوات A-M-T لبرنامج Revit</title>
+<title>ترقيم عناصر Revit بترتيب خط مرسوم | A-M-T</title>
 <meta name="description" content="رقّم باراميتر لعناصر Revit بترتيب مرور خط مرسوم عليها باستخدام Numbering With Line من A-M-T: بادئة وبداية وخطوة ولاحقة وعدد خانات، مع معاينة."/>
 <meta name="robots" content="index, follow"/><meta name="theme-color" content="#0d0c0b"/>
 <style>
@@ -13,7 +13,7 @@
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="دليل Numbering With Line | أدوات A-M-T لبرنامج Revit">
+  <meta property="og:title" content="ترقيم عناصر Revit بترتيب خط مرسوم | A-M-T">
   <meta property="og:description" content="رقّم عناصر Revit بترتيب مرور خط مرسوم عليها.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/ar/guides/numbering-with-line">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="A-M-T — أدوات النمذجة المعمارية لبرنامج Autodesk Revit">
   <meta property="og:locale" content="ar_EG">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="دليل Numbering With Line | أدوات A-M-T لبرنامج Revit">
+  <meta name="twitter:title" content="ترقيم عناصر Revit بترتيب خط مرسوم | A-M-T">
   <meta name="twitter:description" content="رقّم عناصر Revit بترتيب مرور خط مرسوم عليها.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 
@@ -55,7 +55,7 @@ html{scroll-padding-top:90px}
 <style>.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.field{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px}.field h3{color:var(--cyan);margin:0 0 6px}.field p{margin:0}@media(max-width:760px){.field-grid{grid-template-columns:1fr}}</style>
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 </head><body>
-<header><div class="container"><nav><a class="brand" href="/ar/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/ar/">الرئيسية</a><a href="/ar/features.html">المميزات</a><a href="/ar/tools.html">الأدوات</a><a href="/ar/mcp.html">MCP</a><a href="/ar/code-check.html">CODE CHECK</a><a href="/ar/gallery.html">المعرض</a><a href="/ar/documentation.html">التوثيق</a><a href="/ar/download.html">تحميل</a><a href="/ar/contact.html">تواصل معنا</a></div><div class="language-switch" role="group" aria-label="اللغة"><a href="/guides/numbering-with-line.html" hreflang="en" lang="en">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/numbering-with-line.html" hreflang="ar" class="active" aria-current="true">عربي</a></div></nav></div></header>
+<header><div class="container"><nav><a class="brand" href="/ar/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/ar/">الرئيسية</a><a href="/ar/features">المميزات</a><a href="/ar/tools">الأدوات</a><a href="/ar/mcp">MCP</a><a href="/ar/code-check">CODE CHECK</a><a href="/ar/gallery">المعرض</a><a href="/ar/documentation">التوثيق</a><a href="/ar/download">تحميل</a><a href="/ar/contact">تواصل معنا</a></div><div class="language-switch" role="group" aria-label="اللغة"><a href="/guides/numbering-with-line" hreflang="en" lang="en">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/numbering-with-line" hreflang="ar" class="active" aria-current="true">عربي</a></div></nav></div></header>
 <main class="container"><section class="hero"><div class="eyebrow">دليل أوامر A-M-T · 19</div><h1>Numbering With Line</h1><p>ارسم خطًا يمر على العناصر ثم اختره، فيرقّم A-M-T باراميتر كل عنصر يمر عليه الخط، بنفس ترتيب مروره عليها.</p><span class="pill">Model Line أو Detail Line</span><span class="pill">أي Category</span><span class="pill">البادئة والبداية والخطوة</span></section>
 <section class="section"><div class="panel"><h2>طريقة عمل الأمر</h2><p>ارسم Model Line أو Detail Line يمر على العناصر بالترتيب الذي تريد ترقيمها به. افتح Numbering With Line، واضغط <b>Pick Line</b> واختر الخط، ثم اختر الـ Category والباراميتر الذي سيُكتب فيه، واضبط الترقيم، ثم اضغط <b>Preview</b> أو <b>Number</b>.</p><div class="steps"><div class="step"><b>01 · ارسم الخط واختره</b>ارسم الخط في اتجاه تسلسل الأرقام، ثم اضغط Pick Line واختره.</div><div class="step"><b>02 · اختر ما سيتم ترقيمه</b>اختر الـ Category والباراميتر النصي الذي سيُكتب فيه، ثم البادئة والبداية والخطوة واللاحقة وعدد الخانات.</div><div class="step"><b>03 · المعاينة والترقيم</b>راجع القيم الحالية والجديدة، ثم اضغط Apply في المعاينة أو Number في النافذة.</div></div></div></section>
 <section class="section"><h2>نافذة Numbering With Line</h2><div class="field-grid">
@@ -70,7 +70,7 @@ html{scroll-padding-top:90px}
 <div class="field"><h3>النتيجة</h3><p>تظهر رسالة بعدد العناصر التي تم تحديثها وقائمة بالعناصر التي فشلت: باراميتر غير موجود أو للقراءة فقط أو غير نصي.</p></div>
 <div class="field"><h3>تراجع واحد</h3><p>تُكتب كل الأرقام في خطوة واحدة، لذا يكفي Undo واحد (Ctrl+Z) في Revit للتراجع عنها.</p></div>
 </div></section>
-<section class="section"><div class="panel"><h2>قبل التشغيل</h2><ul><li>ارسم الخط في الاتجاه الذي تريد أن تتسلسل فيه الأرقام.</li><li>تأكد أن الخط يمر على كل عنصر تريد ترقيمه.</li><li>اضغط Preview أولًا وراجع الترتيب.</li></ul><a class="btn secondary" href="/ar/tools.html">العودة إلى كل الأدوات</a></div></section></main>
-<footer><div class="container"><strong>A-M-T — نمذجة. توثيق. أتمتة.</strong><p>تطوير عبدالله مصطفى | <span data-amt="version-text">الإصدار 3.1.4</span></p><p class="footer-links"><a href="/ar/changelog.html">سجل الإصدارات</a> · <a href="/ar/faq.html">الأسئلة الشائعة</a> · <a href="/ar/privacy.html">الخصوصية</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">أبلغ عن مشكلة</a></p></div></footer>
+<section class="section"><div class="panel"><h2>قبل التشغيل</h2><ul><li>ارسم الخط في الاتجاه الذي تريد أن تتسلسل فيه الأرقام.</li><li>تأكد أن الخط يمر على كل عنصر تريد ترقيمه.</li><li>اضغط Preview أولًا وراجع الترتيب.</li></ul><a class="btn secondary" href="/ar/tools">العودة إلى كل الأدوات</a></div></section></main>
+<footer><div class="container"><strong>A-M-T — نمذجة. توثيق. أتمتة.</strong><p>تطوير عبدالله مصطفى | <span data-amt="version-text">الإصدار 3.1.4</span></p><p class="footer-links"><a href="/ar/changelog">سجل الإصدارات</a> · <a href="/ar/faq">الأسئلة الشائعة</a> · <a href="/ar/privacy">الخصوصية</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">أبلغ عن مشكلة</a></p></div></footer>
 <div class="lightbox" id="lightbox"><button aria-label="إغلاق" type="button">×</button><img alt="صورة مكبّرة" src=""/></div><script>const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');document.querySelectorAll('[data-zoom]').forEach(img=>img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('open')}));lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});</script><script src="/amt-release.js?v=312" defer></script><script src="/amt-zoom.js" defer></script>
 </body></html>

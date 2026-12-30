@@ -4,7 +4,7 @@
   <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
-<title>دليل Create Threshold | أدوات A-M-T لبرنامج Revit</title>
+<title>إنشاء عتبات الأبواب تلقائيًا في Revit | A-M-T</title>
 <meta content="دليل مرئي لأمر Create Threshold من A-M-T في Revit، مع صور وشرح عملي." name="description"/>
 <meta content="index, follow" name="robots"/>
 <meta content="#071824" name="theme-color"/>
@@ -48,16 +48,16 @@ body{background:var(--bg)!important;color:var(--text)!important;font:16px/1.65 A
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="دليل Create Threshold | أدوات A-M-T لبرنامج Revit">
-  <meta property="og:description" content="دليل مرئي لأمر Create Threshold من A-M-T في Revit، مع صور وشرح عملي.">
+  <meta property="og:title" content="إنشاء عتبات الأبواب تلقائيًا في Revit | A-M-T">
+  <meta property="og:description" content="أنشئ أرضيات العتبات تحت أبواب Revit باستخدام Create Threshold من A-M-T. اختار نوع الأرضية وأقل عرض للباب والنطاق. الأبواب اللي تحتها أرضية بتتساب.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/ar/guides/create-threshold">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:secure_url" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
   <meta property="og:image:alt" content="A-M-T — أدوات النمذجة المعمارية لبرنامج Autodesk Revit">
   <meta property="og:locale" content="ar_EG">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="دليل Create Threshold | أدوات A-M-T لبرنامج Revit">
-  <meta name="twitter:description" content="دليل مرئي لأمر Create Threshold من A-M-T في Revit، مع صور وشرح عملي.">
+  <meta name="twitter:title" content="إنشاء عتبات الأبواب تلقائيًا في Revit | A-M-T">
+  <meta name="twitter:description" content="أنشئ أرضيات العتبات تحت أبواب Revit باستخدام Create Threshold من A-M-T. اختار نوع الأرضية وأقل عرض للباب والنطاق. الأبواب اللي تحتها أرضية بتتساب.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 
 <style>
@@ -89,7 +89,7 @@ html{scroll-padding-top:90px}
 <link rel="alternate" hreflang="x-default" href="https://a-m-t-tools.pages.dev/guides/create-threshold">
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 </head><body>
-<header><div class="container"><nav><a class="brand" href="/ar/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/ar/">الرئيسية</a><a href="/ar/features.html">المميزات</a><a href="/ar/tools.html">الأدوات</a><a href="/ar/mcp.html">MCP</a><a href="/ar/code-check.html">CODE CHECK</a><a href="/ar/gallery.html">المعرض</a><a href="/ar/documentation.html">التوثيق</a><a href="/ar/download.html">تحميل</a><a href="/ar/contact.html">تواصل معنا</a></div><div class="language-switch" role="group" aria-label="اللغة"><a href="/guides/create-threshold.html" hreflang="en" lang="en">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/create-threshold.html" hreflang="ar" class="active" aria-current="true">عربي</a></div></nav></div></header>
+<header><div class="container"><nav><a class="brand" href="/ar/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/ar/">الرئيسية</a><a href="/ar/features">المميزات</a><a href="/ar/tools">الأدوات</a><a href="/ar/mcp">MCP</a><a href="/ar/code-check">CODE CHECK</a><a href="/ar/gallery">المعرض</a><a href="/ar/documentation">التوثيق</a><a href="/ar/download">تحميل</a><a href="/ar/contact">تواصل معنا</a></div><div class="language-switch" role="group" aria-label="اللغة"><a href="/guides/create-threshold" hreflang="en" lang="en">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/create-threshold" hreflang="ar" class="active" aria-current="true">عربي</a></div></nav></div></header>
 <main class="container">
 <section class="hero"><div class="eyebrow">دليل أوامر A-M-T · 14</div><h1>Create Threshold</h1><p>إنشاء أرضيات العتبات تلقائيًا أسفل الأبواب المستوفية للشروط.</p><span class="pill">التشطيبات</span><span class="pill">إنشاء الأرضيات تلقائيًا</span></section>
 <section class="section"><div class="panel"><h2>طريقة عمل الأمر</h2><p>يفحص Create Threshold الأبواب داخل النطاق المختار، وينشئ أرضية أسفل كل باب مستوفٍ للشروط لا توجد تحته أرضية. تختار نوع الأرضية وأقل عرض للباب والنطاق قبل تشغيل الأمر.</p><ol><li>اختر نوع الأرضية المستخدم للعتبات.</li><li>حدد أقل عرض للباب بالمليمتر.</li><li>اختر Entire project أو Active view أو Current selection.</li><li>اضغط <strong>Create</strong> وراجع تقرير النتيجة.</li></ol></div></section>
@@ -103,8 +103,8 @@ html{scroll-padding-top:90px}
 <div class="explain-row screenshot-row"><div class="visual"><figure class="large-figure"><img alt="أرضيات العتبات المُنشأة محددة في مسقط Revit" data-zoom="" loading="lazy" src="/Assets/Screenshots/14-Create-Threshold-03.png"/><figcaption>أرضيات العتبات المُنشأة محددة في المسقط</figcaption></figure></div><div class="panel screenshot-explanation"><h3>03 · افحص الأرضيات المُنشأة</h3><p>تظهر العتبات المُنشأة كعناصر أرضيات عند فتحات الأبواب. يوضح المثال الأرضيات المُنشأة محددة في المسقط، ولوحة Properties تعرّف العنصر المحدد بأنه <strong>Floor</strong> بالنوع المختار.</p><p>راجع فتحات الأبواب في المسقط وتأكد أن أرضيات العتبات في أماكنها المتوقعة.</p></div></div>
 </section>
 <section class="section" id="video-demo"><h2>شاهد Create Threshold أثناء العمل</h2><p class="muted">تابع خطوات الأمر كاملة داخل Autodesk Revit.</p><div class="panel"><video controls="" playsinline="" preload="metadata" style="width:100%;max-height:680px;background:#020b12;border-radius:12px"><source src="/Assets/Videos/14-Create-Threshold-Demo.mp4" type="video/mp4"/>متصفحك لا يدعم تشغيل الفيديو.</video></div></section>
-<section class="section"><div class="panel"><h2>قبل تشغيل الأمر</h2><ul><li>تأكد أن نوع الأرضية المطلوب موجود في المشروع.</li><li>اضبط أقل عرض للباب بما يناسب متطلبات مشروعك.</li><li>اختر نطاق المعالجة الصحيح قبل إنشاء العتبات.</li><li>راجع تقرير النتيجة وافحص الأرضيات المُنشأة في المسقط.</li></ul><a class="btn secondary" href="/ar/tools.html">العودة إلى كل الأدوات</a></div></section>
-</main><footer><div class="container"><strong>A-M-T — نمذجة. توثيق. أتمتة.</strong><p>تطوير عبدالله مصطفى | <span data-amt="version-text">الإصدار 3.1.4</span></p><p class="footer-links"><a href="/ar/changelog.html">سجل الإصدارات</a> · <a href="/ar/faq.html">الأسئلة الشائعة</a> · <a href="/ar/privacy.html">الخصوصية</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">أبلغ عن مشكلة</a></p></div></footer>
+<section class="section"><div class="panel"><h2>قبل تشغيل الأمر</h2><ul><li>تأكد أن نوع الأرضية المطلوب موجود في المشروع.</li><li>اضبط أقل عرض للباب بما يناسب متطلبات مشروعك.</li><li>اختر نطاق المعالجة الصحيح قبل إنشاء العتبات.</li><li>راجع تقرير النتيجة وافحص الأرضيات المُنشأة في المسقط.</li></ul><a class="btn secondary" href="/ar/tools">العودة إلى كل الأدوات</a></div></section>
+</main><footer><div class="container"><strong>A-M-T — نمذجة. توثيق. أتمتة.</strong><p>تطوير عبدالله مصطفى | <span data-amt="version-text">الإصدار 3.1.4</span></p><p class="footer-links"><a href="/ar/changelog">سجل الإصدارات</a> · <a href="/ar/faq">الأسئلة الشائعة</a> · <a href="/ar/privacy">الخصوصية</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">أبلغ عن مشكلة</a></p></div></footer>
 <div class="lightbox" id="lightbox"><button aria-label="إغلاق" type="button">×</button><img alt="صورة مكبّرة" src=""/></div>
 <script>
 const lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img');

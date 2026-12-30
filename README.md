@@ -15,10 +15,10 @@
 <p align="center">
   <a href="https://a-m-t-tools.pages.dev/">Website</a> ·
   <a href="https://a-m-t-tools.pages.dev/ar/">الموقع بالعربي</a> ·
-  <a href="https://a-m-t-tools.pages.dev/download.html">Download</a> ·
-  <a href="https://a-m-t-tools.pages.dev/tools.html">All tools</a> ·
-  <a href="https://a-m-t-tools.pages.dev/changelog.html">Changelog</a> ·
-  <a href="https://a-m-t-tools.pages.dev/faq.html">FAQ</a>
+  <a href="https://a-m-t-tools.pages.dev/download">Download</a> ·
+  <a href="https://a-m-t-tools.pages.dev/tools">All tools</a> ·
+  <a href="https://a-m-t-tools.pages.dev/changelog">Changelog</a> ·
+  <a href="https://a-m-t-tools.pages.dev/faq">FAQ</a>
 </p>
 
 ---
@@ -74,7 +74,7 @@ Already on the 3.1.2 preview? Run the final setup and choose **Repair everything
 2. Verify its SHA-256, close the target apps, extract all files and run the included EXE. The publisher certificate is self-signed.
 3. Choose the components and programs you use. Reopen Revit and your AI client to verify the installation.
 
-Full steps: [installation guide](https://a-m-t-tools.pages.dev/guides/installation.html).
+Full steps: [installation guide](https://a-m-t-tools.pages.dev/guides/installation).
 
 ## Tools
 
@@ -89,7 +89,7 @@ Full steps: [installation guide](https://a-m-t-tools.pages.dev/guides/installati
 | Review | CODE CHECK · results, reports and comparison |
 | MCP | MCP Host · client connections, preview and permission settings |
 
-Browse illustrated guides on the [website](https://a-m-t-tools.pages.dev/tools.html).
+Browse illustrated guides on the [website](https://a-m-t-tools.pages.dev/tools).
 
 ## Report a problem or suggest an idea
 

@@ -3,7 +3,7 @@
   <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
-<title>Rename Guide | A-M-T Revit Toolkit</title>
+<title>Find and replace parameter values in Revit | A-M-T Rename</title>
 <meta name="description" content="Find and replace text in a parameter of the filtered elements of one Revit category with A-M-T Rename, with a before / after preview."/>
 <meta name="robots" content="index, follow"/><meta name="theme-color" content="#0d0c0b"/>
 <style>
@@ -13,7 +13,7 @@
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="Rename Guide | A-M-T Revit Toolkit">
+  <meta property="og:title" content="Find and replace parameter values in Revit | A-M-T Rename">
   <meta property="og:description" content="Find and replace text in a Revit parameter, with a before / after preview.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/guides/rename">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rename Guide | A-M-T Revit Toolkit">
+  <meta name="twitter:title" content="Find and replace parameter values in Revit | A-M-T Rename">
   <meta name="twitter:description" content="Find and replace text in a Revit parameter, with a before / after preview.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 
@@ -55,7 +55,7 @@ html{scroll-padding-top:90px}
 <style>.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.field{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px}.field h3{color:var(--cyan);margin:0 0 6px}.field p{margin:0}@media(max-width:760px){.field-grid{grid-template-columns:1fr}}</style>
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 </head><body>
-<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a><a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/rename.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/rename.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
+<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features">Features</a><a href="/tools">Tools</a><a href="/mcp">MCP</a><a href="/code-check">CODE CHECK</a><a href="/gallery">Gallery</a><a href="/documentation">Documentation</a><a href="/download">Download</a><a href="/contact">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/rename" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/rename" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
 <main class="container"><section class="hero"><div class="eyebrow">A-M-T Command Guide · 18</div><h1>Rename</h1><p>Find and replace text in one parameter of the elements of a category. Filter the elements first, check every change in the preview, then replace.</p><span class="pill">Any category</span><span class="pill">Filter first</span><span class="pill">Preview before any change</span></section>
 <section class="section"><div class="panel"><h2>How the command works</h2><p>Open Rename from the A-M-T ribbon, choose the category and where to look, filter the elements if you need to, choose the parameter to write and type the text to find and its replacement. <b>Preview</b> lists every change; <b>Replace</b> writes them.</p><div class="steps"><div class="step"><b>01 · Choose the elements</b>Pick the category and the scope: Entire project, Active view or Current selection. Add a filter to narrow the list.</div><div class="step"><b>02 · Find and replace</b>Choose the parameter to write, type the text to find and the text to put in its place.</div><div class="step"><b>03 · Preview &amp; replace</b>Check the current and new values, then click Apply in the preview or Replace in the window.</div></div></div></section>
 <section class="section"><h2>The Rename window</h2><div class="explain-row"><div class="visual"><figure class="large-figure"><img alt="Rename by parameter window with category, scope, filter and find / replace fields" data-zoom loading="lazy" src="/Assets/Screenshots/31-Rename.png?v=312"/><figcaption>Rename by parameter — category, scope, filter, find and replace</figcaption></figure></div><div class="panel screenshot-explanation"><h3>01 · Category and scope</h3><p>The list holds every model and annotation category of the file. <b>Scope</b> limits the elements to the whole project, the active view or the elements you selected.</p><h3>02 · Filter</h3><p>Choose a parameter, a method (<b>Equals</b>, <b>Begins with</b>, <b>Contains</b> or <b>Does not contain</b>) and a value to keep only the elements you need. <b>No filter</b> keeps all of them.</p><h3>03 · Find and replace</h3><p><b>Parameter to write</b> lists only the text parameters you can change. Every place the text appears in the value is replaced. Upper and lower case are ignored when searching and filtering.</p><p class="caption">Your last choices are kept for the next time.</p></div></div></section>
@@ -65,7 +65,7 @@ html{scroll-padding-top:90px}
 <div class="field"><h3>Result</h3><p>A message gives how many elements were updated and lists the ones that failed: a missing, read-only or non-text parameter.</p></div>
 <div class="field"><h3>One undo</h3><p>All the changes are made in one step, so one Undo (Ctrl+Z) in Revit reverses them.</p></div>
 </div></section>
-<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Use a filter to limit the change to the elements you mean.</li><li>Click Preview first and read the list.</li><li>Remember that the search ignores upper and lower case: "a" also finds "A".</li></ul><a class="btn secondary" href="/tools.html">Back to All Tools</a></div></section></main>
-<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
+<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Use a filter to limit the change to the elements you mean.</li><li>Click Preview first and read the list.</li><li>Remember that the search ignores upper and lower case: "a" also finds "A".</li></ul><a class="btn secondary" href="/tools">Back to All Tools</a></div></section></main>
+<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog">Changelog</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
 <div class="lightbox" id="lightbox"><button aria-label="Close" type="button">×</button><img alt="Expanded screenshot" src=""/></div><script>const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');document.querySelectorAll('[data-zoom]').forEach(img=>img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('open')}));lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});</script><script src="/amt-release.js?v=312" defer></script><script src="/amt-zoom.js" defer></script>
 </body></html>

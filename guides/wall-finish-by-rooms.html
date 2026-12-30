@@ -3,7 +3,7 @@
   <link rel="icon" href="/favicon.ico?v=amt-mark-1" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=amt-mark-1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=amt-mark-1">
-<title>Wall Finish by Rooms Guide | A-M-T Revit Toolkit</title>
+<title>Create wall finishes by room in Revit | A-M-T</title>
 <meta name="description" content="Create a finish wall of one type and height against the walls and columns of chosen Revit rooms with A-M-T Wall Finish by Rooms, joined with the wall behind."/>
 <meta name="robots" content="index, follow"/><meta name="theme-color" content="#0d0c0b"/>
 <style>
@@ -13,7 +13,7 @@
   <!-- Open Graph: link preview for LinkedIn and other social platforms -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A-M-T | Architectural Modeling Toolkit">
-  <meta property="og:title" content="Wall Finish by Rooms Guide | A-M-T Revit Toolkit">
+  <meta property="og:title" content="Create wall finishes by room in Revit | A-M-T">
   <meta property="og:description" content="A finish wall against the walls and columns of each room.">
   <meta property="og:url" content="https://a-m-t-tools.pages.dev/guides/wall-finish-by-rooms">
   <meta property="og:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="A-M-T — Architectural Modeling Toolkit for Autodesk Revit">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wall Finish by Rooms Guide | A-M-T Revit Toolkit">
+  <meta name="twitter:title" content="Create wall finishes by room in Revit | A-M-T">
   <meta name="twitter:description" content="A finish wall against the walls and columns of each room.">
   <meta name="twitter:image" content="https://a-m-t-tools.pages.dev/Assets/A-M-T-Website-Hero.png?v=amt-mark-1">
 
@@ -55,7 +55,7 @@ html{scroll-padding-top:90px}
 <style>.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.field{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px}.field h3{color:var(--cyan);margin:0 0 6px}.field p{margin:0}@media(max-width:760px){.field-grid{grid-template-columns:1fr}}</style>
 <link rel="stylesheet" href="/amt-site.css?v=amber1">
 </head><body>
-<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features.html">Features</a><a href="/tools.html">Tools</a><a href="/mcp.html">MCP</a><a href="/code-check.html">CODE CHECK</a><a href="/gallery.html">Gallery</a><a href="/documentation.html">Documentation</a><a href="/download.html">Download</a><a href="/contact.html">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/wall-finish-by-rooms.html" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/wall-finish-by-rooms.html" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
+<header><div class="container"><nav><a class="brand" href="/"><img src="/Assets/A-M-T-LOGO.png?v=amt-mark-1" width="36" height="36" style="vertical-align:middle;margin-inline-end:8px" alt="">A-M-T</a><div class="links"><a href="/">Home</a><a href="/features">Features</a><a href="/tools">Tools</a><a href="/mcp">MCP</a><a href="/code-check">CODE CHECK</a><a href="/gallery">Gallery</a><a href="/documentation">Documentation</a><a href="/download">Download</a><a href="/contact">Contact</a></div><div class="language-switch" role="group" aria-label="Language"><a href="/guides/wall-finish-by-rooms" hreflang="en" class="active" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/ar/guides/wall-finish-by-rooms" hreflang="ar" lang="ar">عربي</a></div></nav></div></header>
 <main class="container"><section class="hero"><div class="eyebrow">A-M-T Command Guide · 23</div><h1>Wall Finish by Rooms</h1><p>A finish wall of one type and height against the walls and columns of each chosen room, joined with the wall behind so its doors and windows cut the finish.</p><span class="pill">Rooms by selection, view or project</span><span class="pill">Walls and columns</span><span class="pill">Joined with the wall behind</span></section>
 <section class="section"><div class="panel"><h2>How the command works</h2><p>Open Wall Finish by Rooms, choose the finish wall type, its start above the level and its height, choose the rooms and click <b>Preview</b> or <b>Run</b>.</p><div class="steps"><div class="step"><b>01 · Choose the finish</b>The finish wall type, its start above the level and its height in mm.</div><div class="step"><b>02 · Choose the rooms</b>Selected rooms or room tags, the current view, chosen views or the whole project.</div><div class="step"><b>03 · Preview &amp; run</b>Every room with its pieces, length and area. Rooms with no wall or column around them are marked.</div></div></div></section>
 <section class="section"><h2>The Wall Finish by Rooms window</h2><div class="explain-row"><div class="visual"><figure class="large-figure"><img alt="Wall Finish by Rooms window with the finish type, start, height, joins and rooms" data-zoom loading="lazy" src="/Assets/Screenshots/29-Wall-Finish-by-Rooms.png?v=312"/><figcaption>Wall Finish by Rooms — finish type, height, joins and rooms</figcaption></figure></div><div class="panel screenshot-explanation"><h3>01 · Type, start and height</h3><p>Any basic wall type of the project can be the finish. The start is measured from the room level; a negative value starts below it.</p><h3>02 · Joins</h3><p><b>Join with the wall behind</b> lets the doors and windows of that wall cut the finish. <b>Join the finish ends at corners</b> joins the pieces where they meet.</p><h3>03 · Which ones</h3><p>Selected (rooms or room tags), Current view, Choose views or Whole project.</p></div></div></section>
@@ -65,7 +65,7 @@ html{scroll-padding-top:90px}
 <div class="field"><h3>Joins</h3><p>Pieces that could not be joined with the wall behind are counted in the result.</p></div>
 <div class="field"><h3>Result</h3><p>New finish walls, the rooms they are in and the planned area in m², with the rooms that have no wall or column around them.</p></div>
 </div></section>
-<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Make sure the rooms are placed and bounded.</li><li>Create a thin basic wall type for the finish first.</li><li>Try one room first, check the result, then run on the rest.</li></ul><a class="btn secondary" href="/tools.html">Back to All Tools</a></div></section></main>
-<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog.html">Changelog</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
+<section class="section"><div class="panel"><h2>Before you run</h2><ul><li>Make sure the rooms are placed and bounded.</li><li>Create a thin basic wall type for the finish first.</li><li>Try one room first, check the result, then run on the rest.</li></ul><a class="btn secondary" href="/tools">Back to All Tools</a></div></section></main>
+<footer><div class="container"><strong>A-M-T — Model. Document. Automate.</strong><p>Developed by Abdallah Mostafa | <span data-amt="version-text">Version 3.1.4</span></p><p class="footer-links"><a href="/changelog">Changelog</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">Report an issue</a></p></div></footer>
 <div class="lightbox" id="lightbox"><button aria-label="Close" type="button">×</button><img alt="Expanded screenshot" src=""/></div><script>const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');document.querySelectorAll('[data-zoom]').forEach(img=>img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('open')}));lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});</script><script src="/amt-release.js?v=312" defer></script><script src="/amt-zoom.js" defer></script>
 </body></html>
