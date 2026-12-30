@@ -464,37 +464,38 @@ html{scroll-padding-top:90px}
 
 <style>
 .pet-top{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center}
-.pet-hero{text-align:center}.pet-hero img{width:230px;height:230px;display:block;margin:0 auto}
+.pet-hero{text-align:center}.pet-stage{width:260px;height:260px;margin:0 auto}.pet-stage img,.pet-stage canvas{width:100%;height:100%;display:block}.pet-stage [hidden]{display:none}
 .pet-say{display:inline-block;background:#211e19;border:1px solid #796141;border-radius:16px;padding:9px 18px;margin:0 0 6px;color:#ffe7bb;font-weight:700}
 .pet-points{display:grid;gap:14px}.pet-points .feature-card{padding:18px 22px}.pet-points h3{margin:0 0 4px}
 .pet-pick{text-align:center;margin-top:34px}.pet-pick h3{margin:0 0 14px}
 .pet-row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.pet-row figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 6px}
-.pet-row img{width:92px;height:92px;display:block;margin:0 auto}.pet-row figcaption{color:var(--muted);font-size:14px}
+.pet-row button{font:inherit;color:var(--muted);cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 6px;transition:border-color .2s,transform .2s}.pet-row button:hover{border-color:#796141;transform:translateY(-3px)}.pet-row button:focus-visible{outline:3px solid #ffb541;outline-offset:2px}.pet-row button[aria-pressed=true]{border-color:#ffb541;color:#ffe7bb;background:#211e19}
+.pet-row img{width:92px;height:92px;display:block;margin:0 auto}.pet-row span{font-size:14px}
 .pet-need{text-align:center;color:var(--muted);margin:20px 0 0}
-@media(max-width:780px){.pet-top{grid-template-columns:1fr;gap:18px}.pet-hero img{width:180px;height:180px}.pet-row{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:780px){#pet{display:flex;flex-direction:column}.pet-top{display:contents}.pet-hero{order:1}.pet-pick{order:2;margin:14px 0 22px}.pet-points{order:3}.pet-need{order:4}.pet-stage{width:210px;height:210px}.pet-row{grid-template-columns:repeat(3,1fr)}}
 </style>
 <section id="pet" class="section container">
 <div class="section-title"><span class="section-kicker">A-M-T PET</span><h2>مهندس مكتبك على شاشتك</h2><p>شخصية صغيرة على سطح المكتب. اضغط عليها واسأل عن الموديل أو الملف المفتوح.</p></div>
 <div class="pet-top">
-<div class="pet-hero"><p class="pet-say">هنشتغل على إيه؟</p><img src="/Assets/pet/block-large.png" width="512" height="512" alt="" loading="lazy"></div>
+<div class="pet-hero"><p class="pet-say"><span data-state="0">هنشتغل على إيه؟</span><span data-state="1" hidden>بيفكر…</span><span data-state="2" hidden>شغال عليها</span><span data-state="3" hidden>موافق على الخطوة دي؟</span><span data-state="4" hidden>خلص</span></p><div class="pet-stage"><img src="/Assets/pet/block-large.png" width="512" height="512" alt="" loading="lazy"></div></div>
 <div class="pet-points">
 <div class="feature-card"><h3>شات واحد لبرامجك</h3><p>Revit وAutoCAD و3ds Max وExcel وWord وPowerPoint. استبعد أي برنامج مش عايزه يستخدمه.</p></div>
 <div class="feature-card"><h3>ابدأ من اللي محدده</h3><p>حدّد عناصر واسأل عنها. وتقدر ترفق ملف، أو تصوّر جزء من الشاشة، أو تملي بصوتك.</p></div>
 <div class="feature-card"><h3>القرار ليك</h3><p>لما خطوة تحتاج موافقتك، بتوافق أو ترفض من الشات. سجل المحادثات مشفّر على جهازك، وأداة الذكاء ممكن تحتفظ بنسخة عندها.</p></div>
 </div>
 </div>
-<div class="pet-pick"><h3>اختار شخصيتك</h3>
-<div class="pet-row">
-<figure><img src="/Assets/pet/block.png" width="186" height="186" alt="" loading="lazy"><figcaption>بلوك</figcaption></figure>
-<figure><img src="/Assets/pet/crane.png" width="186" height="186" alt="" loading="lazy"><figcaption>ونش</figcaption></figure>
-<figure><img src="/Assets/pet/helmet.png" width="186" height="186" alt="" loading="lazy"><figcaption>خوذة</figcaption></figure>
-<figure><img src="/Assets/pet/pyramid.png" width="186" height="186" alt="" loading="lazy"><figcaption>هرم</figcaption></figure>
-<figure><img src="/Assets/pet/sheet.png" width="186" height="186" alt="" loading="lazy"><figcaption>لوحة</figcaption></figure>
-<figure><img src="/Assets/pet/station.png" width="186" height="186" alt="" loading="lazy"><figcaption>مسّاح</figcaption></figure>
+<div class="pet-pick"><h3 id="pet-pick">اختار شخصيتك</h3>
+<div class="pet-row" role="group" aria-labelledby="pet-pick">
+<button type="button" data-pet="block" aria-pressed="true"><img src="/Assets/pet/block.png" width="186" height="186" alt="" loading="lazy"><span>بلوك</span></button>
+<button type="button" data-pet="crane" aria-pressed="false"><img src="/Assets/pet/crane.png" width="186" height="186" alt="" loading="lazy"><span>ونش</span></button>
+<button type="button" data-pet="helmet" aria-pressed="false"><img src="/Assets/pet/helmet.png" width="186" height="186" alt="" loading="lazy"><span>خوذة</span></button>
+<button type="button" data-pet="pyramid" aria-pressed="false"><img src="/Assets/pet/pyramid.png" width="186" height="186" alt="" loading="lazy"><span>هرم</span></button>
+<button type="button" data-pet="sheet" aria-pressed="false"><img src="/Assets/pet/sheet.png" width="186" height="186" alt="" loading="lazy"><span>لوحة</span></button>
+<button type="button" data-pet="station" aria-pressed="false"><img src="/Assets/pet/station.png" width="186" height="186" alt="" loading="lazy"><span>مسّاح</span></button>
 </div></div>
 <p class="pet-need">محتاج OpenCode أو Codex أو Claude Code على جهازك، ومربوط بـ A-M-T.</p>
 </section>
+<script src="/pet.js?v=1" defer></script>
 
 <section id="examples" class="container lab">
 <div class="lab-intro"><h2>سبع طرق لاستخدام A-M-T</h2><p>اختار مهمة وانسخ الطلب للمساعد المتصل بالبرنامج. نسخ الطلب لوحده مش بيشغّله.</p></div>

@@ -1,1 +1,8 @@
+<img src="/Assets/pet/block.png" width="186" height="186" alt="" loading="lazy"><span>Block</span>	index.html
+<img src="/Assets/pet/crane.png" width="186" height="186" alt="" loading="lazy"><span>Crane</span>	index.html
+<img src="/Assets/pet/helmet.png" width="186" height="186" alt="" loading="lazy"><span>Helmet</span>	index.html
+<img src="/Assets/pet/pyramid.png" width="186" height="186" alt="" loading="lazy"><span>Pyramid</span>	index.html
+<img src="/Assets/pet/sheet.png" width="186" height="186" alt="" loading="lazy"><span>Sheet</span>	index.html
+<img src="/Assets/pet/station.png" width="186" height="186" alt="" loading="lazy"><span>Station</span>	index.html
+<span data-state="0">What are we working on?</span><span data-state="1" hidden>Thinking…</span><span data-state="2" hidden>Working on it</span><span data-state="3" hidden>Do you approve this step?</span><span data-state="4" hidden>Done</span>	index.html
 A-M-T PET	index.html
