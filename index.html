@@ -462,6 +462,40 @@ html{scroll-padding-top:90px}
 </div>
 </section>
 
+<style>
+.pet-top{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center}
+.pet-hero{text-align:center}.pet-hero img{width:230px;height:230px;display:block;margin:0 auto}
+.pet-say{display:inline-block;background:#211e19;border:1px solid #796141;border-radius:16px;padding:9px 18px;margin:0 0 6px;color:#ffe7bb;font-weight:700}
+.pet-points{display:grid;gap:14px}.pet-points .feature-card{padding:18px 22px}.pet-points h3{margin:0 0 4px}
+.pet-pick{text-align:center;margin-top:34px}.pet-pick h3{margin:0 0 14px}
+.pet-row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.pet-row figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 6px}
+.pet-row img{width:92px;height:92px;display:block;margin:0 auto}.pet-row figcaption{color:var(--muted);font-size:14px}
+.pet-need{text-align:center;color:var(--muted);margin:20px 0 0}
+@media(max-width:780px){.pet-top{grid-template-columns:1fr;gap:18px}.pet-hero img{width:180px;height:180px}.pet-row{grid-template-columns:repeat(3,1fr)}}
+</style>
+<section id="pet" class="section container">
+<div class="section-title"><span class="section-kicker">A-M-T PET</span><h2>Your office's engineer, on your screen</h2><p>A small character stays on your desktop. Click it and ask about the model or file you have open.</p></div>
+<div class="pet-top">
+<div class="pet-hero"><p class="pet-say">What are we working on?</p><img src="/Assets/pet/block-large.png" width="512" height="512" alt="" loading="lazy"></div>
+<div class="pet-points">
+<div class="feature-card"><h3>One chat for your programs</h3><p>Revit, AutoCAD, 3ds Max, Excel, Word and PowerPoint. Leave out any program you do not want it to use.</p></div>
+<div class="feature-card"><h3>Start from what you selected</h3><p>Select elements and ask about them. You can also attach a file, capture part of the screen or dictate.</p></div>
+<div class="feature-card"><h3>You stay in control</h3><p>When a step needs your approval, you allow or reject it in the chat. Chat history is encrypted on your PC. Your AI tool may keep its own copy.</p></div>
+</div>
+</div>
+<div class="pet-pick"><h3>Pick your character</h3>
+<div class="pet-row">
+<figure><img src="/Assets/pet/block.png" width="186" height="186" alt="" loading="lazy"><figcaption>Block</figcaption></figure>
+<figure><img src="/Assets/pet/crane.png" width="186" height="186" alt="" loading="lazy"><figcaption>Crane</figcaption></figure>
+<figure><img src="/Assets/pet/helmet.png" width="186" height="186" alt="" loading="lazy"><figcaption>Helmet</figcaption></figure>
+<figure><img src="/Assets/pet/pyramid.png" width="186" height="186" alt="" loading="lazy"><figcaption>Pyramid</figcaption></figure>
+<figure><img src="/Assets/pet/sheet.png" width="186" height="186" alt="" loading="lazy"><figcaption>Sheet</figcaption></figure>
+<figure><img src="/Assets/pet/station.png" width="186" height="186" alt="" loading="lazy"><figcaption>Station</figcaption></figure>
+</div></div>
+<p class="pet-need">Needs OpenCode, Codex or Claude Code on your PC, linked to A-M-T.</p>
+</section>
+
 <section id="examples" class="container lab">
 <div class="lab-intro"><h2>Seven ways to use A-M-T</h2><p>Choose a task and copy its prompt into your connected AI assistant. Copying a prompt does not run it.</p></div>
 <div class="lab-layout"><div class="lab-menu" role="group" aria-label="Seven ways to use A-M-T"><a href="#teach-workflow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v14H3z M7 9h4M7 13h3 M16 16l4-4 2 2-4 4-3 1z"/></svg><span>Teach AI Your Workflow</span></a>
