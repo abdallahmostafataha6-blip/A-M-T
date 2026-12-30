@@ -66,9 +66,16 @@ jobs:
           PY
           rm -f release.json package.bin
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Write the release into the pages
+        run: node tools/build_static.mjs
+
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add version.json
+          git add version.json '*.html' sitemap.xml i18n/ar.json README.md llms.txt llms-full.txt
           git diff --cached --quiet && echo "version.json already up to date" || (git commit -m "version.json: latest release" && git push)

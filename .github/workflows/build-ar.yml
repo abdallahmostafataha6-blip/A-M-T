@@ -9,7 +9,9 @@ on:
       - '*.html'
       - 'guides/**'
       - 'i18n/ar.json'
-      - 'tools/build_ar.py'
+      - 'tools/**'
+      - 'version.json'
+      - 'reference-*.json'
   workflow_dispatch:
 
 permissions:
@@ -20,14 +22,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Build /ar
-        run: python tools/build_ar.py
+        run: |
+          node tools/build_static.mjs
+          python tools/build_ar.py
+          node tools/build_static.mjs
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ar sitemap.xml i18n/missing.txt
+          git add '*.html' ar guides sitemap.xml i18n README.md llms.txt llms-full.txt
           git diff --cached --quiet && echo "Arabic pages already up to date" || (git commit -m "Rebuild Arabic pages" && git push)
