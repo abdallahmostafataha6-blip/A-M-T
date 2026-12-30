@@ -8,6 +8,10 @@
   "Showing ${shown} of ${cards.length} tools": "عرض ${shown} من ${cards.length} أداة"
  },
  "text": {
+  "Thinking…": "بيفكر…",
+  "Working on it": "شغال عليها",
+  "Do you approve this step?": "موافق على الخطوة دي؟",
+  "Done": "خلص",
   "Your office's engineer, on your screen": "مهندس مكتبك على شاشتك",
   "A small character stays on your desktop. Click it and ask about the model or file you have open.": "شخصية صغيرة على سطح المكتب. اضغط عليها واسأل عن الموديل أو الملف المفتوح.",
   "What are we working on?": "هنشتغل على إيه؟",
