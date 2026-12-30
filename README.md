@@ -23,15 +23,15 @@
 
 ---
 
-## A-M-T 3.1.4 · Manual ZIP installation
+## A-M-T 3.1.8 · Windows installer
 
-[Download A-M-T-Setup-3.1.4.zip](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/download/V.3.1.4/A-M-T-Setup-3.1.4.zip) · [Release notes](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/tag/V.3.1.4)
+[Download A-M-T-Setup-3.1.8.exe](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/download/V.3.1.8/A-M-T-Setup-3.1.8.exe) · [Release notes](https://github.com/abdallahmostafataha6-blip/A-M-T/releases/tag/V.3.1.8)
 
-**Manual installation required.** Download the ZIP under Assets, extract it, then run the included setup. Select A-M-T for Revit and A-M-T MCP separately. Choose “Add or change something” to review integrations when upgrading.
+**Install.** Download the EXE under Assets and run it. Select A-M-T for Revit and A-M-T MCP separately. Choose “Add or change something” to review integrations when upgrading.
 
-**التثبيت اليدوي مطلوب.** نزّل الحزمة من الرابط وفك الضغط وشغّل المثبّت. اختار أدوات Revit ومكوّن MCP بشكل منفصل. للتحديث ومراجعة المكوّنات اختار Add or change something.
+**التثبيت.** نزّل ملف التثبيت من الرابط وشغّله. اختار أدوات Revit ومكوّن MCP بشكل منفصل. للتحديث ومراجعة المكوّنات اختار Add or change something.
 
-ZIP SHA-256 · `b534da5b84a06c7dcbb1d15983d7e0f4d5cfa0b9202d7663683e7a9efe1360ae`
+EXE SHA-256 · `a884d6ae797dee33427c8625f79aec081d1af224d42eb87ed49d7b8960d5f5fb`
 
 
 | Guide | English | العربية |
@@ -70,8 +70,8 @@ Compare measured and required values and review missing model or analysis inputs
 
 Already on the 3.1.2 preview? Run the final setup and choose **Repair everything I have** to install the Saved Tools fix.
 
-1. Download the setup ZIP. The automatic Source code links are for the website.
-2. Verify its SHA-256, close the target apps, extract all files and run the included EXE. The publisher certificate is self-signed.
+1. Download the setup EXE. The automatic Source code links are for the website.
+2. Verify its SHA-256, close the target apps and run it. The publisher certificate is self-signed.
 3. Choose the components and programs you use. Reopen Revit and your AI client to verify the installation.
 
 Full steps: [installation guide](https://a-m-t-tools.pages.dev/guides/installation).
@@ -121,7 +121,7 @@ This repository holds the website (Cloudflare Pages deploys it from `main`) and 
 
 1. Build the setup (`build.ps1` in the add-in project).
 2. On GitHub: **Releases → Draft a new release**, tag `V.x.y.z`, title `A-M-T V x.y.z`.
-3. Attach the setup ZIP for manual releases or the EXE for automatic installation. Keep the manifest installer field null for a ZIP.
+3. Attach the setup EXE, named `A-M-T-Setup-x.y.z.exe`.
 4. Write the notes: English first, then a line with only `---`, then Arabic. The website and the updater show the part in the reader's language.
 5. Publish. The site, the changelog and `version.json` update by themselves.
 

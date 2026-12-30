@@ -2,7 +2,7 @@
 
 > A free Revit add-in with a local MCP server. An architecture or engineering office teaches A-M-T its own workflow steps, saves its own tools, and lets an AI app run them inside the open model. It also has a read-only CODE CHECK for Saudi, Egyptian and international rules, in English and Arabic.
 
-- Version: 3.1.4 (2026-12-22)
+- Version: 3.1.8 (2026-12-30)
 - System: Windows 10 and 11. Autodesk Revit 2023, 2024, 2025, 2026 and 2027
 - MCP integrations: Revit, AutoCAD, 3ds Max, Navisworks, ETABS, SAFE, Excel, Word, PowerPoint (263 operations, 70 of them for Revit)
 - CODE CHECK: 369 rule records. It helps a review and does not certify compliance

@@ -351,7 +351,7 @@ html{scroll-padding-top:90px}
 <a href="/ar/gallery">المعرض</a><a href="/ar/documentation">التوثيق</a><a href="/ar/download">تحميل</a><a href="/ar/contact">تواصل معنا</a>
 </div><div class="language-switch" role="group" aria-label="اللغة"><a href="/faq" hreflang="en" lang="en">EN</a><span aria-hidden="true">|</span><a href="/ar/faq" hreflang="ar" class="active" aria-current="true">عربي</a></div></nav></div></header><main class="container"><section class="amt-doc">
 <span class="eyebrow">المساعدة</span>
-<h1>الأسئلة الشائعة وحل المشكلات</h1><div class="ref container"><div class="ref-panel"><span class="ref-tag">A-M-T</span><h2>الـ MCP وCODE CHECK في A-M-T</h2><p class="ref-notice">إصدار 3.1.4 محتاج تثبيت يدوي. نزّل ملف ZIP وفك الضغط وشغّل المثبّت. اختار A-M-T MCP بشكل مستقل عن أدوات Revit.</p><div class="ref-grid"><article class="ref-card"><h3>ليه عدد الأدوات الظاهرة أقل؟</h3><p>راجع الإصدار والوضع المختصر والصلاحيات. استخدم amt_find_tools في الوضع المختصر. أعد تشغيل التطبيق بعد الربط.</p></article>
+<h1>الأسئلة الشائعة وحل المشكلات</h1><div class="ref container"><div class="ref-panel"><span class="ref-tag">A-M-T</span><h2>الـ MCP وCODE CHECK في A-M-T</h2><p class="ref-notice">نزّل ملف التثبيت (EXE) وشغّله. اختار A-M-T MCP بشكل مستقل عن أدوات Revit.</p><div class="ref-grid"><article class="ref-card"><h3>ليه عدد الأدوات الظاهرة أقل؟</h3><p>راجع الإصدار والوضع المختصر والصلاحيات. استخدم amt_find_tools في الوضع المختصر. أعد تشغيل التطبيق بعد الربط.</p></article>
 <article class="ref-card"><h3>هل فيه معاينة لكل تعديل؟</h3><p>المعاينة اختيارية. اطلب تجربة قبل التنفيذ وراجع النتيجة. إعدادات الموافقة في Revit منفصلة.</p></article>
 <article class="ref-card"><h3>هل النجاح شهادة مطابقة؟</h3><p>النجاح يخص الشرط المفحوص. راجع النطاق والبنود غير المفحوصة والإصدارات مع المهندس المسؤول.</p></article></div><div class="ref-links"><a href="/ar/mcp">استكشف MCP</a><a href="/ar/code-check">استكشف CODE CHECK</a></div></div></div>
 <p class="lead">إجابات سريعة لأكثر الأسئلة تكرارًا. لم تجد الحل؟ <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">أبلغ عن مشكلة</a> أو <a href="/ar/contact">تواصل معنا</a>.</p>
@@ -359,13 +359,13 @@ html{scroll-padding-top:90px}
 <h2>التثبيت</h2>
 <details><summary>هل A-M-T مجاني؟</summary><p>نعم. تحميل A-M-T واستخدامه مجاني.</p></details>
 <details><summary>ما إصدارات Revit المدعومة؟</summary><p>Autodesk Revit 2023 و2024 و2025 و2026 و2027 على Windows 10 و11.</p></details>
-<details><summary>إزاي أتحقق من ملف ZIP؟</summary><p>شهادة الناشر ذاتية التوقيع. طابق بصمة SHA-256 للملف المضغوط مع GitHub. لو البصمة مختلفة أو سياسة الشركة بتمنع التثبيت توقّف وراجع مسؤول النظام.</p></details>
+<details><summary>إزاي أتحقق من ملف التثبيت؟</summary><p>شهادة الناشر ذاتية التوقيع. طابق بصمة SHA-256 لملف التثبيت مع GitHub. لو البصمة مختلفة أو سياسة الشركة بتمنع التثبيت توقّف وراجع مسؤول النظام.</p></details>
 <details><summary>هل أحتاج صلاحيات المسؤول؟</summary><p>لا. يتم تثبيت A-M-T لمستخدم Windows الحالي فقط. الإضافات الاختيارية (PDF24 وبعض تطبيقات الذكاء الاصطناعي) قد تطلب موافقة المسؤول.</p></details>
 <details><summary>تبويب A-M-T لا يظهر في Revit.</summary><p>أغلق Revit بالكامل وأعد فتحه: يتم تحميل الإصدار الجديد عند تشغيل Revit التالي. تأكد أن المثبّت تم تشغيله لإصدار Revit الذي تستخدمه. إذا ظهرت رسالة في Revit عن الإضافة، أرسل لنا صورة منها.</p></details>
 <details><summary>أين توجد ملفات A-M-T؟</summary><p>الإضافة: <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;\A-M-T</code>. الإعدادات والـ Logs: <code>%APPDATA%\A-M-T</code>. خادم MCP: <code>%LOCALAPPDATA%\A-M-T\mcp</code>. الإصدارات قبل 1.9.1 كانت تستخدم اسم EL-T0P، والمثبّت ينقل كل شيء تلقائيًا.</p></details>
 
 <h2>التحديثات</h2>
-<details><summary>كيف أحدّث A-M-T؟</summary><p>إصدار 3.1.4 محتاج تثبيت يدوي. نزّل ملف ZIP وفك الضغط وشغّل المثبّت. اختار A-M-T MCP بشكل مستقل عن أدوات Revit.</p><a href="/ar/guides/installation">دليل التثبيت اليدوي</a></details>
+<details><summary>كيف أحدّث A-M-T؟</summary><p>نزّل ملف التثبيت (EXE) وشغّله. اختار A-M-T MCP بشكل مستقل عن أدوات Revit.</p><a href="/ar/guides/installation">دليل التثبيت</a></details>
 <details><summary>ما الذي تغيّر في أحدث إصدار؟</summary><p>اطّلع على <a href="/ar/changelog">سجل الإصدارات</a>.</p></details>
 
 <h2>تطبيقات الذكاء الاصطناعي وMCP</h2>
@@ -383,7 +383,7 @@ html{scroll-padding-top:90px}
 </section></main><footer>
   <div class="container">
     <strong>A-M-T — نمذجة. توثيق. أتمتة.</strong>
-    <p>تطوير عبدالله مصطفى | <span data-amt="version-text">الإصدار 3.1.4</span></p>
+    <p>تطوير عبدالله مصطفى | <span data-amt="version-text">الإصدار 3.1.8</span></p>
     <p>© 2026 A-M-T. جميع الحقوق محفوظة.</p>
   <p class="footer-links"><a href="/ar/changelog">سجل الإصدارات</a> · <a href="/ar/faq">الأسئلة الشائعة</a> · <a href="/ar/privacy">الخصوصية</a> · <a href="https://github.com/abdallahmostafataha6-blip/A-M-T/issues/new/choose">أبلغ عن مشكلة</a></p></div>
 </footer>
