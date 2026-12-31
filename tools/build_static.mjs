@@ -89,7 +89,7 @@ function addresses(text, file) {
   return canonical ? text.replace(/(<meta property="og:url" content=")[^"]*/, '$1' + canonical) : text
 }
 const ABOUT = {
-  alternateName: ['A-M-T Revit MCP', 'A-M-T Revit Plugin'],
+  alternateName: ['A-M-T', 'A-M-T Revit Plugin'],
   description: "A free Revit add-in with a local MCP server. An office teaches A-M-T its own workflow, saves its own tools and lets an AI app run them in the open Revit model. It includes a read-only CODE CHECK for Saudi, Egyptian and international rules.",
   featureList: ['Teach a workflow step by explaining it or by doing it in Revit', 'Save your own tools and run them again', `MCP server with ${toolCount} operations for ${Object.keys(apps).length} apps, ${apps.Revit.length} of them for Revit`, 'Short tool list that uses fewer tokens', `CODE CHECK with ${rules.length} rule records`, 'Revit ribbon tools for modeling, dimensions, sheets, finishes and export'],
 }
@@ -128,7 +128,7 @@ JSON.parse(read('i18n/ar.json'))
 write('sitemap.xml', addresses(read('sitemap.xml')))
 
 // ---- 5. files for AI apps
-const summary = `# A-M-T Revit MCP (Architectural Modeling Toolkit)
+const summary = `# A-M-T Revit MCP
 
 > A free Revit add-in with a local MCP server. An architecture or engineering office teaches A-M-T its own workflow steps, saves its own tools, and lets an AI app run them inside the open model. It also has a read-only CODE CHECK for Saudi, Egyptian and international rules, in English and Arabic.
 
