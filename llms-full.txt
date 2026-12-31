@@ -1,4 +1,4 @@
-# A-M-T Revit MCP
+# A-M-T Revit MCP (Architectural Modeling Toolkit)
 
 > A free Revit add-in with a local MCP server. An architecture or engineering office teaches A-M-T its own workflow steps, saves its own tools, and lets an AI app run them inside the open model. It also has a read-only CODE CHECK for Saudi, Egyptian and international rules, in English and Arabic.
 
