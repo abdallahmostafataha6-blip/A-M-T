@@ -2,7 +2,7 @@
   <img src="Assets/A-M-T-LOGO.png" width="112" alt="A-M-T logo">
 </p>
 
-<h1 align="center">A-M-T | Architectural Modeling Toolkit</h1>
+<h1 align="center">A-M-T Revit MCP</h1>
 
 <p align="center"><b>Revit automation, MCP integrations and model-based CODE CHECK · English / العربية</b></p>
 
