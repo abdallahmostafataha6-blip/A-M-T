@@ -6,7 +6,7 @@
 <h1 align="center">A-M-T Installation Guide</h1>
 
 <p align="center">
-  <b>Architectural Modeling Toolkit</b><br>
+  <b>Revit add-in and MCP server</b><br>
   Installation & Setup Guide — Version 1.8.8
 </p>
 
